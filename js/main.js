@@ -71,7 +71,9 @@ const translations = {
     hero_availability: "Disponível para novos projetos",
     hero_role: "Desenvolvedor & UX Architect",
     hero_desc:
-      "Unindo a precisão da engenharia de software com a empatia do UX Design. Especialista em transformar requisitos complexos em interfaces performáticas, acessíveis e escaláveis com React e Next.js.",
+      "Engenheiro Frontend que transforma interfaces complexas em experiências fluidas — com React, TypeScript e visão de produto. De monorepos full-stack a sistemas ESG de alta performance.",
+    badge_years: "anos Frontend",
+    badge_projects: "projetos lançados",
     hero_btn_projects: "Ver Projetos",
 
     // --- ABOUT (HOME) ---
@@ -85,12 +87,16 @@ const translations = {
 
     // --- PROJECTS CARDS (HOME) ---
     bloom_desc:
-      "Plataforma SaaS focada em ESG. Renderização de milhares de dados sem travar a thread principal.",
-    festfast_desc:
-      "Marketplace mobile para festas infantis. Focado em micro-interações fluídas e animações Lottie.",
-    blueprint_desc:
-      "Plataforma completa de gestão de conferências e venda de ingressos com Next.js.",
+      "Plataforma SaaS para conformidade ESG com os ODS da ONU. Arquiteturei dashboards de alta performance com virtualização customizada para 25.000+ nós no DOM.",
+    naquadra_desc:
+      "Plataforma brasileira de acompanhamento da NBA em monorepo (Next.js + NestJS). Placares ao vivo, standings e páginas de times com arquitetura full-stack escalável.",
+    nuuvallace_desc:
+      "Marketplace de jogos digitais inspirado na Nuuvem. Catálogo completo, carrinho, filtros avançados e arquitetura frontend escalável com TypeScript.",
+    ondafinance_desc:
+      "Plataforma fintech com carteira cripto, pagamentos globais e integração entre DeFi e sistema financeiro tradicional.",
     btn_view_case: "Ver Case",
+    btn_view_live: "Ver Demo",
+    btn_view_code: "Código",
 
     // --- JOURNEY & ARSENAL (HOME) ---
     journey_title: "Trajetória de Impacto",
@@ -146,7 +152,9 @@ const translations = {
     hero_availability: "Available for new projects",
     hero_role: "Developer & UX Architect",
     hero_desc:
-      "Merging software engineering precision with UX Design empathy. Specialist in transforming complex requirements into performant interfaces using React and Next.js.",
+      "Frontend Engineer who transforms complex interfaces into fluid experiences — with React, TypeScript and a product mindset. From full-stack monorepos to high-performance ESG systems.",
+    badge_years: "years Frontend",
+    badge_projects: "shipped projects",
     hero_btn_projects: "View Projects",
 
     // --- ABOUT (HOME) ---
@@ -160,12 +168,16 @@ const translations = {
 
     // --- PROJECTS CARDS (HOME) ---
     bloom_desc:
-      "SaaS platform focused on ESG. Engineered to render thousands of data points without blocking the main thread.",
-    festfast_desc:
-      "Mobile marketplace for children's parties. Featuring rich Lottie animations and seamless UX.",
-    blueprint_desc:
-      "End-to-end conference management and ticketing platform built with Next.js.",
+      "SaaS platform for ESG compliance with UN Sustainable Development Goals. Architected high-performance dashboards with custom virtualization for 25,000+ DOM nodes.",
+    naquadra_desc:
+      "Brazilian NBA tracking platform built as a monorepo (Next.js + NestJS). Live scores, standings and team/player pages with scalable full-stack architecture.",
+    nuuvallace_desc:
+      "Digital game marketplace inspired by Nuuvem. Full catalog, cart, advanced filters and scalable frontend architecture with TypeScript.",
+    ondafinance_desc:
+      "Fintech platform with crypto wallet, global payments and integration between DeFi and traditional financial systems.",
     btn_view_case: "View Case",
+    btn_view_live: "View Demo",
+    btn_view_code: "Code",
 
     // --- JOURNEY & ARSENAL (HOME) ---
     journey_title: "Impact Journey",

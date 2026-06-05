@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <link rel="icon" type="image/png" href="../assets/logo.svg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Onda Finance | Case Study — Wallace Santos</title>
+    <meta name="description" content="Case study da Onda Finance — plataforma fintech com carteira cripto, pagamentos globais e integração DeFi construída com Next.js e TypeScript." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Space Grotesk", "sans-serif"],
+              mono: ["Fira Code", "monospace"],
+            },
+            colors: {
+              slate: { 850: "#1e293b", 900: "#0f172a", 950: "#020617" },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="antialiased bg-slate-950 text-slate-300 selection:bg-emerald-500 selection:text-white">
+
+    <!-- NAV -->
+    <nav class="fixed top-6 left-0 right-0 z-50 w-11/12 max-w-5xl mx-auto">
+      <div class="glass-panel rounded-full px-6 py-3 flex justify-between items-center bg-slate-900/80 backdrop-blur-md border border-white/10 shadow-lg">
+        <span class="font-display font-bold text-xl text-white">Onda<span class="text-emerald-400"> Finance</span><span class="text-emerald-400">.</span></span>
+        <div class="flex items-center gap-6">
+          <div class="flex gap-3">
+            <button onclick="changeLanguage('pt')" class="hover:scale-110 transition-transform opacity-80 hover:opacity-100" title="Português">
+              <img src="https://flagcdn.com/w40/br.png" alt="PT" class="w-6 h-auto rounded shadow-sm" />
+            </button>
+            <button onclick="changeLanguage('en')" class="hover:scale-110 transition-transform opacity-50 hover:opacity-100" title="English">
+              <img src="https://flagcdn.com/w40/us.png" alt="EN" class="w-6 h-auto rounded shadow-sm" />
+            </button>
+          </div>
+          <a href="../index.html#projects" class="text-sm font-medium hover:text-emerald-400 transition-colors flex items-center gap-2 group border-l border-white/10 pl-6">
+            <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+            <span data-i18n="project_back">Voltar</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="pt-40 pb-20 px-6 relative overflow-hidden">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-emerald-500/6 rounded-full blur-[120px] -z-10"></div>
+      <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-teal-500/5 rounded-full blur-[100px] -z-10"></div>
+
+      <div class="max-w-4xl mx-auto text-center space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          FINTECH / DEFI PLATFORM
+        </div>
+
+        <h1 class="font-display text-4xl md:text-6xl font-bold text-white tracking-tight mb-4">
+          Onda <span class="text-emerald-400">Finance</span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed" data-i18n="of_hero_desc">
+          Plataforma fintech com carteira cripto, pagamentos globais e integração entre o ecossistema DeFi e o sistema financeiro tradicional — servida com HTTPS/TLS e simulação de avaliação técnica real.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3 pt-4 opacity-80">
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-400"><i class="fab fa-react mr-1"></i>Next.js</span>
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-300"><i class="fas fa-code mr-1"></i>TypeScript</span>
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-yellow-400"><i class="fab fa-js mr-1"></i>JavaScript</span>
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-emerald-400"><i class="fas fa-shield-alt mr-1"></i>HTTPS / TLS</span>
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-cyan-400"><i class="fas fa-coins mr-1"></i>DeFi</span>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 pt-4">
+          <a href="https://onda-fawn.vercel.app" target="_blank" class="inline-flex items-center px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg transition-all shadow-lg shadow-emerald-500/20 gap-2">
+            <i class="fas fa-external-link-alt text-sm"></i>
+            <span data-i18n="btn_view_live">Ver Demo</span>
+          </a>
+          <a href="https://github.com/Wally179/Onda-Finance" target="_blank" class="inline-flex items-center px-6 py-3 border border-white/10 hover:bg-white/5 text-white font-medium rounded-lg transition-all gap-2">
+            <i class="fab fa-github"></i>
+            <span data-i18n="btn_view_code">Ver Código</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- SCREENSHOT -->
+    <section class="max-w-5xl mx-auto px-6 mb-24">
+      <div class="relative group">
+        <div class="absolute -inset-1 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-2xl opacity-15 group-hover:opacity-30 transition duration-1000 blur"></div>
+        <div class="relative rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900">
+          <img src="../assets/images/ondafinance-print.jpg" alt="Onda Finance — Fintech Platform" class="w-full h-auto" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <main class="max-w-5xl mx-auto px-6 pb-24 space-y-24">
+
+      <!-- CONTEXTO -->
+      <section class="grid md:grid-cols-12 gap-12 border-b border-white/5 pb-16">
+        <div class="md:col-span-4">
+          <h2 class="text-2xl font-bold text-white mb-4" data-i18n="of_context_title">O Desafio Técnico</h2>
+          <div class="w-12 h-1 bg-emerald-500 rounded mb-6"></div>
+        </div>
+        <div class="md:col-span-8 space-y-6 text-slate-400 leading-relaxed">
+          <p data-i18n="of_context_p1">
+            A Onda Finance nasceu como um <strong class="text-white">desafio técnico de avaliação simulada</strong> — o tipo de projeto que empresas fintech pedem em processos seletivos. O objetivo era criar algo que demonstrasse domínio de problemas reais do setor: <strong class="text-white">confiança visual, clareza de dados financeiros complexos, e segurança percebida</strong>.
+          </p>
+          <p data-i18n="of_context_p2">
+            Diferente de outros projetos pessoais, este foi construído com o mindset de "como um tech lead avaliaria este código?" — com tipagem rigorosa, componentes reutilizáveis, separação de responsabilidades clara e deploy com HTTPS obrigatório.
+          </p>
+        </div>
+      </section>
+
+      <!-- DESAFIO FINTECH: DESIGN DE CONFIANÇA -->
+      <section>
+        <h2 class="text-3xl font-display font-bold text-white mb-10 text-center">
+          O Principal <span class="text-emerald-400">Desafio</span> de Fintech
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-12">
+          <div class="glass-panel p-8 rounded-xl border border-white/5 bg-slate-900/50 space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center text-red-400 text-xl"><i class="fas fa-times-circle"></i></div>
+            <h3 class="text-white font-bold text-lg" data-i18n="of_problem_title">O Problema</h3>
+            <p class="text-slate-400 text-sm leading-relaxed" data-i18n="of_problem_desc">
+              Interfaces financeiras com dados inconsistentes, valores que "piscam" durante loading, ou hierarquia visual confusa destroem instantaneamente a confiança do usuário. Em fintech, confiança visual <strong class="text-white">não é diferencial — é pré-requisito</strong>.
+            </p>
+          </div>
+          <div class="glass-panel p-8 rounded-xl border border-white/5 bg-slate-900/50 space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-xl"><i class="fas fa-check-circle"></i></div>
+            <h3 class="text-white font-bold text-lg" data-i18n="of_solution_title">A Abordagem</h3>
+            <p class="text-slate-400 text-sm leading-relaxed" data-i18n="of_solution_desc">
+              Implementei <strong class="text-white">skeleton loading states</strong> para todos os dados financeiros (saldo, transações, cripto), garantindo que o layout nunca sofra "layout shift" durante loading. Cada valor monetário tem formatação consistente via <code class="text-emerald-400 text-sm bg-slate-900 px-1 rounded">Intl.NumberFormat</code> — nenhum número "cru" aparece na interface.
+            </p>
+          </div>
+        </div>
+
+        <!-- Stack -->
+        <div class="grid md:grid-cols-4 gap-6">
+          <div class="glass-panel p-6 rounded-xl border-t-2 border-t-emerald-500 bg-slate-900/50 border-white/5">
+            <h3 class="text-white font-bold mb-4 text-sm flex items-center gap-2"><i class="fas fa-layer-group text-emerald-400"></i> Frontend</h3>
+            <ul class="space-y-1 text-xs text-slate-400">
+              <li>• Next.js App Router</li>
+              <li>• TypeScript</li>
+              <li>• CSS (custom)</li>
+              <li>• Lucide React</li>
+            </ul>
+          </div>
+          <div class="glass-panel p-6 rounded-xl border-t-2 border-t-teal-500 bg-slate-900/50 border-white/5">
+            <h3 class="text-white font-bold mb-4 text-sm flex items-center gap-2"><i class="fas fa-coins text-teal-400"></i> Crypto</h3>
+            <ul class="space-y-1 text-xs text-slate-400">
+              <li>• Carteira BTC/ETH</li>
+              <li>• Mock price feed</li>
+              <li>• Portfolio tracking</li>
+              <li>• DeFi integration sim</li>
+            </ul>
+          </div>
+          <div class="glass-panel p-6 rounded-xl border-t-2 border-t-blue-500 bg-slate-900/50 border-white/5">
+            <h3 class="text-white font-bold mb-4 text-sm flex items-center gap-2"><i class="fas fa-globe text-blue-400"></i> Pagamentos</h3>
+            <ul class="space-y-1 text-xs text-slate-400">
+              <li>• Transferências PIX</li>
+              <li>• Pagamentos globais</li>
+              <li>• Histórico filtrado</li>
+              <li>• Status em tempo real</li>
+            </ul>
+          </div>
+          <div class="glass-panel p-6 rounded-xl border-t-2 border-t-purple-500 bg-slate-900/50 border-white/5">
+            <h3 class="text-white font-bold mb-4 text-sm flex items-center gap-2"><i class="fas fa-shield-alt text-purple-400"></i> Segurança</h3>
+            <ul class="space-y-1 text-xs text-slate-400">
+              <li>• HTTPS (Vercel TLS)</li>
+              <li>• CSP headers</li>
+              <li>• Dados mascarados</li>
+              <li>• Session handling</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CODE SNIPPET -->
+      <section class="bg-slate-900 rounded-xl overflow-hidden border border-slate-800 shadow-2xl font-mono text-xs md:text-sm">
+        <div class="bg-slate-950 px-4 py-2 flex items-center justify-between border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="text-emerald-400"><i class="fas fa-coins"></i></span>
+            <span class="text-slate-500">utils/formatCurrency.ts</span>
+          </div>
+          <span class="text-slate-600">Internacionalização de valores</span>
+        </div>
+        <div class="p-6 text-slate-300 overflow-x-auto">
+          <pre><code><span class="text-slate-500">// Formatação consistente — nunca número "cru" na UI</span>
+<span class="text-purple-400">export function</span> <span class="text-green-400">formatCurrency</span>(
+  value: <span class="text-blue-400">number</span>,
+  currency: <span class="text-blue-400">string</span> = <span class="text-green-300">'BRL'</span>,
+  locale: <span class="text-blue-400">string</span> = <span class="text-green-300">'pt-BR'</span>
+): <span class="text-blue-400">string</span> {
+  <span class="text-purple-400">return new</span> <span class="text-yellow-300">Intl.NumberFormat</span>(locale, {
+    style: <span class="text-green-300">'currency'</span>,
+    currency,
+    minimumFractionDigits: <span class="text-orange-400">2</span>,
+  }).<span class="text-green-400">format</span>(value);
+}
+
+<span class="text-slate-500">// Uso: formatCurrency(1250.5) → "R$ 1.250,50"</span>
+<span class="text-slate-500">// Uso: formatCurrency(500, 'USD', 'en-US') → "$500.00"</span></code></pre>
+        </div>
+      </section>
+
+      <!-- DESAFIO: UX DEFI -->
+      <section class="grid md:grid-cols-2 gap-12">
+        <div class="space-y-6">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <span class="w-8 h-8 rounded bg-yellow-500/10 flex items-center justify-center text-yellow-500 text-sm"><i class="fas fa-fire"></i></span>
+            <span data-i18n="of_challenge_title">DeFi sem Alienar Usuários</span>
+          </h2>
+          <p class="text-slate-400 leading-relaxed" data-i18n="of_challenge_desc">
+            O maior desafio de UX foi apresentar conceitos de DeFi (yield farming, liquidity pools, staking) de forma que um usuário de banco digital comum entendesse. O jargão técnico de cripto afasta a maioria dos usuários — mas simplificar demais tira a credibilidade técnica da plataforma.
+          </p>
+        </div>
+        <div class="space-y-6">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <span class="w-8 h-8 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-sm"><i class="fas fa-check-circle"></i></span>
+            <span data-i18n="of_solution2_title">Progressive Disclosure</span>
+          </h2>
+          <p class="text-slate-400 leading-relaxed" data-i18n="of_solution2_desc">
+            Apliquei o padrão de <strong class="text-white">progressive disclosure</strong> — a interface mostra termos familiares ("rendimento", "reserva") com acesso opcional ao termo técnico DeFi para usuários avançados. Tooltips contextual explicam cada conceito sem poluir a UI principal. Dois públicos, uma interface.
+          </p>
+        </div>
+      </section>
+
+      <!-- APRENDIZADOS -->
+      <section class="glass-panel rounded-2xl p-8 border border-white/5 bg-slate-900/50">
+        <h2 class="text-2xl font-bold text-white mb-6" data-i18n="of_learnings_title">Aprendizados</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="space-y-2">
+            <div class="text-emerald-400 font-bold flex items-center gap-2"><i class="fas fa-star"></i> Fintech UX</div>
+            <p class="text-slate-400 text-sm">Em fintech, a percepção de segurança é tão importante quanto a segurança real. Cada detalhe visual comunica confiabilidade ou a falta dela.</p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-teal-400 font-bold flex items-center gap-2"><i class="fas fa-star"></i> Tipagem</div>
+            <p class="text-slate-400 text-sm">TypeScript strict com tipos explícitos para cada entidade financeira (Transaction, Wallet, Asset) prevenou uma classe inteira de bugs que seriam críticos em produção real.</p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-blue-400 font-bold flex items-center gap-2"><i class="fas fa-star"></i> Loading States</div>
+            <p class="text-slate-400 text-sm">Skeleton screens são obrigatórios em qualquer interface financeira. A ausência deles, com dados "piscando", é suficiente para o usuário abandonar o produto.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="py-12 border-t border-white/5 text-center">
+      <a href="../index.html#projects" class="inline-flex items-center gap-2 text-slate-400 hover:text-emerald-400 transition-colors group">
+        <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+        <span data-i18n="project_back">Voltar para Projetos</span>
+      </a>
+      <p class="text-slate-600 text-sm mt-4">© <span id="year"></span> Wallace Santos.</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </body>
+</html>

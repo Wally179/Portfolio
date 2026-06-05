@@ -77,50 +77,41 @@ async function runTerminal() {
 setTimeout(runTerminal, 1000);
 
 /* =========================================
-   STICKY SCROLL PROJECTS (Lógica Corrigida)
+   STICKY SCROLL PROJECTS (4 projetos reais)
    ========================================= */
 
-const projectIds = ["bloom", "festfast", "blueprint"];
+const projectIds = ["bloom", "naquadra", "nuuvallace", "ondafinance"];
 
 function updateProjectUI(activeIndex) {
   projectIds.forEach((id, index) => {
     const content = document.getElementById(`content-${id}`);
     const tab = document.getElementById(`tab-${id}`);
+    const dot = document.getElementById(`dot-${index}`);
 
     if (!content || !tab) return;
 
     if (index === activeIndex) {
       // Ativar
-      content.classList.remove(
-        "opacity-0",
-        "translate-y-10",
-        "pointer-events-none"
-      );
-      content.classList.add(
-        "opacity-100",
-        "translate-y-0",
-        "pointer-events-auto",
-        "z-10"
-      );
-
+      content.classList.remove("opacity-0", "translate-y-10", "pointer-events-none");
+      content.classList.add("opacity-100", "translate-y-0", "pointer-events-auto", "z-10");
       tab.classList.add("active", "text-emerald-400");
       tab.classList.remove("text-slate-500");
+      // Dot ativo
+      if (dot) {
+        dot.classList.add("bg-emerald-500", "scale-125");
+        dot.classList.remove("bg-slate-600");
+      }
     } else {
       // Desativar
-      content.classList.add(
-        "opacity-0",
-        "translate-y-10",
-        "pointer-events-none"
-      );
-      content.classList.remove(
-        "opacity-100",
-        "translate-y-0",
-        "pointer-events-auto",
-        "z-10"
-      );
-
+      content.classList.add("opacity-0", "translate-y-10", "pointer-events-none");
+      content.classList.remove("opacity-100", "translate-y-0", "pointer-events-auto", "z-10");
       tab.classList.remove("active", "text-emerald-400");
       tab.classList.add("text-slate-500");
+      // Dot inativo
+      if (dot) {
+        dot.classList.remove("bg-emerald-500", "scale-125");
+        dot.classList.add("bg-slate-600");
+      }
     }
   });
 }
@@ -132,45 +123,42 @@ window.addEventListener("scroll", () => {
 
   if (!track) return;
 
-  // Cálculos matemáticos precisos
   const rect = track.getBoundingClientRect();
   const trackHeight = track.offsetHeight - window.innerHeight;
-
-  // Progress vai de 0 a 1
   const progress = Math.max(0, Math.min(1, -rect.top / trackHeight));
 
   if (progressBar) {
     progressBar.style.width = `${progress * 100}%`;
   }
 
-  // Define qual projeto mostrar (0, 1 ou 2)
+  // 4 projetos: bloom (0-0.25), naquadra (0.25-0.5), nuuvallace (0.5-0.75), ondafinance (0.75+)
   let activeIndex = 0;
-  if (progress > 0.66) activeIndex = 2; // Blueprint (Fim)
-  else if (progress > 0.33) activeIndex = 1; // FestFast (Meio)
-  else activeIndex = 0; // Bloom (Início)
+  if (progress > 0.75) activeIndex = 3;
+  else if (progress > 0.5) activeIndex = 2;
+  else if (progress > 0.25) activeIndex = 1;
+  else activeIndex = 0;
 
   updateProjectUI(activeIndex);
 });
 
-// 2. FUNÇÃO DE CLIQUE (Correção do "Scroll Aleatório")
+// 2. FUNÇÃO DE CLIQUE (Scroll para projeto específico)
 function scrollToProject(index) {
   const track = document.getElementById("projects-scroll-track");
   if (!track) return;
 
-  // CORREÇÃO AQUI:
-  // Pegamos a posição absoluta do elemento na página usando getBoundingClientRect + scrollY
-  // Isso garante que ele ache o lugar certo independente de estar dentro de divs relativas.
   const trackTopAbsolute = track.getBoundingClientRect().top + window.scrollY;
   const scrollableHeight = track.offsetHeight - window.innerHeight;
 
-  // Definimos "pontos seguros" para garantir que caia no meio do projeto
-  // Bloom (10%), FestFast (50%), Blueprint (90%)
-  const safePoints = [0.1, 0.5, 0.9];
+  // Pontos seguros para 4 projetos: 10%, 35%, 60%, 85%
+  const safePoints = [0.1, 0.35, 0.6, 0.85];
 
   const targetScroll = trackTopAbsolute + scrollableHeight * safePoints[index];
 
-  window.scrollTo({
-    top: targetScroll,
-    behavior: "smooth",
-  });
+  window.scrollTo({ top: targetScroll, behavior: "smooth" });
 }
+
+// 3. COPYRIGHT DINÂMICO
+document.addEventListener("DOMContentLoaded", () => {
+  const yearEl = document.getElementById("copyright-year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+});

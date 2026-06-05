@@ -4,14 +4,15 @@
     <link rel="icon" type="image/png" href="../assets/logo.svg" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bloom Project | Engenharia de Software</title>
+    <title>Bloom by IMPACT | Case Study — Wallace Santos</title>
+    <meta name="description" content="Case study do Bloom by IMPACT — plataforma SaaS para conformidade ESG com os ODS da ONU, com virtualização customizada para 25.000+ nós no DOM." />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../css/style.css" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <script>
       tailwind.config = {
@@ -113,22 +114,19 @@
         </p>
 
         <div class="flex flex-wrap justify-center gap-3 pt-4 opacity-80">
-          <span
-            class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-400"
-            ><i class="fab fa-react mr-1"></i> React</span
-          >
-          <span
-            class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-300"
-            ><i class="fab fa-js mr-1"></i> TypeScript</span
-          >
-          <span
-            class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-pink-400"
-            ><i class="fas fa-paint-brush mr-1"></i> Styled Components</span
-          >
-          <span
-            class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-purple-400"
-            ><i class="fas fa-vial mr-1"></i> Jest</span
-          >
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-400"><i class="fab fa-react mr-1"></i> React</span>
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-300"><i class="fab fa-js mr-1"></i> TypeScript</span>
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-pink-400"><i class="fas fa-paint-brush mr-1"></i> Styled Components</span>
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-500"><i class="fas fa-palette mr-1"></i> MUI</span>
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-purple-400"><i class="fas fa-vial mr-1"></i> Jest</span>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 pt-4">
+          <a href="https://www.bloombyimpact.com" target="_blank"
+            class="inline-flex items-center px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg transition-all shadow-lg shadow-emerald-500/20 gap-2">
+            <i class="fas fa-external-link-alt text-sm"></i>
+            Ver Site Oficial
+          </a>
         </div>
       </div>
     </header>
@@ -339,9 +337,14 @@
     </main>
 
     <footer class="py-12 border-t border-white/5 text-center">
-      <p class="text-slate-600 text-sm">© 2025 Wallace Santos.</p>
+      <a href="../index.html#projects" class="inline-flex items-center gap-2 text-slate-400 hover:text-emerald-400 transition-colors group">
+        <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+        <span data-i18n="project_back">Voltar para Projetos</span>
+      </a>
+      <p class="text-slate-600 text-sm mt-4">&copy; <span id="year"></span> Wallace Santos.</p>
     </footer>
 
     <script src="../js/main.js"></script>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
   </body>
 </html>

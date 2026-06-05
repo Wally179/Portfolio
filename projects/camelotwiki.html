@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <link rel="icon" type="image/png" href="../assets/logo.svg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Camelot Wiki | Case Study — Wallace Santos</title>
+    <meta name="description" content="Case study do Camelot Wiki — plataforma de wiki para organização de lore, personagens e worldbuilding construída com Next.js e TypeScript." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Space Grotesk", "sans-serif"],
+              mono: ["Fira Code", "monospace"],
+            },
+            colors: {
+              slate: { 850: "#1e293b", 900: "#0f172a", 950: "#020617" },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="antialiased bg-slate-950 text-slate-300 selection:bg-amber-500 selection:text-white">
+
+    <!-- NAV -->
+    <nav class="fixed top-6 left-0 right-0 z-50 w-11/12 max-w-5xl mx-auto">
+      <div class="glass-panel rounded-full px-6 py-3 flex justify-between items-center bg-slate-900/80 backdrop-blur-md border border-white/10 shadow-lg">
+        <span class="font-display font-bold text-xl text-white">Camelot<span class="text-amber-400"> Wiki</span><span class="text-amber-400">.</span></span>
+        <div class="flex items-center gap-6">
+          <div class="flex gap-3">
+            <button onclick="changeLanguage('pt')" class="hover:scale-110 transition-transform opacity-80 hover:opacity-100" title="Português">
+              <img src="https://flagcdn.com/w40/br.png" alt="PT" class="w-6 h-auto rounded shadow-sm" />
+            </button>
+            <button onclick="changeLanguage('en')" class="hover:scale-110 transition-transform opacity-50 hover:opacity-100" title="English">
+              <img src="https://flagcdn.com/w40/us.png" alt="EN" class="w-6 h-auto rounded shadow-sm" />
+            </button>
+          </div>
+          <a href="../index.html#projects" class="text-sm font-medium hover:text-amber-400 transition-colors flex items-center gap-2 group border-l border-white/10 pl-6">
+            <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+            <span data-i18n="project_back">Voltar</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="pt-40 pb-20 px-6 relative overflow-hidden">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-amber-500/6 rounded-full blur-[120px] -z-10"></div>
+      <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-yellow-500/4 rounded-full blur-[100px] -z-10"></div>
+
+      <div class="max-w-4xl mx-auto text-center space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          KNOWLEDGE BASE / WIKI PLATFORM
+        </div>
+
+        <h1 class="font-display text-4xl md:text-6xl font-bold text-white tracking-tight mb-4">
+          Camelot <span class="text-amber-400">Wiki</span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed" data-i18n="cw_hero_desc">
+          Plataforma wiki para organização de lore, personagens e elementos de worldbuilding — uma solução completa de knowledge base com busca, hierarquia de conteúdo e navegação contextual.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3 pt-4 opacity-80">
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-400"><i class="fab fa-react mr-1"></i>Next.js</span>
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-300"><i class="fas fa-code mr-1"></i>TypeScript</span>
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-amber-400"><i class="fas fa-book mr-1"></i>Wiki / CMS</span>
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-purple-400"><i class="fas fa-search mr-1"></i>Full-text Search</span>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 pt-4">
+          <a href="https://camelot-wiki.vercel.app" target="_blank" class="inline-flex items-center px-6 py-3 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-lg transition-all shadow-lg shadow-amber-500/20 gap-2">
+            <i class="fas fa-external-link-alt text-sm"></i>
+            <span data-i18n="btn_view_live">Ver Demo</span>
+          </a>
+          <a href="https://github.com/Wally179/camelot-wiki" target="_blank" class="inline-flex items-center px-6 py-3 border border-white/10 hover:bg-white/5 text-white font-medium rounded-lg transition-all gap-2">
+            <i class="fab fa-github"></i>
+            <span data-i18n="btn_view_code">Ver Código</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- SCREENSHOT -->
+    <section class="max-w-5xl mx-auto px-6 mb-24">
+      <div class="relative group">
+        <div class="absolute -inset-1 bg-gradient-to-r from-amber-500 to-yellow-600 rounded-2xl opacity-15 group-hover:opacity-30 transition duration-1000 blur"></div>
+        <div class="relative rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900">
+          <img src="../assets/images/camelotwiki-print.jpg" alt="Camelot Wiki — Worldbuilding Platform" class="w-full h-auto" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <main class="max-w-5xl mx-auto px-6 pb-24 space-y-24">
+
+      <!-- CONTEXTO -->
+      <section class="grid md:grid-cols-12 gap-12 border-b border-white/5 pb-16">
+        <div class="md:col-span-4">
+          <h2 class="text-2xl font-bold text-white mb-4" data-i18n="cw_context_title">A Proposta</h2>
+          <div class="w-12 h-1 bg-amber-500 rounded mb-6"></div>
+        </div>
+        <div class="md:col-span-8 space-y-6 text-slate-400 leading-relaxed">
+          <p data-i18n="cw_context_p1">
+            Escritores de ficção, game masters de RPG e criadores de conteúdo de fantasia enfrentam o mesmo problema: <strong class="text-white">manter consistência em universos complexos</strong>. Nomes, datas, relacionamentos, regras de magia — tudo precisa de uma fonte da verdade acessível. O Camelot Wiki é essa fonte.
+          </p>
+          <p data-i18n="cw_context_p2">
+            O projeto foi uma oportunidade de aprofundar <strong class="text-white">arquitetura de conteúdo orientada a grafos</strong> — cada artigo pode ser uma entidade (personagem, local, item) com relações explícitas a outros artigos. Diferente de um blog linear, o grafo de relações é navegável e explorável.
+          </p>
+        </div>
+      </section>
+
+      <!-- ARQUITETURA DE CONTEÚDO -->
+      <section>
+        <h2 class="text-3xl font-display font-bold text-white mb-10 text-center">
+          Arquitetura de <span class="text-amber-400">Conteúdo</span>
+        </h2>
+
+        <div class="glass-panel rounded-xl p-6 mb-8 border border-white/5 bg-slate-900/50">
+          <div class="font-mono text-xs md:text-sm overflow-x-auto">
+            <div class="text-slate-500 mb-4 text-center">// Modelo de entidades (TypeScript)</div>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="border border-amber-500/30 rounded-lg p-4 bg-amber-500/5">
+                <div class="text-amber-400 font-bold mb-2">Character</div>
+                <div class="text-slate-400 text-xs space-y-1">
+                  <div><span class="text-purple-400">id</span>: string</div>
+                  <div><span class="text-purple-400">name</span>: string</div>
+                  <div><span class="text-purple-400">aliases</span>: string[]</div>
+                  <div><span class="text-purple-400">relations</span>: Relation[]</div>
+                  <div><span class="text-purple-400">lore</span>: LoreEntry[]</div>
+                </div>
+              </div>
+              <div class="border border-blue-500/30 rounded-lg p-4 bg-blue-500/5">
+                <div class="text-blue-400 font-bold mb-2">Location</div>
+                <div class="text-slate-400 text-xs space-y-1">
+                  <div><span class="text-purple-400">id</span>: string</div>
+                  <div><span class="text-purple-400">name</span>: string</div>
+                  <div><span class="text-purple-400">region</span>: Region</div>
+                  <div><span class="text-purple-400">inhabitants</span>: Ref[]</div>
+                  <div><span class="text-purple-400">events</span>: Event[]</div>
+                </div>
+              </div>
+              <div class="border border-purple-500/30 rounded-lg p-4 bg-purple-500/5">
+                <div class="text-purple-400 font-bold mb-2">Relation</div>
+                <div class="text-slate-400 text-xs space-y-1">
+                  <div><span class="text-purple-400">type</span>: RelationType</div>
+                  <div><span class="text-purple-400">targetId</span>: string</div>
+                  <div><span class="text-purple-400">targetType</span>: EntityType</div>
+                  <div><span class="text-purple-400">description</span>?: string</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-6">
+          <div class="glass-panel p-6 rounded-xl border-t-2 border-t-amber-500 bg-slate-900/50 border-white/5">
+            <h3 class="text-white font-bold mb-4 text-sm flex items-center gap-2"><i class="fas fa-search text-amber-400"></i> Busca</h3>
+            <ul class="space-y-2 text-xs text-slate-400">
+              <li>• Full-text search</li>
+              <li>• Busca por tipo</li>
+              <li>• Resultados rankeados</li>
+              <li>• Busca por alias</li>
+            </ul>
+          </div>
+          <div class="glass-panel p-6 rounded-xl border-t-2 border-t-blue-500 bg-slate-900/50 border-white/5">
+            <h3 class="text-white font-bold mb-4 text-sm flex items-center gap-2"><i class="fas fa-sitemap text-blue-400"></i> Navegação</h3>
+            <ul class="space-y-2 text-xs text-slate-400">
+              <li>• Sidebar hierárquica</li>
+              <li>• Breadcrumbs dinâmicos</li>
+              <li>• Links relacionados</li>
+              <li>• Mapa de relações</li>
+            </ul>
+          </div>
+          <div class="glass-panel p-6 rounded-xl border-t-2 border-t-purple-500 bg-slate-900/50 border-white/5">
+            <h3 class="text-white font-bold mb-4 text-sm flex items-center gap-2"><i class="fas fa-edit text-purple-400"></i> Conteúdo</h3>
+            <ul class="space-y-2 text-xs text-slate-400">
+              <li>• Markdown rendering</li>
+              <li>• Imagens de referência</li>
+              <li>• Histórico de edições</li>
+              <li>• Tags e categorias</li>
+            </ul>
+          </div>
+          <div class="glass-panel p-6 rounded-xl border-t-2 border-t-green-500 bg-slate-900/50 border-white/5">
+            <h3 class="text-white font-bold mb-4 text-sm flex items-center gap-2"><i class="fas fa-project-diagram text-green-400"></i> Grafo</h3>
+            <ul class="space-y-2 text-xs text-slate-400">
+              <li>• Relações tipadas</li>
+              <li>• Referências cruzadas</li>
+              <li>• Consistência RI</li>
+              <li>• Orphan detection</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- DECISÕES TÉCNICAS -->
+      <section class="grid md:grid-cols-2 gap-12">
+        <div class="space-y-6">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <span class="w-8 h-8 rounded bg-amber-500/10 flex items-center justify-center text-amber-500 text-sm"><i class="fas fa-database"></i></span>
+            <span data-i18n="cw_decision1_title">Dados como Grafo</span>
+          </h2>
+          <p class="text-slate-400 leading-relaxed" data-i18n="cw_decision1_desc">
+            A estrutura de dados central é um <strong class="text-white">grafo de entidades com arestas tipadas</strong>. "Merlim é aliado de Arthur" é uma aresta <code class="text-amber-400 text-sm bg-slate-900 px-1 rounded">ALLY_OF</code> entre dois nós do tipo Character. Esse modelo permite navegar relações em qualquer direção — e detectar inconsistências como relações circulares ou referências a entidades inexistentes.
+          </p>
+        </div>
+        <div class="space-y-6">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <span class="w-8 h-8 rounded bg-blue-500/10 flex items-center justify-center text-blue-500 text-sm"><i class="fas fa-file-code"></i></span>
+            <span data-i18n="cw_decision2_title">MDX para Lore</span>
+          </h2>
+          <p class="text-slate-400 leading-relaxed" data-i18n="cw_decision2_desc">
+            O conteúdo lore é escrito em <strong class="text-white">MDX</strong> — Markdown com suporte a componentes React. Isso permite que o texto narrativo ("Arthur nasceu em Camelot...") seja intercalado com componentes interativos como mapas, tabelas de estatísticas e árvores de relações, sem sair do fluxo natural de escrita.
+          </p>
+        </div>
+      </section>
+
+      <!-- DESAFIO: ESCANEABILIDADE -->
+      <section class="glass-panel rounded-2xl p-8 border border-white/5 bg-slate-900/50">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-4">
+            <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+              <span class="w-8 h-8 rounded bg-red-500/10 flex items-center justify-center text-red-500 text-sm"><i class="fas fa-eye"></i></span>
+              <span data-i18n="cw_challenge_title">Escaneabilidade em Conteúdo Denso</span>
+            </h2>
+            <p class="text-slate-400 leading-relaxed text-sm" data-i18n="cw_challenge_desc">
+              Wikis falham quando são "paredes de texto". O desafio foi criar uma hierarquia visual que permitisse ao leitor <strong class="text-white">escanear antes de ler</strong>. Infoboxes no lado direito, seções colapsáveis, marcações de spoiler e níveis de detalhe progressivo foram a solução.
+            </p>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-6 h-6 rounded bg-amber-500/20 flex items-center justify-center text-amber-400 text-xs shrink-0"><i class="fas fa-check"></i></span>
+              <span class="text-slate-400">Infobox lateral com dados estruturados</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-6 h-6 rounded bg-amber-500/20 flex items-center justify-center text-amber-400 text-xs shrink-0"><i class="fas fa-check"></i></span>
+              <span class="text-slate-400">TOC (Table of Contents) flutuante</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-6 h-6 rounded bg-amber-500/20 flex items-center justify-center text-amber-400 text-xs shrink-0"><i class="fas fa-check"></i></span>
+              <span class="text-slate-400">Seções colapsáveis para detalhes extensos</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-6 h-6 rounded bg-amber-500/20 flex items-center justify-center text-amber-400 text-xs shrink-0"><i class="fas fa-check"></i></span>
+              <span class="text-slate-400">Spoiler tags para revelar conteúdo sensível</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-6 h-6 rounded bg-amber-500/20 flex items-center justify-center text-amber-400 text-xs shrink-0"><i class="fas fa-check"></i></span>
+              <span class="text-slate-400">Tipografia com contraste e espaçamento rigorosos</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- APRENDIZADOS -->
+      <section class="glass-panel rounded-2xl p-8 border border-white/5 bg-amber-500/[0.03]">
+        <h2 class="text-2xl font-bold text-white mb-6" data-i18n="cw_learnings_title">Aprendizados</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="space-y-2">
+            <div class="text-amber-400 font-bold flex items-center gap-2"><i class="fas fa-star"></i> Modelagem</div>
+            <p class="text-slate-400 text-sm">Modelar dados como grafos exige pensar em relações bidirecionais desde o início. Adicionar uma direção depois quebra toda a lógica de traversal — vale o planejamento antecipado.</p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-blue-400 font-bold flex items-center gap-2"><i class="fas fa-star"></i> Content UX</div>
+            <p class="text-slate-400 text-sm">Hierarquia visual em plataformas de conteúdo é mais difícil que em apps transacionais. As regras são as mesmas (contraste, escaneabilidade, ritmo), mas a escala de conteúdo amplifica cada erro.</p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-purple-400 font-bold flex items-center gap-2"><i class="fas fa-star"></i> MDX</div>
+            <p class="text-slate-400 text-sm">MDX é poderoso mas requer pipeline cuidadoso. Configurar remark/rehype plugins para slugs, syntax highlighting e links automáticos entre artigos foi a parte mais trabalhosa — e mais valiosa.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="py-12 border-t border-white/5 text-center">
+      <a href="../index.html#projects" class="inline-flex items-center gap-2 text-slate-400 hover:text-amber-400 transition-colors group">
+        <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+        <span data-i18n="project_back">Voltar para Projetos</span>
+      </a>
+      <p class="text-slate-600 text-sm mt-4">© <span id="year"></span> Wallace Santos.</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </body>
+</html>

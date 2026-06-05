@@ -28,6 +28,13 @@ body {
 .glass-panel:hover {
   background: rgba(255, 255, 255, 0.05);
   border-color: rgba(16, 185, 129, 0.3); /* Verde Emerald */
+  /* Removido: transform global causava micro-salto na navbar */
+}
+
+/* Hover com lift apenas em cards interativos explícitos */
+.glass-panel-lift:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(16, 185, 129, 0.3);
   transform: translateY(-2px);
 }
 
@@ -128,4 +135,18 @@ body {
 /* Esconde conteúdo inativo */
 .hidden {
   display: none;
+}
+
+/* =========================================
+   DOT INDICATORS (Navegação dos projetos)
+   ========================================= */
+.project-dot {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  padding: 0;
+}
+
+.project-dot.bg-emerald-500 {
+  transform: scale(1.4);
 }

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <link rel="icon" type="image/png" href="../assets/logo.svg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuuvallace | Case Study — Wallace Santos</title>
+    <meta name="description" content="Case study do Nuuvallace — marketplace de jogos digitais inspirado na Nuuvem, com catálogo completo, carrinho e arquitetura frontend escalável." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Space Grotesk", "sans-serif"],
+              mono: ["Fira Code", "monospace"],
+            },
+            colors: {
+              slate: { 850: "#1e293b", 900: "#0f172a", 950: "#020617" },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="antialiased bg-slate-950 text-slate-300 selection:bg-indigo-500 selection:text-white">
+
+    <!-- NAV -->
+    <nav class="fixed top-6 left-0 right-0 z-50 w-11/12 max-w-5xl mx-auto">
+      <div class="glass-panel rounded-full px-6 py-3 flex justify-between items-center bg-slate-900/80 backdrop-blur-md border border-white/10 shadow-lg">
+        <span class="font-display font-bold text-xl text-white">Nuuval<span class="text-indigo-400">lace</span><span class="text-indigo-400">.</span></span>
+        <div class="flex items-center gap-6">
+          <div class="flex gap-3">
+            <button onclick="changeLanguage('pt')" class="hover:scale-110 transition-transform opacity-80 hover:opacity-100" title="Português">
+              <img src="https://flagcdn.com/w40/br.png" alt="PT" class="w-6 h-auto rounded shadow-sm" />
+            </button>
+            <button onclick="changeLanguage('en')" class="hover:scale-110 transition-transform opacity-50 hover:opacity-100" title="English">
+              <img src="https://flagcdn.com/w40/us.png" alt="EN" class="w-6 h-auto rounded shadow-sm" />
+            </button>
+          </div>
+          <a href="../index.html#projects" class="text-sm font-medium hover:text-indigo-400 transition-colors flex items-center gap-2 group border-l border-white/10 pl-6">
+            <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+            <span data-i18n="project_back">Voltar</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="pt-40 pb-20 px-6 relative overflow-hidden">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-indigo-500/8 rounded-full blur-[120px] -z-10"></div>
+      <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-purple-500/5 rounded-full blur-[100px] -z-10"></div>
+
+      <div class="max-w-4xl mx-auto text-center space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+          DIGITAL GAME STORE
+        </div>
+
+        <h1 class="font-display text-4xl md:text-6xl font-bold text-white tracking-tight mb-4">
+          Nuuval<span class="text-indigo-400">lace</span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed" data-i18n="nv_hero_desc">
+          Marketplace de jogos digitais com catálogo completo, carrinho funcional, filtros avançados por categoria e arquitetura frontend escalável — inspirado na experiência da Nuuvem.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3 pt-4 opacity-80">
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-400"><i class="fab fa-react mr-1"></i>Next.js</span>
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-300"><i class="fas fa-code mr-1"></i>TypeScript</span>
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-cyan-400"><i class="fab fa-css3 mr-1"></i>CSS Modules</span>
+          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-purple-400"><i class="fas fa-store mr-1"></i>E-Commerce</span>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 pt-4">
+          <a href="https://nuuvallace.vercel.app" target="_blank" class="inline-flex items-center px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg transition-all shadow-lg shadow-indigo-500/20 gap-2">
+            <i class="fas fa-external-link-alt text-sm"></i>
+            <span data-i18n="btn_view_live">Ver Demo</span>
+          </a>
+          <a href="https://github.com/Wally179/Nuuvallace" target="_blank" class="inline-flex items-center px-6 py-3 border border-white/10 hover:bg-white/5 text-white font-medium rounded-lg transition-all gap-2">
+            <i class="fab fa-github"></i>
+            <span data-i18n="btn_view_code">Ver Código</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- SCREENSHOT -->
+    <section class="max-w-5xl mx-auto px-6 mb-24">
+      <div class="relative group">
+        <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-2xl opacity-20 group-hover:opacity-40 transition duration-1000 blur"></div>
+        <div class="relative rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900">
+          <img src="../assets/images/nuuvallace-print.jpg" alt="Nuuvallace — Digital Game Store" class="w-full h-auto" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <main class="max-w-5xl mx-auto px-6 pb-24 space-y-24">
+
+      <!-- CONTEXTO -->
+      <section class="grid md:grid-cols-12 gap-12 border-b border-white/5 pb-16">
+        <div class="md:col-span-4">
+          <h2 class="text-2xl font-bold text-white mb-4" data-i18n="nv_context_title">O Objetivo</h2>
+          <div class="w-12 h-1 bg-indigo-500 rounded mb-6"></div>
+        </div>
+        <div class="md:col-span-8 space-y-6 text-slate-400 leading-relaxed">
+          <p data-i18n="nv_context_p1">
+            O Nuuvallace foi construído como um <strong class="text-white">showcase de frontend e-commerce</strong> — um dos tipos de aplicação mais comuns em vagas front-end, mas que poucos candidatos demonstram domínio real. O projeto vai além de uma "lista de produtos": tem carrinho com persistência em localStorage, filtros multi-critério, buscas, e uma arquitetura de componentes pensada para escala.
+          </p>
+          <p data-i18n="nv_context_p2">
+            A escolha da <strong class="text-white">Nuuvem como inspiração</strong> foi intencional — é um produto real brasileiro que o público tech conhece, o que facilita a contextualização durante uma entrevista. "Você conhece a Nuuvem? Fiz um clone técnico dela."
+          </p>
+        </div>
+      </section>
+
+      <!-- STACK -->
+      <section>
+        <h2 class="text-3xl font-display font-bold text-white mb-10 text-center">
+          Arquitetura <span class="text-indigo-400">&</span> Decisões
+        </h2>
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+          <div class="glass-panel p-6 rounded-xl border-t-2 border-t-blue-500 bg-slate-900/50 border-white/5">
+            <h3 class="text-white font-bold mb-4 flex items-center gap-2"><i class="fab fa-react text-blue-400"></i> UI Layer</h3>
+            <ul class="space-y-2 text-sm text-slate-400">
+              <li>• Next.js (App Router)</li>
+              <li>• TypeScript strict</li>
+              <li>• CSS Modules</li>
+              <li>• Componentes atômicos</li>
+              <li>• Responsivo mobile-first</li>
+            </ul>
+          </div>
+          <div class="glass-panel p-6 rounded-xl border-t-2 border-t-indigo-500 bg-slate-900/50 border-white/5">
+            <h3 class="text-white font-bold mb-4 flex items-center gap-2"><i class="fas fa-shopping-cart text-indigo-400"></i> State</h3>
+            <ul class="space-y-2 text-sm text-slate-400">
+              <li>• React Context API</li>
+              <li>• useReducer pattern</li>
+              <li>• localStorage persist</li>
+              <li>• Otimistic updates</li>
+              <li>• Cart count badge</li>
+            </ul>
+          </div>
+          <div class="glass-panel p-6 rounded-xl border-t-2 border-t-purple-500 bg-slate-900/50 border-white/5">
+            <h3 class="text-white font-bold mb-4 flex items-center gap-2"><i class="fas fa-filter text-purple-400"></i> Features</h3>
+            <ul class="space-y-2 text-sm text-slate-400">
+              <li>• Busca por nome</li>
+              <li>• Filtro por categoria</li>
+              <li>• Ordenação por preço</li>
+              <li>• Favoritos</li>
+              <li>• Detalhes do produto</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- DECISÃO TÉCNICA: CSS Modules vs Tailwind -->
+      <section class="grid md:grid-cols-2 gap-12">
+        <div class="space-y-6">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <span class="w-8 h-8 rounded bg-indigo-500/10 flex items-center justify-center text-indigo-500 text-sm"><i class="fas fa-question"></i></span>
+            <span data-i18n="nv_decision1_title">CSS Modules — Por quê?</span>
+          </h2>
+          <p class="text-slate-400 leading-relaxed" data-i18n="nv_decision1_desc">
+            Escolhi CSS Modules ao invés de Tailwind para este projeto por uma razão específica: <strong class="text-white">demonstrar que sei CSS de verdade</strong>. Qualquer dev usa Tailwind — mas escrever CSS escalável, sem conflitos de escopo, com naming semântico e variáveis CSS é uma habilidade rara. CSS Modules garante escopo local por padrão, sem poluir o global.
+          </p>
+        </div>
+        <div class="space-y-6">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <span class="w-8 h-8 rounded bg-purple-500/10 flex items-center justify-center text-purple-500 text-sm"><i class="fas fa-box"></i></span>
+            <span data-i18n="nv_decision2_title">Context vs Redux</span>
+          </h2>
+          <p class="text-slate-400 leading-relaxed" data-i18n="nv_decision2_desc">
+            Para o carrinho, optei por Context API + useReducer ao invés de Redux. A justificativa é clara: <strong class="text-white">a ferramenta certa para o escopo certo</strong>. Um marketplace com estado de carrinho não precisa do overhead do Redux. O padrão Reducer traz previsibilidade sem complexidade desnecessária — e demonstra que entendo quando usar cada abordagem.
+          </p>
+        </div>
+      </section>
+
+      <!-- CODE SNIPPET -->
+      <section class="bg-slate-900 rounded-xl overflow-hidden border border-slate-800 shadow-2xl font-mono text-xs md:text-sm">
+        <div class="bg-slate-950 px-4 py-2 flex items-center justify-between border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="text-blue-400"><i class="fab fa-react"></i></span>
+            <span class="text-slate-500">context/CartContext.tsx</span>
+          </div>
+          <span class="text-slate-600">Cart State Management</span>
+        </div>
+        <div class="p-6 text-slate-300 overflow-x-auto">
+          <pre><code><span class="text-purple-400">type</span> <span class="text-yellow-300">CartAction</span> =
+  | { type: <span class="text-green-300">'ADD_ITEM'</span>; payload: <span class="text-yellow-300">Game</span> }
+  | { type: <span class="text-green-300">'REMOVE_ITEM'</span>; payload: <span class="text-blue-400">string</span> }
+  | { type: <span class="text-green-300">'CLEAR_CART'</span> };
+
+<span class="text-purple-400">function</span> <span class="text-green-400">cartReducer</span>(state: <span class="text-yellow-300">CartState</span>, action: <span class="text-yellow-300">CartAction</span>) {
+  <span class="text-purple-400">switch</span> (action.type) {
+    <span class="text-purple-400">case</span> <span class="text-green-300">'ADD_ITEM'</span>:
+      <span class="text-purple-400">const</span> exists = state.items.<span class="text-green-400">find</span>(i =&gt; i.id === action.payload.id);
+      <span class="text-purple-400">if</span> (exists) <span class="text-purple-400">return</span> state; <span class="text-slate-500">// idempotente</span>
+      <span class="text-purple-400">return</span> { ...state, items: [...state.items, action.payload] };
+    <span class="text-purple-400">case</span> <span class="text-green-300">'REMOVE_ITEM'</span>:
+      <span class="text-purple-400">return</span> { ...state, items: state.items.<span class="text-green-400">filter</span>(i =&gt; i.id !== action.payload) };
+    <span class="text-purple-400">default</span>: <span class="text-purple-400">return</span> state;
+  }
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- DESAFIOS -->
+      <section class="grid md:grid-cols-2 gap-12">
+        <div class="space-y-6">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <span class="w-8 h-8 rounded bg-red-500/10 flex items-center justify-center text-red-500 text-sm"><i class="fas fa-fire"></i></span>
+            <span data-i18n="nv_challenge_title">Desafio: Filtros Combinados</span>
+          </h2>
+          <p class="text-slate-400 leading-relaxed" data-i18n="nv_challenge_desc">
+            Filtros por categoria + busca por nome + ordenação por preço precisavam ser <strong class="text-white">compostos de forma declarativa</strong>, não imperativa. Um chain de <code class="text-indigo-400 text-sm bg-slate-900 px-1 rounded">ifs</code> aninhados criaria código frágil. O desafio foi manter cada filtro isolado e combinável.
+          </p>
+        </div>
+        <div class="space-y-6">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <span class="w-8 h-8 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-sm"><i class="fas fa-check-circle"></i></span>
+            <span data-i18n="nv_solution_title">Solução: Pipeline Funcional</span>
+          </h2>
+          <p class="text-slate-400 leading-relaxed" data-i18n="nv_solution_desc">
+            Implementei um <strong class="text-white">pipeline de filtros via <code class="text-indigo-400 text-sm bg-slate-900 px-1 rounded">Array.reduce()</code></strong> — cada critério de filtro é uma função pura que recebe e retorna o array. Eles são compostos em sequência. Adicionar um novo filtro significa apenas adicionar uma função pura ao pipeline, sem tocar no código existente (Open/Closed Principle).
+          </p>
+        </div>
+      </section>
+
+      <!-- APRENDIZADOS -->
+      <section class="glass-panel rounded-2xl p-8 border border-white/5 bg-slate-900/50">
+        <h2 class="text-2xl font-bold text-white mb-6" data-i18n="nv_learnings_title">Aprendizados</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="space-y-2">
+            <div class="text-indigo-400 font-bold flex items-center gap-2"><i class="fas fa-star"></i> CSS</div>
+            <p class="text-slate-400 text-sm">CSS Modules força a pensar em escopo e naming desde o início. A experiência reforçou que CSS bem estruturado é tão importante quanto JS bem estruturado.</p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-purple-400 font-bold flex items-center gap-2"><i class="fas fa-star"></i> State</div>
+            <p class="text-slate-400 text-sm">Context + Reducer é subestimado. Para muitos casos de uso, ele é suficiente e muito mais simples que Redux, que deve ser reservado para estados verdadeiramente complexos.</p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-blue-400 font-bold flex items-center gap-2"><i class="fas fa-star"></i> UX</div>
+            <p class="text-slate-400 text-sm">Microtransições (hover nos cards, feedback do carrinho) fazem diferença desproporcional na percepção de qualidade do produto. Vale o investimento.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="py-12 border-t border-white/5 text-center">
+      <a href="../index.html#projects" class="inline-flex items-center gap-2 text-slate-400 hover:text-indigo-400 transition-colors group">
+        <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+        <span data-i18n="project_back">Voltar para Projetos</span>
+      </a>
+      <p class="text-slate-600 text-sm mt-4">© <span id="year"></span> Wallace Santos.</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </body>
+</html>
