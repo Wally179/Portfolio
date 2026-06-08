@@ -21,7 +21,7 @@
 
 Bem-vindo ao repositório do meu portfólio profissional. Este projeto foi desenvolvido para apresentar minha trajetória, habilidades técnicas e visão de produto como **Desenvolvedor & UX Architect**.
 
-🔗 **Acesse online:** [https://wally179.github.io/Basic](https://wally179.github.io/Basic)
+🔗 **Acesse online:** [https://wally179.github.io/Portfolio](https://wally179.github.io/Portfolio)
 
 ## 🧠 Decisão de Engenharia: Por que HTML Puro?
 
@@ -64,7 +64,7 @@ Como o projeto não possui dependências de `npm` ou `node_modules`, é extremam
 
 1.  Clone o repositório:
     ```bash
-    git clone [https://github.com/Wally179/Basic.git](https://github.com/Wally179/Basic.git)
+    git clone [https://github.com/Wally179/Portfolio.git](https://github.com/Wally179/Portfolio.git)
     ```
 2.  Abra o arquivo `index.html` em qualquer navegador.
 3.  (Opcional) Para uma melhor experiência de desenvolvimento, use a extensão **Live Server** do VS Code.
@@ -88,7 +88,7 @@ Se você busca um desenvolvedor que une **código limpo**, **visão de arquitetu
 
 Welcome to my professional portfolio repository. This project was developed to showcase my career path, technical skills, and product vision as a **Developer & UX Architect**.
 
-🔗 **Access Online:** [https://wally179.github.io/Basic](https://wally179.github.io/Basic)
+🔗 **Access Online:** [https://wally179.github.io/Portfolio](https://wally179.github.io/Portfolio)
 
 ## 🧠 Engineering Decision: Why Vanilla HTML?
 
@@ -131,7 +131,7 @@ Since the project has no `npm` or `node_modules` dependencies, it is extremely s
 
 1.  Clone the repository:
     ```bash
-    git clone [https://github.com/Wally179/Basic.git](https://github.com/Wally179/Basic.git)
+    git clone [https://github.com/Wally179/Portfolio.git](https://github.com/Wally179/Portfolio.git)
     ```
 2.  Open the `index.html` file in any browser.
 3.  (Optional) For a better development experience, use the **Live Server** extension in VS Code.
