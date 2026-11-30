@@ -195,6 +195,17 @@ const translations = {
       "Estou pronto para elevar o nível do seu produto com código limpo e design centrado no usuário.",
     footer_linkedin: "Conectar no LinkedIn",
 
+    // --- RECOMMENDATIONS (HOME) ---
+    rec_badge: '<i class="fab fa-linkedin" aria-hidden="true"></i> Recomendação no LinkedIn',
+    rec_title: "O que dizem sobre meu trabalho",
+    rec_quote_p1:
+      '"Trabalhei com o Wallace e, mesmo com pouco tempo de experiência na área de tecnologia, ele mostrou uma velocidade de aprendizado impressionante. Ele tem aquela postura rara: observa, pergunta, estuda e evolui rápido. Dá para ver claramente a curva de crescimento — tanto na comunicação quanto na execução prática. É um profissional comprometido e dedicado que sabe lidar com os ciclos de projeto com a equipe de maneira madura. Foi muito legal acompanhar a trajetória dele e ver o quanto ele se desenvolveu no período que trabalhamos juntos."',
+    rec_quote_p2:
+      '"Sou fã do potencial dele e torço para que encontre desafios que façam essa curva de evolução continuar. Ele merece."',
+    rec_author_role: "Service Delivery Manager · DevMagic",
+    rec_date: "Dezembro de 2025 · LinkedIn",
+    rec_verify: "Ver no LinkedIn",
+
     // --- PAGE: MAYA LMS ---
     maya_badge: "EDTECH MULTI-TENANT · IA &amp; DADOS",
     maya_hero_desc:
@@ -517,6 +528,17 @@ const translations = {
     footer_desc:
       "I'm ready to elevate your product with clean code and user-centered design.",
     footer_linkedin: "Connect on LinkedIn",
+
+    // --- RECOMMENDATIONS (HOME) ---
+    rec_badge: '<i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn Recommendation',
+    rec_title: "What leaders say about my work",
+    rec_quote_p1:
+      '"I worked with Wallace and, even with a short time in the tech industry, he showed an impressive learning speed. He has that rare attitude: he observes, asks questions, studies, and evolves quickly. You can clearly see his growth curve — both in communication and in hands-on execution. He is a committed and dedicated professional who handles project cycles with the team in a mature way. It was great to follow his journey and see how much he developed while we worked together."',
+    rec_quote_p2:
+      '"I\'m a fan of his potential and hope he finds challenges that keep this growth curve going. He deserves it."',
+    rec_author_role: "Service Delivery Manager · DevMagic",
+    rec_date: "December 2025 · LinkedIn",
+    rec_verify: "View on LinkedIn",
 
     // --- PAGE: MAYA LMS ---
     maya_badge: "MULTI-TENANT EDTECH · AI &amp; DATA",
