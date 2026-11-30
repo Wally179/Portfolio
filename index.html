@@ -53,8 +53,8 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
 
-    <link rel="stylesheet" href="css/tailwind.min.css?v=20261130" />
-    <link rel="stylesheet" href="css/style.css?v=20261130" />
+    <link rel="stylesheet" href="css/tailwind.min.css?v=20261130-2" />
+    <link rel="stylesheet" href="css/style.css?v=20261130-2" />
   </head>
 
   <body
@@ -472,18 +472,25 @@
           </div>
 
           <div
-            class="md:glass-panel md:rounded-2xl md:overflow-hidden md:border md:border-slate-800 md:bg-slate-900/90 md:shadow-2xl"
+            class="md:glass-panel md:rounded-2xl md:overflow-hidden md:border md:border-slate-700 md:bg-slate-900/90 md:shadow-2xl"
           >
-            <!-- Clean Tab Bar (Desktop) -->
-            <div
-              class="hidden md:flex items-center justify-between bg-slate-950/90 border-b border-slate-800 px-3"
-            >
+            <!-- Mac Window Titlebar & VS Code Tabs (Desktop) -->
+            <div class="hidden md:block">
               <div
                 id="projects-tablist"
                 role="tablist"
                 aria-label="Projetos em destaque"
-                class="flex items-center overflow-x-auto"
+                class="flex bg-slate-950 border-b border-slate-800 overflow-x-auto"
               >
+                <div
+                  class="flex items-center px-4 gap-2 border-r border-slate-800 shrink-0"
+                  aria-hidden="true"
+                >
+                  <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                  <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                  <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+
                 <button
                   type="button"
                   role="tab"
@@ -492,10 +499,10 @@
                   tabindex="0"
                   onclick="selectProject(0)"
                   id="tab-maya"
-                  class="tab-btn active px-5 py-3.5 text-sm font-medium text-white flex items-center gap-2 hover:bg-slate-900/60 whitespace-nowrap"
+                  class="tab-btn active px-4 md:px-5 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-white flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
                 >
-                  <i class="fas fa-brain text-teal-400 text-xs" aria-hidden="true"></i>
-                  MAYA LMS
+                  <i class="fas fa-brain text-teal-400" aria-hidden="true"></i>
+                  MayaLMS.tsx
                 </button>
                 <button
                   type="button"
@@ -505,10 +512,10 @@
                   tabindex="-1"
                   onclick="selectProject(1)"
                   id="tab-bloom"
-                  class="tab-btn px-5 py-3.5 text-sm font-medium text-slate-400 flex items-center gap-2 hover:bg-slate-900/60 whitespace-nowrap"
+                  class="tab-btn px-4 md:px-5 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
                 >
-                  <i class="fab fa-react text-blue-400 text-xs" aria-hidden="true"></i>
-                  Bloom by IMPACT
+                  <i class="fab fa-react text-blue-400" aria-hidden="true"></i>
+                  Bloom.tsx
                 </button>
                 <button
                   type="button"
@@ -518,10 +525,10 @@
                   tabindex="-1"
                   onclick="selectProject(2)"
                   id="tab-naquadra"
-                  class="tab-btn px-5 py-3.5 text-sm font-medium text-slate-400 flex items-center gap-2 hover:bg-slate-900/60 whitespace-nowrap"
+                  class="tab-btn px-4 md:px-5 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
                 >
-                  <i class="fab fa-react text-orange-400 text-xs" aria-hidden="true"></i>
-                  NaQuadra
+                  <i class="fab fa-react text-orange-400" aria-hidden="true"></i>
+                  NaQuadra.tsx
                 </button>
                 <button
                   type="button"
@@ -531,10 +538,10 @@
                   tabindex="-1"
                   onclick="selectProject(3)"
                   id="tab-nuuvallace"
-                  class="tab-btn px-5 py-3.5 text-sm font-medium text-slate-400 flex items-center gap-2 hover:bg-slate-900/60 whitespace-nowrap"
+                  class="tab-btn px-4 md:px-5 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
                 >
-                  <i class="fab fa-react text-indigo-400 text-xs" aria-hidden="true"></i>
-                  Nuuvallace
+                  <i class="fab fa-react text-indigo-400" aria-hidden="true"></i>
+                  Nuuvallace.tsx
                 </button>
                 <button
                   type="button"
@@ -544,11 +551,20 @@
                   tabindex="-1"
                   onclick="selectProject(4)"
                   id="tab-ondafinance"
-                  class="tab-btn px-5 py-3.5 text-sm font-medium text-slate-400 flex items-center gap-2 hover:bg-slate-900/60 whitespace-nowrap"
+                  class="tab-btn px-4 md:px-5 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
                 >
-                  <i class="fas fa-landmark text-emerald-400 text-xs" aria-hidden="true"></i>
-                  Onda Finance
+                  <i class="fas fa-landmark text-emerald-400" aria-hidden="true"></i>
+                  OndaFinance.tsx
                 </button>
+              </div>
+
+              <!-- Progress bar -->
+              <div class="w-full h-1 bg-slate-800" aria-hidden="true">
+                <div
+                  id="project-progress"
+                  class="h-full bg-emerald-500 transition-[width] duration-300 ease-out shadow-[0_0_10px_#10b981]"
+                  style="width: 20%"
+                ></div>
               </div>
             </div>
 
@@ -561,11 +577,11 @@
                 aria-labelledby="tab-maya"
                 class="project-content glass-panel md:bg-transparent md:border-0 md:shadow-none rounded-2xl md:rounded-none p-6 md:p-10 grid md:grid-cols-2 gap-8 items-center"
               >
-                <div class="space-y-5 order-2 md:order-1">
-                  <span
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/25 text-teal-300 text-xs font-mono"
-                    >Multi-Tenant AI EdTech</span
-                  >
+                <div class="space-y-4 md:space-y-5 order-2 md:order-1">
+                  <div class="font-mono text-xs text-slate-400 mb-1">
+                    <span class="text-purple-400">const</span> project =
+                    <span class="text-yellow-300">{</span>
+                  </div>
                   <h3 class="text-2xl md:text-4xl font-display font-bold text-white">
                     MAYA LMS
                   </h3>
@@ -579,12 +595,18 @@
                     TypeScript, React e Node.js com integrações Moodle e QR
                     Code.
                   </p>
-                  <div class="flex flex-wrap gap-2">
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">TypeScript</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">React</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">Node.js</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">Moodle</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">RBAC</span>
+                  <div class="space-y-1 font-mono text-xs md:text-sm">
+                    <div>
+                      <span class="text-purple-400">type:</span>
+                      <span class="text-teal-400">'Multi-Tenant AI EdTech'</span>,
+                    </div>
+                    <div>
+                      <span class="text-purple-400">stack:</span>
+                      <span class="text-yellow-300"
+                        >['TypeScript', 'React', 'Node.js', 'Moodle', 'RBAC']</span
+                      >,
+                    </div>
+                    <div class="text-yellow-300">}</div>
                   </div>
                   <div class="flex flex-wrap gap-3 pt-1">
                     <a
@@ -632,11 +654,11 @@
                 aria-labelledby="tab-bloom"
                 class="project-content glass-panel md:bg-transparent md:border-0 md:shadow-none rounded-2xl md:rounded-none p-6 md:p-10 grid md:hidden md:grid-cols-2 gap-8 items-center"
               >
-                <div class="space-y-5 order-2 md:order-1">
-                  <span
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-mono"
-                    >Enterprise ESG SaaS</span
-                  >
+                <div class="space-y-4 md:space-y-5 order-2 md:order-1">
+                  <div class="font-mono text-xs text-slate-400 mb-1">
+                    <span class="text-purple-400">const</span> project =
+                    <span class="text-yellow-300">{</span>
+                  </div>
                   <h3 class="text-2xl md:text-4xl font-display font-bold text-white">
                     Bloom by IMPACT
                   </h3>
@@ -649,12 +671,18 @@
                     virtualização customizada para 25.000+ nós no DOM mantendo
                     60 FPS.
                   </p>
-                  <div class="flex flex-wrap gap-2">
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">React</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">TypeScript</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">MUI</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">Styled Components</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">Jest</span>
+                  <div class="space-y-1 font-mono text-xs md:text-sm">
+                    <div>
+                      <span class="text-purple-400">type:</span>
+                      <span class="text-emerald-400">'Enterprise ESG SaaS'</span>,
+                    </div>
+                    <div>
+                      <span class="text-purple-400">stack:</span>
+                      <span class="text-yellow-300"
+                        >['React', 'TypeScript', 'MUI', 'Styled Components', 'Jest']</span
+                      >,
+                    </div>
+                    <div class="text-yellow-300">}</div>
                   </div>
                   <div class="flex flex-wrap gap-3 pt-1">
                     <a
@@ -712,11 +740,11 @@
                 aria-labelledby="tab-naquadra"
                 class="project-content glass-panel md:bg-transparent md:border-0 md:shadow-none rounded-2xl md:rounded-none p-6 md:p-10 grid md:hidden md:grid-cols-2 gap-8 items-center"
               >
-                <div class="space-y-5 order-2 md:order-1">
-                  <span
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/25 text-orange-300 text-xs font-mono"
-                    >Full-Stack Monorepo</span
-                  >
+                <div class="space-y-4 md:space-y-5 order-2 md:order-1">
+                  <div class="font-mono text-xs text-slate-400 mb-1">
+                    <span class="text-purple-400">const</span> project =
+                    <span class="text-yellow-300">{</span>
+                  </div>
                   <h3 class="text-2xl md:text-4xl font-display font-bold text-white">
                     NaQuadra
                   </h3>
@@ -729,12 +757,18 @@
                     compartilhados (@naquadra/types) e cache TTL adaptativo (15s
                     ao vivo / 7d finalizado).
                   </p>
-                  <div class="flex flex-wrap gap-2">
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">Next.js 16</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">NestJS 11</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">Turborepo</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">PostgreSQL</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">MongoDB</span>
+                  <div class="space-y-1 font-mono text-xs md:text-sm">
+                    <div>
+                      <span class="text-purple-400">type:</span>
+                      <span class="text-orange-400">'Full-Stack Monorepo'</span>,
+                    </div>
+                    <div>
+                      <span class="text-purple-400">stack:</span>
+                      <span class="text-yellow-300"
+                        >['Next.js 16', 'NestJS 11', 'Turborepo', 'PostgreSQL', 'MongoDB']</span
+                      >,
+                    </div>
+                    <div class="text-yellow-300">}</div>
                   </div>
                   <div class="flex flex-wrap gap-3 pt-1">
                     <a
@@ -789,11 +823,11 @@
                 aria-labelledby="tab-nuuvallace"
                 class="project-content glass-panel md:bg-transparent md:border-0 md:shadow-none rounded-2xl md:rounded-none p-6 md:p-10 grid md:hidden md:grid-cols-2 gap-8 items-center"
               >
-                <div class="space-y-5 order-2 md:order-1">
-                  <span
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-mono"
-                    >Digital Game Store</span
-                  >
+                <div class="space-y-4 md:space-y-5 order-2 md:order-1">
+                  <div class="font-mono text-xs text-slate-400 mb-1">
+                    <span class="text-purple-400">const</span> project =
+                    <span class="text-yellow-300">{</span>
+                  </div>
                   <h3 class="text-2xl md:text-4xl font-display font-bold text-white">
                     Nuuvallace
                   </h3>
@@ -806,12 +840,18 @@
                     debounce, filtros combinados, carrinho persistido e 17
                     testes automatizados com Vitest.
                   </p>
-                  <div class="flex flex-wrap gap-2">
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">React 19</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">Vite 8</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">Tailwind v4</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">Zustand</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">Vitest</span>
+                  <div class="space-y-1 font-mono text-xs md:text-sm">
+                    <div>
+                      <span class="text-purple-400">type:</span>
+                      <span class="text-indigo-400">'Digital Game Store'</span>,
+                    </div>
+                    <div>
+                      <span class="text-purple-400">stack:</span>
+                      <span class="text-yellow-300"
+                        >['React 19', 'Vite 8', 'Tailwind v4', 'Zustand', 'Vitest']</span
+                      >,
+                    </div>
+                    <div class="text-yellow-300">}</div>
                   </div>
                   <div class="flex flex-wrap gap-3 pt-1">
                     <a
@@ -866,11 +906,11 @@
                 aria-labelledby="tab-ondafinance"
                 class="project-content glass-panel md:bg-transparent md:border-0 md:shadow-none rounded-2xl md:rounded-none p-6 md:p-10 grid md:hidden md:grid-cols-2 gap-8 items-center"
               >
-                <div class="space-y-5 order-2 md:order-1">
-                  <span
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-mono"
-                    >Digital Banking App</span
-                  >
+                <div class="space-y-4 md:space-y-5 order-2 md:order-1">
+                  <div class="font-mono text-xs text-slate-400 mb-1">
+                    <span class="text-purple-400">const</span> project =
+                    <span class="text-yellow-300">{</span>
+                  </div>
                   <h3 class="text-2xl md:text-4xl font-display font-bold text-white">
                     Onda Finance
                   </h3>
@@ -883,12 +923,18 @@
                     Zod, TanStack Query, mock HTTP via MSW em nível de rede e
                     testes com Vitest.
                   </p>
-                  <div class="flex flex-wrap gap-2">
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">React 19</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">TanStack Query</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">Zod + RHF</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">MSW</span>
-                    <span class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">Vitest</span>
+                  <div class="space-y-1 font-mono text-xs md:text-sm">
+                    <div>
+                      <span class="text-purple-400">type:</span>
+                      <span class="text-emerald-400">'Digital Banking App'</span>,
+                    </div>
+                    <div>
+                      <span class="text-purple-400">stack:</span>
+                      <span class="text-yellow-300"
+                        >['React 19', 'TanStack Query', 'Zod + RHF', 'MSW', 'Vitest']</span
+                      >,
+                    </div>
+                    <div class="text-yellow-300">}</div>
                   </div>
                   <div class="flex flex-wrap gap-3 pt-1">
                     <a
@@ -941,7 +987,7 @@
 
             <!-- Dot indicators (Desktop) -->
             <div
-              class="hidden md:flex items-center justify-center gap-3 py-4 border-t border-slate-800/80 bg-slate-950/40"
+              class="hidden md:flex items-center justify-center gap-3 py-4 border-t border-slate-800/80 bg-slate-950/50"
             >
               <button
                 type="button"
@@ -1553,6 +1599,6 @@
     </footer>
 
     <script src="js/main.js?v=20261130" defer></script>
-    <script src="js/home.js?v=20261130" defer></script>
+    <script src="js/home.js?v=20261130-2" defer></script>
   </body>
 </html>

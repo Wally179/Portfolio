@@ -174,6 +174,12 @@ function selectProject(index) {
   if (counterEl) {
     counterEl.textContent = `0${safeIndex + 1} / 0${projectIds.length}`;
   }
+
+  const progressBar = document.getElementById("project-progress");
+  if (progressBar) {
+    const pct = ((safeIndex + 1) / projectIds.length) * 100;
+    progressBar.style.width = `${pct}%`;
+  }
 }
 
 window.selectProject = selectProject;
