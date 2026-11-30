@@ -150,7 +150,19 @@ const translations = {
 
     // --- JOURNEY (HOME) ---
     journey_title: "Trajetória de Impacto",
-    devmagic_period: "Jan 2023 - Dez 2025",
+    vanzolini_period: "Ago 2026 - Atual",
+    vanzolini_badge: "Full-Stack &amp; AI · Pleno (PJ)",
+    vanzolini_role: "Artificial Intelligence &amp; Full-Stack Engineer (Pleno)",
+    vanzolini_sub: "Projeto: Maya LMS (Plataforma Educacional Multi-Tenant)",
+    vanzolini_li1:
+      "<strong>Desenvolvimento Full-Stack</strong> de ponta a ponta com TypeScript, React e Node.js — módulos de cursos, ofertas, matrículas, catálogo público e personalização por organização.",
+    vanzolini_li2:
+      "<strong>Integrações &amp; Dados:</strong> integração com Moodle e rotinas de importação e exportação em lote garantindo consistência entre sistemas.",
+    vanzolini_li3:
+      "<strong>Ferramentas Operacionais:</strong> controle de presença com QR Code, gestão de espaços, fluxo de tarefas e geração de relatórios e indicadores.",
+    vanzolini_li4:
+      "<strong>Arquitetura Multi-Tenant &amp; Qualidade:</strong> evolução de autenticação, controle de acesso, testes automatizados e documentação técnica.",
+    devmagic_period: "Jan 2023 - Ago 2026",
     devmagic_role: "Engenheiro Frontend",
     devmagic_sub: "Projeto: Bloom by IMPACT (SaaS ESG)",
     devmagic_li1:
@@ -416,7 +428,19 @@ const translations = {
 
     // --- JOURNEY (HOME) ---
     journey_title: "Impact Journey",
-    devmagic_period: "Jan 2023 - Dec 2025",
+    vanzolini_period: "Aug 2026 - Present",
+    vanzolini_badge: "Full-Stack &amp; AI · Mid-Level (Contract)",
+    vanzolini_role: "Artificial Intelligence &amp; Full-Stack Engineer (Mid-Level)",
+    vanzolini_sub: "Project: Maya LMS (Multi-Tenant Educational Platform)",
+    vanzolini_li1:
+      "<strong>End-to-End Full-Stack Development</strong> with TypeScript, React, and Node.js — courses, offerings, enrollments, public catalog, and per-organization visual theming.",
+    vanzolini_li2:
+      "<strong>Integrations &amp; Data:</strong> Moodle integrations and batch import/export routines ensuring cross-system data consistency.",
+    vanzolini_li3:
+      "<strong>Operational Tooling:</strong> QR Code attendance tracking, space management, task workflows, and reporting/KPI dashboards.",
+    vanzolini_li4:
+      "<strong>Multi-Tenant Architecture &amp; Quality:</strong> evolving authentication, access control, multi-tenant architecture, automated tests, and technical documentation.",
+    devmagic_period: "Jan 2023 - Aug 2026",
     devmagic_role: "Frontend Engineer",
     devmagic_sub: "Project: Bloom by IMPACT (ESG SaaS)",
     devmagic_li1:
