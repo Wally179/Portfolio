@@ -1,70 +1,103 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
   <head>
-    <link rel="icon" type="image/png" href="../assets/logo.svg" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bloom by IMPACT | Case Study — Wallace Santos</title>
-    <meta name="description" content="Case study do Bloom by IMPACT — plataforma SaaS para conformidade ESG com os ODS da ONU, com virtualização customizada para 25.000+ nós no DOM." />
+    <meta
+      name="description"
+      content="Case study do Bloom by IMPACT — plataforma SaaS para conformidade ESG com os ODS da ONU, com virtualização customizada para 25.000+ nós no DOM."
+    />
+
+    <meta property="og:title" content="Bloom by IMPACT | Case Study — Wallace Santos" />
+    <meta
+      property="og:description"
+      content="Case study de engenharia frontend no Bloom by IMPACT — plataforma SaaS ESG alinhada aos ODS da ONU."
+    />
+    <meta
+      property="og:image"
+      content="https://wally179.github.io/Portfolio/assets/images/cover.jpg"
+    />
+    <meta
+      property="og:url"
+      content="https://wally179.github.io/Portfolio/projects/bloom.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="canonical"
+      href="https://wally179.github.io/Portfolio/projects/bloom.html"
+    />
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/tailwind.min.css" />
     <link rel="stylesheet" href="../css/style.css" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ["Inter", "sans-serif"],
-              display: ["Space Grotesk", "sans-serif"],
-              mono: ["Fira Code", "monospace"],
-            },
-            colors: {
-              emerald: { 400: "#34D399", 500: "#10B981" },
-              slate: { 850: "#1e293b", 900: "#0f172a" },
-            },
-          },
-        },
-      };
-    </script>
   </head>
 
   <body
-    class="antialiased bg-slate-950 text-slate-300 selection:bg-emerald-500 selection:text-white"
+    class="antialiased bg-slate-950 text-slate-300 selection:bg-emerald-500 selection:text-slate-950"
   >
-    <nav class="fixed top-6 left-0 right-0 z-50 w-11/12 max-w-5xl mx-auto">
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_content">
+      Pular para o conteúdo
+    </a>
+
+    <nav
+      class="fixed top-6 left-0 right-0 z-50 w-11/12 max-w-5xl mx-auto"
+      aria-label="Navegação do Case Study"
+    >
       <div
         class="glass-panel rounded-full px-6 py-3 flex justify-between items-center bg-slate-900/80 backdrop-blur-md border border-white/10 shadow-lg"
       >
-        <span class="font-display font-bold text-xl text-white"
-          >Bloom<span class="text-emerald-400">.</span></span
+        <a
+          href="../index.html"
+          class="font-display font-bold text-xl text-white hover:text-emerald-400 transition-colors"
+          aria-label="Voltar para a página inicial"
+          >Bloom<span class="text-emerald-400">.</span></a
         >
 
         <div class="flex items-center gap-6">
-          <div class="flex gap-3">
+          <div class="flex gap-2" role="group" aria-label="Idioma">
             <button
+              type="button"
+              data-lang-btn="pt"
+              aria-pressed="true"
               onclick="changeLanguage('pt')"
-              class="hover:scale-110 transition-transform grayscale hover:grayscale-0 opacity-70 hover:opacity-100"
+              class="p-0.5 rounded transition-all hover:scale-110"
               title="Português"
+              aria-label="Português"
             >
               <img
                 src="https://flagcdn.com/w40/br.png"
                 alt="PT"
+                width="24"
+                height="17"
                 class="w-6 h-auto rounded shadow-sm"
               />
             </button>
             <button
+              type="button"
+              data-lang-btn="en"
+              aria-pressed="false"
               onclick="changeLanguage('en')"
-              class="hover:scale-110 transition-transform grayscale hover:grayscale-0 opacity-70 hover:opacity-100"
+              class="p-0.5 rounded transition-all opacity-50 grayscale hover:opacity-100 hover:grayscale-0 hover:scale-110"
               title="English"
+              aria-label="English"
             >
               <img
                 src="https://flagcdn.com/w40/us.png"
                 alt="EN"
+                width="24"
+                height="13"
                 class="w-6 h-auto rounded shadow-sm"
               />
             </button>
@@ -72,10 +105,11 @@
 
           <a
             href="../index.html#projects"
-            class="text-sm font-medium hover:text-emerald-400 transition-colors flex items-center gap-2 group border-l border-white/10 pl-6"
+            class="text-sm font-medium text-slate-200 hover:text-emerald-400 transition-colors flex items-center gap-2 group border-l border-white/15 pl-6"
           >
             <i
               class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"
+              aria-hidden="true"
             ></i>
             <span data-i18n="project_back">Voltar</span>
           </a>
@@ -86,6 +120,7 @@
     <header class="pt-40 pb-20 px-6 relative overflow-hidden">
       <div
         class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-emerald-500/10 rounded-full blur-[100px] -z-10"
+        aria-hidden="true"
       ></div>
 
       <div class="max-w-4xl mx-auto text-center space-y-6">
@@ -94,8 +129,9 @@
         >
           <span
             class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+            aria-hidden="true"
           ></span>
-          HIGH PERFORMANCE FRONTEND
+          <span data-i18n="bloom_badge">FRONTEND DE ALTA PERFORMANCE</span>
         </div>
 
         <h1
@@ -105,81 +141,110 @@
         </h1>
 
         <p
-          class="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed"
+          class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed"
           data-i18n="bloom_hero_desc"
         >
-          Plataforma de auditoria em larga escala para conformidade com ODS da
-          ONU. Focada em processamento de grandes volumes de dados no cliente
-          sem comprometer a fluidez da interface.
+          Ecossistema de inteligência de dados para conformidade ESG global.
+          Transformando diretrizes da ONU em interfaces de alta performance e
+          decisão estratégica.
         </p>
 
-        <div class="flex flex-wrap justify-center gap-3 pt-4 opacity-80">
-          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-400"><i class="fab fa-react mr-1"></i> React</span>
-          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-300"><i class="fab fa-js mr-1"></i> TypeScript</span>
-          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-pink-400"><i class="fas fa-paint-brush mr-1"></i> Styled Components</span>
-          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-500"><i class="fas fa-palette mr-1"></i> MUI</span>
-          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-purple-400"><i class="fas fa-vial mr-1"></i> Jest</span>
+        <div class="flex flex-wrap justify-center gap-3 pt-4">
+          <span
+            class="px-3 py-1 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-blue-400"
+            ><i class="fab fa-react mr-1" aria-hidden="true"></i> React</span
+          >
+          <span
+            class="px-3 py-1 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-blue-300"
+            ><i class="fas fa-code mr-1" aria-hidden="true"></i>
+            TypeScript</span
+          >
+          <span
+            class="px-3 py-1 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-pink-400"
+            ><i class="fas fa-paint-brush mr-1" aria-hidden="true"></i> Styled
+            Components</span
+          >
+          <span
+            class="px-3 py-1 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-blue-400"
+            ><i class="fas fa-palette mr-1" aria-hidden="true"></i> MUI</span
+          >
+          <span
+            class="px-3 py-1 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-purple-400"
+            ><i class="fas fa-vial mr-1" aria-hidden="true"></i> Jest</span
+          >
         </div>
 
         <div class="flex flex-wrap justify-center gap-4 pt-4">
-          <a href="https://www.bloombyimpact.com" target="_blank"
-            class="inline-flex items-center px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg transition-all shadow-lg shadow-emerald-500/20 gap-2">
-            <i class="fas fa-external-link-alt text-sm"></i>
-            Ver Site Oficial
+          <a
+            href="https://www.bloombyimpact.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-lg transition-colors shadow-lg shadow-emerald-500/20 gap-2"
+          >
+            <i class="fas fa-external-link-alt text-sm" aria-hidden="true"></i>
+            <span data-i18n="bloom_btn_site">Ver Site Oficial</span>
           </a>
         </div>
       </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-6 pb-24 space-y-24">
+    <main id="main-content" class="max-w-5xl mx-auto px-6 pb-24 space-y-24">
       <section class="relative group">
         <div
           class="absolute -inset-1 bg-gradient-to-r from-emerald-500 to-blue-500 rounded-2xl opacity-20 group-hover:opacity-40 transition duration-1000 blur"
+          aria-hidden="true"
         ></div>
         <div
           class="relative rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900"
         >
           <img
-            src="../assets/images/bloom-print.jpg"
-            alt="Bloom Dashboard Interface"
+            src="../assets/images/bloom-print.webp"
+            alt="Bloom by IMPACT — Interface do construtor de filtros avançados"
+            width="1440"
+            height="907"
             class="w-full h-auto"
+            decoding="async"
           />
         </div>
         <div
-          class="mt-4 flex items-center justify-center gap-2 text-xs text-slate-600 font-mono"
+          class="mt-4 flex items-center justify-center gap-2 text-xs text-slate-400 font-mono text-center"
         >
-          <i class="fas fa-lock"></i>
+          <i class="fas fa-lock shrink-0" aria-hidden="true"></i>
           <span data-i18n="bloom_nda"
-            >Nota: Dados sensíveis foram anonimizados para exibição
-            pública.</span
+            >Nota: Telas reais de clientes e métricas sensíveis são protegidas
+            por NDA; acima, exemplo do construtor de filtros avançados da
+            plataforma.</span
           >
         </div>
       </section>
 
       <section
-        class="grid md:grid-cols-12 gap-12 border-b border-white/5 pb-16"
+        class="grid md:grid-cols-12 gap-12 border-b border-white/10 pb-16"
       >
         <div class="md:col-span-4">
           <h2
             class="text-2xl font-bold text-white mb-4"
             data-i18n="bloom_context_title"
           >
-            O Contexto
+            O Cenário Global
           </h2>
           <div class="w-12 h-1 bg-emerald-500 rounded mb-6"></div>
         </div>
-        <div class="md:col-span-8 space-y-6 text-slate-400 leading-relaxed">
+        <div class="md:col-span-8 space-y-6 text-slate-300 leading-relaxed">
           <p data-i18n="bloom_context_p1">
-            O Bloom é utilizado por grandes corporações para alinhar suas
-            operações aos 17 Objetivos de Desenvolvimento Sustentável da ONU.
-            Isso envolve cruzar dados financeiros, logísticos e humanos.
+            O Bloom atua como a espinha dorsal tecnológica para corporações que
+            precisam comprovar conformidade com os
+            <strong
+              >17 Objetivos de Desenvolvimento Sustentável (ODS) da ONU</strong
+            >. Não é apenas sobre exibir dados; é sobre rastrear impacto
+            ambiental e social em cadeias de suprimentos complexas.
           </p>
           <p data-i18n="bloom_context_p2">
-            Como Engenheiro Frontend, meu papel principal foi garantir que
-            dashboards analíticos conseguissem renderizar e filtrar
-            <strong>dezenas de milhares de registros</strong> em tempo real no
-            navegador, mantendo a taxa de atualização em 60 FPS,
-            independentemente da máquina do usuário.
+            O desafio de engenharia era monumental: a plataforma precisava
+            apresentar grandes volumes de dados de auditoria e filtros
+            compostos. Meu papel foi arquitetar um Frontend capaz de suportar
+            essa <strong>densidade de informação</strong>, garantindo fluidez de
+            navegação (60 FPS) e consistência visual.
           </p>
         </div>
       </section>
@@ -189,17 +254,18 @@
           class="text-3xl font-display font-bold text-white mb-10 text-center"
           data-i18n="bloom_stack_title"
         >
-          Arquitetura & Tecnologias
+          Arquitetura &amp; Engenharia
         </h2>
 
         <div class="grid md:grid-cols-4 gap-6">
           <div
-            class="glass-panel p-6 rounded-xl border-t-2 border-t-blue-500 bg-slate-900/50 border-white/5"
+            class="glass-panel p-6 rounded-xl border-t-2 border-t-blue-500 bg-slate-900/50 border-white/10"
           >
             <h3 class="text-white font-bold mb-4 flex items-center gap-2">
-              <i class="fab fa-react"></i> Frontend Core
+              <i class="fab fa-react text-blue-400" aria-hidden="true"></i>
+              <span data-i18n="bloom_stack_frontend">Frontend Core</span>
             </h3>
-            <ul class="space-y-2 text-sm text-slate-400">
+            <ul class="space-y-2 text-sm text-slate-300">
               <li>• React</li>
               <li>• TypeScript</li>
               <li>• Styled Components</li>
@@ -208,43 +274,46 @@
           </div>
 
           <div
-            class="glass-panel p-6 rounded-xl border-t-2 border-t-green-500 bg-slate-900/50 border-white/5"
+            class="glass-panel p-6 rounded-xl border-t-2 border-t-green-500 bg-slate-900/50 border-white/10"
           >
             <h3 class="text-white font-bold mb-4 flex items-center gap-2">
-              <i class="fab fa-node-js"></i> Backend
+              <i class="fab fa-node-js text-green-400" aria-hidden="true"></i>
+              <span data-i18n="bloom_stack_backend">Integração Backend</span>
             </h3>
-            <ul class="space-y-2 text-sm text-slate-400">
+            <ul class="space-y-2 text-sm text-slate-300">
               <li>• Node.js</li>
               <li>• REST API</li>
               <li>• Middleware Auth</li>
-              <li>• Integração JSON</li>
+              <li data-i18n="bloom_stack_be_4">• Integração JSON / contratos</li>
             </ul>
           </div>
 
           <div
-            class="glass-panel p-6 rounded-xl border-t-2 border-t-yellow-500 bg-slate-900/50 border-white/5"
+            class="glass-panel p-6 rounded-xl border-t-2 border-t-yellow-500 bg-slate-900/50 border-white/10"
           >
             <h3 class="text-white font-bold mb-4 flex items-center gap-2">
-              <i class="fas fa-vial"></i> Qualidade
+              <i class="fas fa-vial text-yellow-400" aria-hidden="true"></i>
+              <span data-i18n="bloom_stack_quality">Qualidade</span>
             </h3>
-            <ul class="space-y-2 text-sm text-slate-400">
-              <li>• Jest (Unit Test)</li>
-              <li>• SOLID Principles</li>
+            <ul class="space-y-2 text-sm text-slate-300">
+              <li data-i18n="bloom_stack_q_1">• Jest (Testes Unitários)</li>
+              <li data-i18n="bloom_stack_q_2">• Princípios SOLID</li>
               <li>• Clean Code</li>
-              <li>• Componentização</li>
+              <li data-i18n="bloom_stack_q_4">• Componentização &amp; Design System</li>
             </ul>
           </div>
 
           <div
-            class="glass-panel p-6 rounded-xl border-t-2 border-t-purple-500 bg-slate-900/50 border-white/5"
+            class="glass-panel p-6 rounded-xl border-t-2 border-t-purple-500 bg-slate-900/50 border-white/10"
           >
             <h3 class="text-white font-bold mb-4 flex items-center gap-2">
-              <i class="fas fa-rocket"></i> DevOps/Agile
+              <i class="fas fa-rocket text-purple-400" aria-hidden="true"></i>
+              <span data-i18n="bloom_stack_devops">DevOps / Ágil</span>
             </h3>
-            <ul class="space-y-2 text-sm text-slate-400">
+            <ul class="space-y-2 text-sm text-slate-300">
               <li>• CI/CD Pipelines</li>
-              <li>• GIT / Gitflow</li>
-              <li>• SCRUM / JIRA</li>
+              <li>• Git / Gitflow</li>
+              <li>• Scrum / Jira</li>
               <li>• Code Review</li>
             </ul>
           </div>
@@ -255,7 +324,8 @@
         <div class="space-y-6">
           <h2 class="text-2xl font-bold text-white flex items-center gap-3">
             <span
-              class="w-8 h-8 rounded bg-red-500/10 flex items-center justify-center text-red-500 text-sm"
+              class="w-8 h-8 rounded bg-red-500/10 flex items-center justify-center text-red-400 text-sm"
+              aria-hidden="true"
               ><i class="fas fa-fire"></i
             ></span>
             <span data-i18n="bloom_challenge_title"
@@ -263,38 +333,35 @@
             >
           </h2>
           <p
-            class="text-slate-400 leading-relaxed"
+            class="text-slate-300 leading-relaxed"
             data-i18n="bloom_challenge_desc"
           >
-            A renderização inicial dos relatórios carregava mais de
-            <strong>25.000 nós no DOM</strong> simultaneamente. Isso causava o
-            congelamento da <em>Main Thread</em> (block time > 4s) em laptops
-            corporativos padrão. <br /><br />
-            O desafio era manter a funcionalidade de "Busca Global" e
-            "Ordenação" no Front-end (para evitar round-trips ao servidor) sem
-            travar a interface do usuário.
+            A renderização inicial de relatórios extensos carregava mais de
+            <strong>25.000 nós no DOM</strong> simultaneamente, travando a
+            Main Thread em notebooks corporativos. O desafio era manter busca
+            global, filtros compostos e ordenação responsivos no cliente sem
+            travar a UI.
           </p>
         </div>
 
         <div class="space-y-6">
           <h2 class="text-2xl font-bold text-white flex items-center gap-3">
             <span
-              class="w-8 h-8 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-sm"
+              class="w-8 h-8 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-sm"
+              aria-hidden="true"
               ><i class="fas fa-microchip"></i
             ></span>
             <span data-i18n="bloom_solution_title">A Solução Técnica</span>
           </h2>
           <p
-            class="text-slate-400 leading-relaxed"
+            class="text-slate-300 leading-relaxed"
             data-i18n="bloom_solution_desc"
           >
             Implementei uma estratégia de
-            <strong>Virtualização (Windowing)</strong> customizada. Em vez de
-            renderizar a lista inteira, o React mantém no DOM apenas os itens
-            visíveis no viewport (+ um pequeno buffer). <br /><br />
-            Além disso, utilizei princípios **SOLID** para desacoplar a lógica
-            de negócio da camada de visualização com **Styled Components**,
-            garantindo manutenibilidade.
+            <strong>Virtualização (Windowing)</strong> customizada para manter
+            no DOM apenas os itens visíveis + buffer, e desacoplei a lógica de
+            negócio usando princípios <strong>SOLID</strong> junto ao Design
+            System com <strong>Styled Components</strong> e <strong>MUI</strong>.
           </p>
         </div>
       </section>
@@ -306,45 +373,65 @@
           class="bg-slate-950 px-4 py-2 flex items-center justify-between border-b border-slate-800"
         >
           <div class="flex items-center gap-2">
-            <span class="text-blue-400"><i class="fab fa-react"></i></span>
-            <span class="text-slate-500">components/VirtualList.tsx</span>
+            <span class="text-blue-400" aria-hidden="true"
+              ><i class="fab fa-react"></i
+            ></span>
+            <span class="text-slate-300">hooks/useVirtualization.ts</span>
           </div>
-          <span class="text-slate-600">Performance Optimization</span>
+          <span class="text-slate-400" data-i18n="bloom_code_label"
+            >Otimização de Renderização</span
+          >
         </div>
-        <div class="p-6 text-slate-300 overflow-x-auto">
-          <pre><code><span class="text-slate-500">// Hook customizado para gerenciar renderização virtual de 10k+ itens</span>
-<span class="text-purple-400">export const</span> useVirtualization = &lt;<span class="text-yellow-300">T</span>&gt;(
-  <span class="text-blue-400">items</span>: <span class="text-yellow-300">T</span>[], 
-  <span class="text-blue-400">height</span>: <span class="text-blue-400">number</span>
-) => {
-  <span class="text-purple-400">const</span> [scrollTop, setScrollTop] = useState(0);
+        <div class="p-6 text-slate-200 overflow-x-auto">
+          <pre><code><span class="text-slate-400">// Hook de virtualização (windowing) para listas extensas no DOM</span>
+<span class="text-purple-400">export function</span> <span class="text-green-400">useVirtualization</span>&lt;<span class="text-yellow-300">T</span>&gt;(
+  <span class="text-blue-300">items</span>: <span class="text-yellow-300">T</span>[],
+  <span class="text-blue-300">itemHeight</span>: <span class="text-blue-400">number</span>,
+  <span class="text-blue-300">viewportHeight</span>: <span class="text-blue-400">number</span>,
+  <span class="text-blue-300">overscan</span> = <span class="text-orange-400">5</span>
+) {
+  <span class="text-purple-400">const</span> [scrollTop, setScrollTop] = <span class="text-green-400">useState</span>(<span class="text-orange-400">0</span>);
 
-  <span class="text-purple-400">const</span> visibleCount = Math.ceil(window.innerHeight / height);
-  <span class="text-purple-400">const</span> startNode = Math.floor(scrollTop / height);
-  
-  <span class="text-slate-500">// Renderiza apenas o necessário + buffer de segurança</span>
-  <span class="text-purple-400">const</span> visibleItems = useMemo(() => {
-    <span class="text-purple-400">return</span> items.slice(
-      startNode, 
-      startNode + visibleCount + 5 <span class="text-slate-500">// +5 Buffer items</span>
-    );
-  }, [items, startNode, visibleCount]);
+  <span class="text-purple-400">const</span> onScroll = <span class="text-green-400">useCallback</span>((e: React.<span class="text-yellow-300">UIEvent</span>&lt;<span class="text-yellow-300">HTMLElement</span>&gt;) =&gt; {
+    <span class="text-green-400">setScrollTop</span>(e.currentTarget.scrollTop);
+  }, []);
 
-  <span class="text-purple-400">return</span> { visibleItems, startNode, totalHeight: items.length * height };
-};</code></pre>
+  <span class="text-purple-400">const</span> visibleCount = Math.<span class="text-green-400">ceil</span>(viewportHeight / itemHeight);
+  <span class="text-purple-400">const</span> startIndex = Math.<span class="text-green-400">max</span>(<span class="text-orange-400">0</span>, Math.<span class="text-green-400">floor</span>(scrollTop / itemHeight) - overscan);
+  <span class="text-purple-400">const</span> endIndex = Math.<span class="text-green-400">min</span>(items.length, startIndex + visibleCount + overscan * <span class="text-orange-400">2</span>);
+
+  <span class="text-purple-400">const</span> visibleItems = <span class="text-green-400">useMemo</span>(
+    () =&gt; items.<span class="text-green-400">slice</span>(startIndex, endIndex),
+    [items, startIndex, endIndex]
+  );
+
+  <span class="text-purple-400">return</span> {
+    visibleItems,
+    onScroll,
+    offsetY: startIndex * itemHeight,
+    totalHeight: items.length * itemHeight,
+  };
+}</code></pre>
         </div>
       </section>
     </main>
 
-    <footer class="py-12 border-t border-white/5 text-center">
-      <a href="../index.html#projects" class="inline-flex items-center gap-2 text-slate-400 hover:text-emerald-400 transition-colors group">
-        <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
-        <span data-i18n="project_back">Voltar para Projetos</span>
+    <footer class="py-12 border-t border-white/10 text-center">
+      <a
+        href="../index.html#projects"
+        class="inline-flex items-center gap-2 text-slate-300 hover:text-emerald-400 transition-colors group"
+      >
+        <i
+          class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"
+          aria-hidden="true"
+        ></i>
+        <span data-i18n="project_back_projects">Voltar para Projetos</span>
       </a>
-      <p class="text-slate-600 text-sm mt-4">&copy; <span id="year"></span> Wallace Santos.</p>
+      <p class="text-slate-400 text-sm mt-4">
+        &copy; <span id="year">2026</span> Wallace Santos.
+      </p>
     </footer>
 
-    <script src="../js/main.js"></script>
-    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    <script src="../js/main.js" defer></script>
   </body>
 </html>

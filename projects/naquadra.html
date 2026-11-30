@@ -1,56 +1,115 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
   <head>
-    <link rel="icon" type="image/png" href="../assets/logo.svg" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NaQuadra | Case Study — Wallace Santos</title>
-    <meta name="description" content="Case study completo do NaQuadra — plataforma brasileira de acompanhamento da NBA construída em monorepo com Next.js e NestJS." />
+    <meta
+      name="description"
+      content="Case study completo do NaQuadra — plataforma brasileira de acompanhamento da NBA construída em monorepo com Next.js 16, NestJS 11, PostgreSQL e MongoDB."
+    />
+
+    <meta property="og:title" content="NaQuadra | Case Study — Wallace Santos" />
+    <meta
+      property="og:description"
+      content="Plataforma brasileira da NBA em monorepo Turborepo + pnpm com Next.js 16, NestJS 11 e tipos compartilhados."
+    />
+    <meta
+      property="og:image"
+      content="https://wally179.github.io/Portfolio/assets/images/cover.jpg"
+    />
+    <meta
+      property="og:url"
+      content="https://wally179.github.io/Portfolio/projects/naquadra.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="canonical"
+      href="https://wally179.github.io/Portfolio/projects/naquadra.html"
+    />
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/tailwind.min.css" />
     <link rel="stylesheet" href="../css/style.css" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ["Inter", "sans-serif"],
-              display: ["Space Grotesk", "sans-serif"],
-              mono: ["Fira Code", "monospace"],
-            },
-            colors: {
-              emerald: { 400: "#34D399", 500: "#10B981" },
-              slate: { 850: "#1e293b", 900: "#0f172a", 950: "#020617" },
-              orange: { 500: "#f97316", 600: "#ea580c" },
-            },
-          },
-        },
-      };
-    </script>
   </head>
 
-  <body class="antialiased bg-slate-950 text-slate-300 selection:bg-orange-500 selection:text-white">
+  <body
+    class="antialiased bg-slate-950 text-slate-300 selection:bg-orange-500 selection:text-white"
+  >
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_content">
+      Pular para o conteúdo
+    </a>
 
     <!-- NAV -->
-    <nav class="fixed top-6 left-0 right-0 z-50 w-11/12 max-w-5xl mx-auto">
-      <div class="glass-panel rounded-full px-6 py-3 flex justify-between items-center bg-slate-900/80 backdrop-blur-md border border-white/10 shadow-lg">
-        <span class="font-display font-bold text-xl text-white">Na<span class="text-orange-500">Quadra</span><span class="text-orange-500">.</span></span>
+    <nav
+      class="fixed top-6 left-0 right-0 z-50 w-11/12 max-w-5xl mx-auto"
+      aria-label="Navegação do Case Study"
+    >
+      <div
+        class="glass-panel rounded-full px-6 py-3 flex justify-between items-center bg-slate-900/80 backdrop-blur-md border border-white/10 shadow-lg"
+      >
+        <a
+          href="../index.html"
+          class="font-display font-bold text-xl text-white hover:opacity-90 transition-opacity"
+          aria-label="Voltar para a página inicial"
+          >Na<span class="text-orange-400">Quadra</span><span class="text-orange-400">.</span></a
+        >
         <div class="flex items-center gap-6">
-          <div class="flex gap-3">
-            <button onclick="changeLanguage('pt')" id="btn-pt" class="hover:scale-110 transition-transform opacity-80 hover:opacity-100" title="Português">
-              <img src="https://flagcdn.com/w40/br.png" alt="PT" class="w-6 h-auto rounded shadow-sm" />
+          <div class="flex gap-2" role="group" aria-label="Idioma">
+            <button
+              type="button"
+              data-lang-btn="pt"
+              aria-pressed="true"
+              onclick="changeLanguage('pt')"
+              class="p-0.5 rounded transition-all hover:scale-110"
+              title="Português"
+              aria-label="Português"
+            >
+              <img
+                src="https://flagcdn.com/w40/br.png"
+                alt="PT"
+                width="24"
+                height="17"
+                class="w-6 h-auto rounded shadow-sm"
+              />
             </button>
-            <button onclick="changeLanguage('en')" id="btn-en" class="hover:scale-110 transition-transform opacity-50 hover:opacity-100" title="English">
-              <img src="https://flagcdn.com/w40/us.png" alt="EN" class="w-6 h-auto rounded shadow-sm" />
+            <button
+              type="button"
+              data-lang-btn="en"
+              aria-pressed="false"
+              onclick="changeLanguage('en')"
+              class="p-0.5 rounded transition-all opacity-50 grayscale hover:opacity-100 hover:grayscale-0 hover:scale-110"
+              title="English"
+              aria-label="English"
+            >
+              <img
+                src="https://flagcdn.com/w40/us.png"
+                alt="EN"
+                width="24"
+                height="13"
+                class="w-6 h-auto rounded shadow-sm"
+              />
             </button>
           </div>
-          <a href="../index.html#projects" class="text-sm font-medium hover:text-orange-400 transition-colors flex items-center gap-2 group border-l border-white/10 pl-6">
-            <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+          <a
+            href="../index.html#projects"
+            class="text-sm font-medium text-slate-200 hover:text-orange-400 transition-colors flex items-center gap-2 group border-l border-white/15 pl-6"
+          >
+            <i
+              class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"
+              aria-hidden="true"
+            ></i>
             <span data-i18n="project_back">Voltar</span>
           </a>
         </div>
@@ -59,159 +118,295 @@
 
     <!-- HERO -->
     <header class="pt-40 pb-20 px-6 relative overflow-hidden">
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-orange-500/8 rounded-full blur-[120px] -z-10"></div>
-      <div class="absolute top-0 right-0 w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-[100px] -z-10"></div>
+      <div
+        class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-orange-500/10 rounded-full blur-[120px] -z-10"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="absolute top-0 right-0 w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-[100px] -z-10"
+        aria-hidden="true"
+      ></div>
 
       <div class="max-w-4xl mx-auto text-center space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-mono">
-          <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
-          FULL-STACK MONOREPO
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-mono"
+        >
+          <span
+            class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"
+            aria-hidden="true"
+          ></span>
+          <span data-i18n="nq_badge">MONOREPO FULL-STACK</span>
         </div>
 
-        <h1 class="font-display text-4xl md:text-6xl font-bold text-white tracking-tight mb-4">
+        <h1
+          class="font-display text-4xl md:text-6xl font-bold text-white tracking-tight mb-4"
+        >
           Na<span class="text-orange-400">Quadra</span>
         </h1>
 
-        <p class="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed" data-i18n="nq_hero_desc">
-          Plataforma brasileira de acompanhamento da NBA construída como monorepo completo — placares ao vivo, standings, estatísticas de jogadores e foco em UX educativa para o público brasileiro.
+        <p
+          class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed"
+          data-i18n="nq_hero_desc"
+        >
+          Plataforma brasileira de acompanhamento da NBA construída em monorepo
+          (Next.js 16 + NestJS 11) — placares ao vivo, play-by-play,
+          classificação, notícias agregadas e glossário educativo.
         </p>
 
-        <div class="flex flex-wrap justify-center gap-3 pt-4 opacity-80">
-          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-400"><i class="fab fa-react mr-1"></i>Next.js 14</span>
-          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-green-400"><i class="fas fa-server mr-1"></i>NestJS</span>
-          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-blue-300"><i class="fas fa-code mr-1"></i>TypeScript</span>
-          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-purple-400"><i class="fas fa-boxes mr-1"></i>Monorepo</span>
-          <span class="px-3 py-1 bg-slate-900 border border-slate-800 rounded text-xs font-mono text-cyan-400"><i class="fas fa-wind mr-1"></i>Tailwind CSS</span>
+        <div class="flex flex-wrap justify-center gap-3 pt-4">
+          <span
+            class="px-3 py-1 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-blue-400"
+            ><i class="fab fa-react mr-1" aria-hidden="true"></i>Next.js 16</span
+          >
+          <span
+            class="px-3 py-1 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-green-400"
+            ><i class="fas fa-server mr-1" aria-hidden="true"></i>NestJS 11</span
+          >
+          <span
+            class="px-3 py-1 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-blue-300"
+            ><i class="fas fa-code mr-1" aria-hidden="true"></i>TypeScript</span
+          >
+          <span
+            class="px-3 py-1 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-purple-400"
+            ><i class="fas fa-boxes mr-1" aria-hidden="true"></i>Turborepo +
+            pnpm</span
+          >
+          <span
+            class="px-3 py-1 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-cyan-400"
+            ><i class="fab fa-css3 mr-1" aria-hidden="true"></i>CSS
+            Modules</span
+          >
         </div>
 
         <div class="flex flex-wrap justify-center gap-4 pt-4">
-          <a href="https://na-quadra-web.vercel.app" target="_blank" class="inline-flex items-center px-6 py-3 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-lg transition-all shadow-lg shadow-orange-500/20 gap-2">
-            <i class="fas fa-external-link-alt text-sm"></i>
+          <a
+            href="https://na-quadra-web.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center px-6 py-3 bg-orange-700 hover:bg-orange-600 text-white font-bold rounded-lg transition-colors shadow-lg shadow-orange-500/20 gap-2"
+          >
+            <i class="fas fa-external-link-alt text-sm" aria-hidden="true"></i>
             <span data-i18n="btn_view_live">Ver Demo</span>
           </a>
-          <a href="https://github.com/Wally179/NaQuadra" target="_blank" class="inline-flex items-center px-6 py-3 border border-white/10 hover:bg-white/5 text-white font-medium rounded-lg transition-all gap-2">
-            <i class="fab fa-github"></i>
+          <a
+            href="https://github.com/Wally179/NaQuadra"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center px-6 py-3 border border-white/15 hover:bg-white/5 text-white font-medium rounded-lg transition-colors gap-2"
+          >
+            <i class="fab fa-github" aria-hidden="true"></i>
             <span data-i18n="btn_view_code">Ver Código</span>
           </a>
         </div>
       </div>
     </header>
 
-    <!-- SCREENSHOT -->
-    <section class="max-w-5xl mx-auto px-6 mb-24">
-      <div class="relative group">
-        <div class="absolute -inset-1 bg-gradient-to-r from-orange-500 to-blue-500 rounded-2xl opacity-20 group-hover:opacity-40 transition duration-1000 blur"></div>
-        <div class="relative rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900">
-          <img src="../assets/images/naquadra-print.jpg" alt="NaQuadra — Plataforma NBA Brasileira" class="w-full h-auto" loading="lazy" />
+    <main id="main-content" class="max-w-5xl mx-auto px-6 pb-24 space-y-24">
+      <!-- SCREENSHOT -->
+      <section>
+        <div class="relative group">
+          <div
+            class="absolute -inset-1 bg-gradient-to-r from-orange-500 to-blue-500 rounded-2xl opacity-20 group-hover:opacity-40 transition duration-1000 blur"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="relative rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900"
+          >
+            <img
+              src="../assets/images/naquadra-print.webp"
+              alt="NaQuadra — Plataforma NBA Brasileira com placares e notícias"
+              width="1440"
+              height="2183"
+              class="w-full h-auto"
+              decoding="async"
+            />
+          </div>
         </div>
-      </div>
-    </section>
-
-    <main class="max-w-5xl mx-auto px-6 pb-24 space-y-24">
+      </section>
 
       <!-- CONTEXTO -->
-      <section class="grid md:grid-cols-12 gap-12 border-b border-white/5 pb-16">
+      <section
+        class="grid md:grid-cols-12 gap-12 border-b border-white/10 pb-16"
+      >
         <div class="md:col-span-4">
-          <h2 class="text-2xl font-bold text-white mb-4" data-i18n="nq_context_title">O Contexto</h2>
+          <h2
+            class="text-2xl font-bold text-white mb-4"
+            data-i18n="nq_context_title"
+          >
+            O Contexto
+          </h2>
           <div class="w-12 h-1 bg-orange-500 rounded mb-6"></div>
         </div>
-        <div class="md:col-span-8 space-y-6 text-slate-400 leading-relaxed">
+        <div class="md:col-span-8 space-y-6 text-slate-300 leading-relaxed">
           <p data-i18n="nq_context_p1">
-            A NBA é a liga esportiva mais seguida pelos brasileiros fora do futebol, mas as plataformas existentes são majoritariamente em inglês e não contextualizam o esporte para o público local. O NaQuadra surgiu como resposta direta a essa lacuna: uma plataforma 100% em português, com dados em tempo real e foco na experiência educativa do fã casual.
+            A NBA é a liga esportiva mais seguida pelos brasileiros fora do
+            futebol, mas as plataformas existentes são majoritariamente em
+            inglês e não contextualizam o esporte para o público local. O
+            NaQuadra nasceu para preencher essa lacuna: 100% em português, com
+            placares em tempo real, personalização por time favorito e glossário
+            educativo.
           </p>
           <p data-i18n="nq_context_p2">
-            O projeto nasceu como um <strong class="text-white">desafio técnico pessoal</strong> para demonstrar domínio de arquitetura full-stack moderna — monorepo com separação clara entre frontend (Next.js) e backend (NestJS), consumindo a API pública da NBA com cache inteligente para evitar rate limiting.
+            O projeto é uma
+            <strong class="text-white"
+              >arquitetura full-stack de produção</strong
+            >
+            em monorepo pnpm + Turborepo, separando frontend (<code
+              class="text-orange-400 text-sm bg-slate-900 px-1 rounded"
+              >apps/web</code
+            >
+            em Next.js 16) e API (<code
+              class="text-orange-400 text-sm bg-slate-900 px-1 rounded"
+              >apps/api</code
+            >
+            em NestJS 11), integrando PostgreSQL, MongoDB e feeds da ESPN e
+            BallDontLie.
           </p>
         </div>
       </section>
 
       <!-- ARQUITETURA -->
       <section>
-        <h2 class="text-3xl font-display font-bold text-white mb-10 text-center">
-          Arquitetura <span class="text-orange-400">&</span> Stack
+        <h2
+          class="text-3xl font-display font-bold text-white mb-10 text-center"
+          data-i18n="nq_arch_title"
+        >
+          Arquitetura <span class="text-orange-400">&amp;</span> Stack
         </h2>
 
         <!-- Diagrama de arquitetura -->
-        <div class="glass-panel rounded-xl p-6 mb-8 border border-white/5 bg-slate-900/50">
+        <div
+          class="glass-panel rounded-xl p-6 mb-8 border border-white/10 bg-slate-900/50"
+        >
           <div class="font-mono text-xs md:text-sm overflow-x-auto">
-            <div class="text-slate-500 mb-4 text-center">// Arquitetura do Monorepo</div>
+            <div
+              class="text-slate-400 mb-4 text-center"
+              data-i18n="nq_diag_title"
+            >
+              // Arquitetura do Monorepo (pnpm + Turborepo)
+            </div>
             <div class="grid md:grid-cols-3 gap-4 text-center">
-              <div class="border border-blue-500/30 rounded-lg p-4 bg-blue-500/5">
-                <div class="text-blue-400 font-bold mb-2"><i class="fab fa-react mr-1"></i> apps/web</div>
-                <div class="text-slate-400 text-xs space-y-1">
-                  <div>Next.js 14 (App Router)</div>
-                  <div>React Server Components</div>
-                  <div>Tailwind CSS</div>
+              <div
+                class="border border-blue-500/30 rounded-lg p-4 bg-blue-500/5"
+              >
+                <div class="text-blue-400 font-bold mb-2">
+                  <i class="fab fa-react mr-1" aria-hidden="true"></i> apps/web
+                </div>
+                <div class="text-slate-300 text-xs space-y-1">
+                  <div>Next.js 16 (App Router)</div>
+                  <div>React 19 + Server Components</div>
+                  <div>CSS Modules + Zustand</div>
                   <div>TypeScript</div>
                 </div>
               </div>
-              <div class="border border-slate-700 rounded-lg p-4 flex items-center justify-center">
+              <div
+                class="border border-slate-700 rounded-lg p-4 flex items-center justify-center"
+              >
                 <div class="text-center">
-                  <div class="text-slate-500 text-xs mb-2">HTTP / REST</div>
-                  <div class="text-2xl">⟷</div>
-                  <div class="text-slate-500 text-xs mt-2">packages/shared</div>
-                  <div class="text-slate-600 text-xs">Types comuns</div>
+                  <div class="text-slate-300 text-xs mb-2">HTTP / REST</div>
+                  <div class="text-2xl text-white" aria-hidden="true">⟷</div>
+                  <div class="text-orange-400 text-xs mt-2 font-bold">
+                    @naquadra/types
+                  </div>
+                  <div class="text-slate-400 text-xs" data-i18n="nq_diag_shared">
+                    Tipos compartilhados
+                  </div>
                 </div>
               </div>
-              <div class="border border-green-500/30 rounded-lg p-4 bg-green-500/5">
-                <div class="text-green-400 font-bold mb-2"><i class="fas fa-server mr-1"></i> apps/api</div>
-                <div class="text-slate-400 text-xs space-y-1">
-                  <div>NestJS</div>
-                  <div>Módulos decorados</div>
-                  <div>Cache Layer</div>
-                  <div>NBA API proxy</div>
+              <div
+                class="border border-green-500/30 rounded-lg p-4 bg-green-500/5"
+              >
+                <div class="text-green-400 font-bold mb-2">
+                  <i class="fas fa-server mr-1" aria-hidden="true"></i> apps/api
+                </div>
+                <div class="text-slate-300 text-xs space-y-1">
+                  <div>NestJS 11 + JWT Auth</div>
+                  <div>PostgreSQL + MongoDB</div>
+                  <div data-i18n="nq_diag_api_3">Cache TTL em memória</div>
+                  <div data-i18n="nq_diag_api_4">ESPN &amp; BallDontLie APIs</div>
                 </div>
               </div>
             </div>
-            <div class="text-center mt-4 text-slate-500 text-xs">
+            <div
+              class="text-center mt-4 text-slate-400 text-xs"
+              data-i18n="nq_diag_deploy"
+            >
               ↓ Deploy independente
             </div>
             <div class="grid grid-cols-2 gap-4 mt-2 max-w-md mx-auto">
-              <div class="border border-blue-500/20 rounded p-2 text-center text-xs text-blue-300">Vercel (web)</div>
-              <div class="border border-green-500/20 rounded p-2 text-center text-xs text-green-300">Railway / Render (api)</div>
+              <div
+                class="border border-blue-500/30 rounded p-2 text-center text-xs text-blue-300"
+              >
+                Vercel (web)
+              </div>
+              <div
+                class="border border-green-500/30 rounded p-2 text-center text-xs text-green-300"
+              >
+                Render (api)
+              </div>
             </div>
           </div>
         </div>
 
         <div class="grid md:grid-cols-4 gap-6">
-          <div class="glass-panel p-6 rounded-xl border-t-2 border-t-blue-500 bg-slate-900/50 border-white/5">
-            <h3 class="text-white font-bold mb-4 flex items-center gap-2"><i class="fab fa-react text-blue-400"></i> Frontend</h3>
-            <ul class="space-y-2 text-sm text-slate-400">
-              <li>• Next.js 14 (App Router)</li>
-              <li>• React Server Components</li>
-              <li>• TypeScript strict</li>
-              <li>• Tailwind CSS</li>
+          <div
+            class="glass-panel p-6 rounded-xl border-t-2 border-t-blue-500 bg-slate-900/50 border-white/10"
+          >
+            <h3 class="text-white font-bold mb-4 flex items-center gap-2">
+              <i class="fab fa-react text-blue-400" aria-hidden="true"></i>
+              Frontend
+            </h3>
+            <ul class="space-y-2 text-sm text-slate-300">
+              <li>• Next.js 16 (App Router)</li>
+              <li>• React 19 &amp; RSC</li>
+              <li>• Zustand + date-fns</li>
+              <li data-i18n="nq_card_fe_4">• CSS Modules</li>
               <li>• Lucide Icons</li>
             </ul>
           </div>
-          <div class="glass-panel p-6 rounded-xl border-t-2 border-t-green-500 bg-slate-900/50 border-white/5">
-            <h3 class="text-white font-bold mb-4 flex items-center gap-2"><i class="fas fa-server text-green-400"></i> Backend</h3>
-            <ul class="space-y-2 text-sm text-slate-400">
-              <li>• NestJS</li>
-              <li>• Módulos injetáveis</li>
-              <li>• Guards & Interceptors</li>
-              <li>• HTTP Cache (TTL)</li>
-              <li>• NBA API client</li>
+          <div
+            class="glass-panel p-6 rounded-xl border-t-2 border-t-green-500 bg-slate-900/50 border-white/10"
+          >
+            <h3 class="text-white font-bold mb-4 flex items-center gap-2">
+              <i class="fas fa-server text-green-400" aria-hidden="true"></i>
+              Backend
+            </h3>
+            <ul class="space-y-2 text-sm text-slate-300">
+              <li>• NestJS 11</li>
+              <li data-i18n="nq_card_be_2">• PostgreSQL (TypeORM)</li>
+              <li data-i18n="nq_card_be_3">• MongoDB (Mongoose)</li>
+              <li data-i18n="nq_card_be_4">• JWT Auth + Helmet + Throttler</li>
+              <li data-i18n="nq_card_be_5">• Cache TTL + Swagger</li>
             </ul>
           </div>
-          <div class="glass-panel p-6 rounded-xl border-t-2 border-t-purple-500 bg-slate-900/50 border-white/5">
-            <h3 class="text-white font-bold mb-4 flex items-center gap-2"><i class="fas fa-boxes text-purple-400"></i> Monorepo</h3>
-            <ul class="space-y-2 text-sm text-slate-400">
+          <div
+            class="glass-panel p-6 rounded-xl border-t-2 border-t-purple-500 bg-slate-900/50 border-white/10"
+          >
+            <h3 class="text-white font-bold mb-4 flex items-center gap-2">
+              <i class="fas fa-boxes text-purple-400" aria-hidden="true"></i>
+              Monorepo
+            </h3>
+            <ul class="space-y-2 text-sm text-slate-300">
               <li>• Turborepo</li>
-              <li>• packages/shared</li>
-              <li>• Types unificados</li>
-              <li>• Build pipeline</li>
-              <li>• .env por workspace</li>
+              <li>• @naquadra/types</li>
+              <li data-i18n="nq_card_mono_3">• Tipos compartilhados</li>
+              <li data-i18n="nq_card_mono_4">• pnpm Workspaces</li>
+              <li data-i18n="nq_card_mono_5">• @naquadra/config (TSConfig)</li>
             </ul>
           </div>
-          <div class="glass-panel p-6 rounded-xl border-t-2 border-t-orange-500 bg-slate-900/50 border-white/5">
-            <h3 class="text-white font-bold mb-4 flex items-center gap-2"><i class="fas fa-rocket text-orange-400"></i> DevOps</h3>
-            <ul class="space-y-2 text-sm text-slate-400">
+          <div
+            class="glass-panel p-6 rounded-xl border-t-2 border-t-orange-500 bg-slate-900/50 border-white/10"
+          >
+            <h3 class="text-white font-bold mb-4 flex items-center gap-2">
+              <i class="fas fa-rocket text-orange-400" aria-hidden="true"></i>
+              DevOps
+            </h3>
+            <ul class="space-y-2 text-sm text-slate-300">
               <li>• Vercel (web)</li>
-              <li>• vercel.json (root dir)</li>
-              <li>• GitHub Actions CI</li>
-              <li>• Preview deployments</li>
-              <li>• Env management</li>
+              <li data-i18n="nq_card_ops_2">• Render (API + render.yaml)</li>
+              <li data-i18n="nq_card_ops_3">• Docker Compose local</li>
+              <li data-i18n="nq_card_ops_4">• vercel.json por workspace</li>
+              <li data-i18n="nq_card_ops_5">• Variáveis isoladas por app</li>
             </ul>
           </div>
         </div>
@@ -221,52 +416,93 @@
       <section class="grid md:grid-cols-2 gap-12">
         <div class="space-y-6">
           <h2 class="text-2xl font-bold text-white flex items-center gap-3">
-            <span class="w-8 h-8 rounded bg-blue-500/10 flex items-center justify-center text-blue-500 text-sm"><i class="fas fa-lightbulb"></i></span>
-            <span data-i18n="nq_decision1_title">Por que Monorepo?</span>
+            <span
+              class="w-8 h-8 rounded bg-blue-500/10 flex items-center justify-center text-blue-400 text-sm"
+              aria-hidden="true"
+              ><i class="fas fa-lightbulb"></i
+            ></span>
+            <span data-i18n="nq_decision1_title"
+              >Por que Monorepo + @naquadra/types?</span
+            >
           </h2>
-          <p class="text-slate-400 leading-relaxed" data-i18n="nq_decision1_desc">
-            A decisão de usar um monorepo foi arquitetural deliberada. Com frontend e backend no mesmo repositório, compartilhamos <strong class="text-white">tipos TypeScript entre as camadas</strong> — o mesmo <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded">GameDTO</code> que o NestJS retorna é o mesmo que o Next.js consome. Isso elimina erros de integração e mantém o contrato de API sempre atualizado.
+          <p class="text-slate-300 leading-relaxed" data-i18n="nq_decision1_desc">
+            Com frontend e backend no mesmo repositório via pnpm workspaces e
+            Turborepo, ambos importam contratos do pacote
+            <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded"
+              >@naquadra/types</code
+            >
+            — tipos como
+            <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded"
+              >GamePlayByPlayEvent</code
+            >
+            garantem consistência de ponta a ponta sem duplicação.
           </p>
         </div>
         <div class="space-y-6">
           <h2 class="text-2xl font-bold text-white flex items-center gap-3">
-            <span class="w-8 h-8 rounded bg-green-500/10 flex items-center justify-center text-green-500 text-sm"><i class="fas fa-database"></i></span>
-            <span data-i18n="nq_decision2_title">Cache na Borda</span>
+            <span
+              class="w-8 h-8 rounded bg-green-500/10 flex items-center justify-center text-green-400 text-sm"
+              aria-hidden="true"
+              ><i class="fas fa-database"></i
+            ></span>
+            <span data-i18n="nq_decision2_title"
+              >Cache Dinâmico por Estado do Jogo</span
+            >
           </h2>
-          <p class="text-slate-400 leading-relaxed" data-i18n="nq_decision2_desc">
-            A NBA API tem rate limiting rigoroso. Implementei um <strong class="text-white">cache TTL no NestJS</strong> e configurei <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded">revalidate</code> no Next.js para dados históricos. Dados de placar ao vivo têm TTL curto (30s); standings têm TTL de 1h. Essa estratégia reduziu as requisições à API externa em ~85%.
+          <p class="text-slate-300 leading-relaxed" data-i18n="nq_decision2_desc">
+            APIs esportivas sofrem com latência e rate limiting. No
+            <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded"
+              >LiveGamesService</code
+            >
+            (NestJS), implementei
+            <strong class="text-white">cache com TTL adaptativo</strong>: jogos
+            ao vivo renovam a cada 15s, enquanto partidas finalizadas ficam em
+            cache por 7 dias, reduzindo drasticamente chamadas redundantes.
           </p>
         </div>
       </section>
 
-      <!-- CODE SNIPPET -->
-      <section class="bg-slate-900 rounded-xl overflow-hidden border border-slate-800 shadow-2xl font-mono text-xs md:text-sm">
-        <div class="bg-slate-950 px-4 py-2 flex items-center justify-between border-b border-slate-800">
+      <!-- CODE SNIPPET (Real code from apps/api/src/modules/games/live-games.service.ts) -->
+      <section
+        class="bg-slate-900 rounded-xl overflow-hidden border border-slate-800 shadow-2xl font-mono text-xs md:text-sm"
+      >
+        <div
+          class="bg-slate-950 px-4 py-2 flex items-center justify-between border-b border-slate-800"
+        >
           <div class="flex items-center gap-2">
-            <span class="text-green-400"><i class="fas fa-server"></i></span>
-            <span class="text-slate-500">apps/api/src/games/games.service.ts</span>
+            <span class="text-green-400" aria-hidden="true"
+              ><i class="fas fa-server"></i
+            ></span>
+            <span class="text-slate-300"
+              >apps/api/src/modules/games/live-games.service.ts</span
+            >
           </div>
-          <span class="text-slate-600">Cache Strategy</span>
+          <span class="text-slate-400" data-i18n="nq_code_label"
+            >Cache TTL Dinâmico (Real)</span
+          >
         </div>
-        <div class="p-6 text-slate-300 overflow-x-auto">
-          <pre><code><span class="text-slate-500">// Cache com TTL dinâmico baseado no tipo de dado</span>
-<span class="text-purple-400">@Injectable</span>()
-<span class="text-purple-400">export class</span> <span class="text-yellow-300">GamesService</span> {
-  <span class="text-purple-400">constructor</span>(
-    <span class="text-purple-400">private readonly</span> <span class="text-blue-400">httpService</span>: <span class="text-yellow-300">HttpService</span>,
-    <span class="text-purple-400">private readonly</span> <span class="text-blue-400">cacheManager</span>: <span class="text-yellow-300">Cache</span>,
-  ) {}
+        <div class="p-6 text-slate-200 overflow-x-auto">
+          <pre><code><span class="text-purple-400">import type</span> { <span class="text-yellow-300">GamePlayByPlayEvent</span> } <span class="text-purple-400">from</span> <span class="text-green-300">'@naquadra/types'</span>;
 
-  <span class="text-purple-400">async</span> <span class="text-green-400">getLiveScores</span>(): <span class="text-yellow-300">Promise</span>&lt;<span class="text-yellow-300">GameDTO</span>[]&gt; {
-    <span class="text-purple-400">const</span> cacheKey = <span class="text-green-300">'live_scores'</span>;
-    <span class="text-purple-400">const</span> cached = <span class="text-purple-400">await</span> <span class="text-blue-400">this</span>.cacheManager.<span class="text-green-400">get</span>&lt;<span class="text-yellow-300">GameDTO</span>[]&gt;(cacheKey);
-    
-    <span class="text-purple-400">if</span> (cached) <span class="text-purple-400">return</span> cached; <span class="text-slate-500">// Hit — sem API call</span>
-    
-    <span class="text-purple-400">const</span> data = <span class="text-purple-400">await</span> <span class="text-blue-400">this</span>.<span class="text-green-400">fetchFromNBAApi</span>(<span class="text-green-300">'/games/today'</span>);
-    <span class="text-purple-400">await</span> <span class="text-blue-400">this</span>.cacheManager.<span class="text-green-400">set</span>(cacheKey, data, <span class="text-orange-400">30_000</span>); <span class="text-slate-500">// TTL 30s</span>
-    
-    <span class="text-purple-400">return</span> data;
+<span class="text-purple-400">@Injectable</span>()
+<span class="text-purple-400">export class</span> <span class="text-yellow-300">LiveGamesService</span> {
+  <span class="text-purple-400">private readonly</span> cache = <span class="text-purple-400">new</span> <span class="text-yellow-300">Map</span>&lt;<span class="text-blue-400">string</span>, <span class="text-yellow-300">CacheEntry</span>&lt;<span class="text-blue-400">unknown</span>&gt;&gt;();
+
+  <span class="text-purple-400">constructor</span>(<span class="text-purple-400">private readonly</span> espnService: <span class="text-yellow-300">EspnService</span>) {}
+
+  <span class="text-purple-400">async</span> <span class="text-green-400">getPlayByPlay</span>(eventId: <span class="text-blue-400">string</span>, isLive: <span class="text-blue-400">boolean</span>): <span class="text-yellow-300">Promise</span>&lt;<span class="text-yellow-300">GamePlayByPlayEvent</span>[]&gt; {
+    <span class="text-purple-400">const</span> cacheKey = <span class="text-green-300">`game:${eventId}:plays`</span>;
+    <span class="text-purple-400">const</span> ttl = isLive ? <span class="text-orange-400">15_000</span> : <span class="text-orange-400">7</span> * <span class="text-orange-400">24</span> * <span class="text-orange-400">60</span> * <span class="text-orange-400">60</span> * <span class="text-orange-400">1000</span>; <span class="text-slate-400">// 15s live, 7d final</span>
+
+    <span class="text-purple-400">const</span> cached = <span class="text-blue-300">this</span>.<span class="text-green-400">getFromCache</span>&lt;<span class="text-yellow-300">GamePlayByPlayEvent</span>[]&gt;(cacheKey);
+    <span class="text-purple-400">if</span> (cached) <span class="text-purple-400">return</span> cached;
+
+    <span class="text-purple-400">const</span> summary = <span class="text-purple-400">await</span> <span class="text-blue-300">this</span>.espnService.<span class="text-green-400">getEventSummary</span>(eventId);
+    <span class="text-purple-400">if</span> (!summary) <span class="text-purple-400">return</span> [];
+
+    <span class="text-purple-400">const</span> events = <span class="text-blue-300">this</span>.<span class="text-green-400">normalizePlays</span>(summary.plays);
+    <span class="text-blue-300">this</span>.<span class="text-green-400">setCache</span>(cacheKey, events, ttl);
+    <span class="text-purple-400">return</span> events;
   }
 }</code></pre>
         </div>
@@ -276,54 +512,123 @@
       <section class="grid md:grid-cols-2 gap-12">
         <div class="space-y-6">
           <h2 class="text-2xl font-bold text-white flex items-center gap-3">
-            <span class="w-8 h-8 rounded bg-red-500/10 flex items-center justify-center text-red-500 text-sm"><i class="fas fa-fire"></i></span>
+            <span
+              class="w-8 h-8 rounded bg-red-500/10 flex items-center justify-center text-red-400 text-sm"
+              aria-hidden="true"
+              ><i class="fas fa-fire"></i
+            ></span>
             <span data-i18n="nq_challenge_title">O Maior Desafio</span>
           </h2>
-          <p class="text-slate-400 leading-relaxed" data-i18n="nq_challenge_desc">
-            Configurar o Vercel para reconhecer apenas o <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded">apps/web</code> em um repositório monorepo sem acionar builds do backend foi o maior ponto de atrito. O Vercel por padrão tenta buildar a raiz do projeto — foi necessário criar um <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded">vercel.json</code> apontando para o subdiretório correto e configurar variáveis de ambiente isoladas por workspace.
+          <p class="text-slate-300 leading-relaxed" data-i18n="nq_challenge_desc">
+            Configurar deploy independente para
+            <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded"
+              >apps/web</code
+            >
+            (Vercel) e
+            <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded"
+              >apps/api</code
+            >
+            (Render), mantendo o build do pacote interno
+            <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded"
+              >@naquadra/types</code
+            >
+            sincronizado e lidando com cold start do backend no tier gratuito.
           </p>
         </div>
         <div class="space-y-6">
           <h2 class="text-2xl font-bold text-white flex items-center gap-3">
-            <span class="w-8 h-8 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-sm"><i class="fas fa-check-circle"></i></span>
+            <span
+              class="w-8 h-8 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-sm"
+              aria-hidden="true"
+              ><i class="fas fa-check-circle"></i
+            ></span>
             <span data-i18n="nq_solution_title">A Solução</span>
           </h2>
-          <p class="text-slate-400 leading-relaxed" data-i18n="nq_solution_desc">
-            Criei um <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded">vercel.json</code> dentro de <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded">apps/web</code> que instrui o Vercel a usar aquele diretório como root. Combinado com Turborepo para gerenciar o pipeline de build do monorepo, o deploy passou a ser determinístico e isolado — web e API deployam independentemente sem interferência.
+          <p class="text-slate-300 leading-relaxed" data-i18n="nq_solution_desc">
+            Combinei
+            <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded"
+              >turbo.json</code
+            >,
+            <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded"
+              >apps/web/vercel.json</code
+            >
+            e
+            <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded"
+              >render.yaml</code
+            >
+            para builds isolados, além de um componente
+            <code class="text-orange-400 text-sm bg-slate-900 px-1 rounded"
+              >ColdStartBanner</code
+            >
+            e Skeletons na UI para manter transparência durante a inicialização
+            da API.
           </p>
         </div>
       </section>
 
       <!-- APRENDIZADOS -->
-      <section class="glass-panel rounded-2xl p-8 border border-white/5 bg-slate-900/50">
-        <h2 class="text-2xl font-bold text-white mb-6" data-i18n="nq_learnings_title">Aprendizados</h2>
+      <section
+        class="glass-panel rounded-2xl p-8 border border-white/10 bg-slate-900/50"
+      >
+        <h2
+          class="text-2xl font-bold text-white mb-6"
+          data-i18n="nq_learnings_title"
+        >
+          Aprendizados
+        </h2>
         <div class="grid md:grid-cols-3 gap-6">
           <div class="space-y-2">
-            <div class="text-orange-400 font-bold flex items-center gap-2"><i class="fas fa-star"></i> Arquitetura</div>
-            <p class="text-slate-400 text-sm">Monorepos com Turborepo exigem convenções claras desde o início — naming de packages, scripts unificados e .env isolados por app.</p>
+            <div class="text-orange-400 font-bold flex items-center gap-2">
+              <i class="fas fa-star" aria-hidden="true"></i>
+              <span data-i18n="nq_learn_1_title">Arquitetura Monorepo</span>
+            </div>
+            <p class="text-slate-300 text-sm" data-i18n="nq_learn_1_desc">
+              Compartilhar tipos via workspace package (@naquadra/types) elimina
+              uma classe inteira de bugs de integração entre NestJS e Next.js.
+            </p>
           </div>
           <div class="space-y-2">
-            <div class="text-blue-400 font-bold flex items-center gap-2"><i class="fas fa-star"></i> Performance</div>
-            <p class="text-slate-400 text-sm">React Server Components mudaram radicalmente como penso data fetching — buscar no servidor e entregar HTML pronto elimina waterfalls de cliente.</p>
+            <div class="text-blue-400 font-bold flex items-center gap-2">
+              <i class="fas fa-star" aria-hidden="true"></i>
+              <span data-i18n="nq_learn_2_title">App Router &amp; UX</span>
+            </div>
+            <p class="text-slate-300 text-sm" data-i18n="nq_learn_2_desc">
+              Combinar Server Components para dados iniciais com Client
+              Components e Skeletons dedicados entrega carregamento rápido e
+              feedback imediato.
+            </p>
           </div>
           <div class="space-y-2">
-            <div class="text-green-400 font-bold flex items-center gap-2"><i class="fas fa-star"></i> Deploy</div>
-            <p class="text-slate-400 text-sm">Configurar deploy de monorepos em PaaS requer documentação específica. Valeu criar um ADR (Architecture Decision Record) para cada decisão de infraestrutura.</p>
+            <div class="text-green-400 font-bold flex items-center gap-2">
+              <i class="fas fa-star" aria-hidden="true"></i>
+              <span data-i18n="nq_learn_3_title">Persistência Poliglota</span>
+            </div>
+            <p class="text-slate-300 text-sm" data-i18n="nq_learn_3_desc">
+              Usar PostgreSQL (usuários, favoritos, preferências) junto ao
+              MongoDB (artigos e glossário) mostrou na prática quando cada
+              modelo de dados brilha.
+            </p>
           </div>
         </div>
       </section>
-
     </main>
 
-    <footer class="py-12 border-t border-white/5 text-center">
-      <a href="../index.html#projects" class="inline-flex items-center gap-2 text-slate-400 hover:text-orange-400 transition-colors group">
-        <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
-        <span data-i18n="project_back">Voltar para Projetos</span>
+    <footer class="py-12 border-t border-white/10 text-center">
+      <a
+        href="../index.html#projects"
+        class="inline-flex items-center gap-2 text-slate-300 hover:text-orange-400 transition-colors group"
+      >
+        <i
+          class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"
+          aria-hidden="true"
+        ></i>
+        <span data-i18n="project_back_projects">Voltar para Projetos</span>
       </a>
-      <p class="text-slate-600 text-sm mt-4">© <span id="year"></span> Wallace Santos.</p>
+      <p class="text-slate-400 text-sm mt-4">
+        &copy; <span id="year">2026</span> Wallace Santos.
+      </p>
     </footer>
 
-    <script src="../js/main.js"></script>
-    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    <script src="../js/main.js" defer></script>
   </body>
 </html>

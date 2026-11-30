@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfólio de Wallace Santos — Engenheiro Frontend com 3+ anos de experiência. Especialista em React, Next.js e TypeScript. Criador do NaQuadra, Nuuvallace e Onda Finance. Disponível para projetos."
+      content="Portfólio de Wallace Santos — Frontend Engineer &amp; UX Architect com 3+ anos de experiência. Especialista em React, Next.js e TypeScript. Criador do NaQuadra, Nuuvallace e Onda Finance."
     />
 
     <meta
@@ -14,18 +14,33 @@
     />
     <meta
       property="og:description"
-      content="Engenheiro Frontend especialista em React, Next.js e TypeScript. Transformo interfaces complexas em experiências fluidas — com visão de produto e 3+ anos de experiência."
+      content="Frontend Engineer especialista em React, Next.js e TypeScript. Transformo interfaces complexas em experiências fluidas — com visão de produto e 3+ anos de experiência."
     />
-    <meta property="og:image" content="https://wally179.github.io/Portfolio/assets/images/cover.jpg" />
+    <meta
+      property="og:image"
+      content="https://wally179.github.io/Portfolio/assets/images/cover.jpg"
+    />
     <meta property="og:url" content="https://wally179.github.io/Portfolio/" />
     <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Wallace Santos | Frontend Engineer &amp; UX Architect"
+    />
+    <meta
+      name="twitter:description"
+      content="Frontend Engineer especialista em React, Next.js e TypeScript. Transformo interfaces complexas em experiências fluidas."
+    />
+    <meta
+      name="twitter:image"
+      content="https://wally179.github.io/Portfolio/assets/images/cover.jpg"
+    />
+
     <link rel="canonical" href="https://wally179.github.io/Portfolio/" />
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
 
-    <link rel="icon" type="image/png" href="assets/logo.svg" />
-
-    <title>Wallace Santos | Desenvolvedor & UX Architect</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Wallace Santos | Frontend Engineer &amp; UX Architect</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,70 +48,41 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&display=swap"
       rel="stylesheet"
     />
-
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
 
+    <link rel="stylesheet" href="css/tailwind.min.css" />
     <link rel="stylesheet" href="css/style.css" />
-
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ["Inter", "sans-serif"],
-              display: ["Space Grotesk", "sans-serif"],
-              mono: ["Fira Code", "monospace"],
-            },
-            colors: {
-              emerald: { 400: "#34D399", 500: "#10B981" },
-              slate: { 850: "#1e293b", 900: "#0f172a" },
-            },
-            animation: {
-              "fade-in-up": "fadeInUp 0.8s ease-out forwards",
-              "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-              cursor: "cursor .75s step-end infinite",
-            },
-            keyframes: {
-              fadeInUp: {
-                "0%": { opacity: "0", transform: "translateY(20px)" },
-                "100%": { opacity: "1", transform: "translateY(0)" },
-              },
-              cursor: {
-                "0%, 100%": { opacity: "1" },
-                "50%": { opacity: "0" },
-              },
-            },
-          },
-        },
-      };
-    </script>
   </head>
 
   <body
-    class="antialiased selection:bg-emerald-500 selection:text-white relative"
+    class="antialiased selection:bg-emerald-500 selection:text-slate-950 relative"
   >
-    <div id="mouse-shine"></div>
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_content">
+      Pular para o conteúdo
+    </a>
+
+    <div id="mouse-shine" aria-hidden="true"></div>
 
     <nav
       id="navbar"
-      class="fixed top-6 left-0 right-0 z-50 transition-all duration-300 w-11/12 max-w-5xl mx-auto"
-      aria-label="Main Navigation"
+      class="fixed top-6 left-0 right-0 z-50 transition-[max-width] duration-300 w-11/12 max-w-5xl mx-auto"
+      aria-label="Navegação Principal"
     >
       <div
-        class="glass-panel rounded-full px-6 py-3 flex justify-between items-center gap-8 relative"
+        class="glass-panel rounded-full px-6 py-3 flex justify-between items-center gap-4 md:gap-8 relative"
       >
         <a
           href="#"
-          class="font-display font-bold text-xl text-white tracking-tight"
-          aria-label="Home"
+          class="font-display font-bold text-xl text-white tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded"
+          aria-label="Início — Wallace Santos"
         >
           WS<span class="text-emerald-400">.</span>
         </a>
 
-        <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <div class="hidden md:flex items-center gap-7 text-sm font-medium">
           <a
             href="#about"
             class="hover:text-emerald-400 transition-colors"
@@ -125,15 +111,16 @@
           <a
             href="https://github.com/Wally179"
             target="_blank"
+            rel="noopener noreferrer"
             class="hover:text-emerald-400 transition-colors flex items-center gap-1.5"
-            aria-label="GitHub"
+            aria-label="Perfil no GitHub"
           >
-            <i class="fab fa-github"></i>
+            <i class="fab fa-github text-base" aria-hidden="true"></i>
           </a>
 
           <a
             href="#contact"
-            class="bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-2 rounded-full transition-all shadow-lg shadow-emerald-500/20"
+            class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2 rounded-full transition-colors shadow-lg shadow-emerald-500/20"
             data-i18n="nav_contact"
           >
             Contratar
@@ -141,23 +128,39 @@
 
           <button
             id="lang-switch"
-            class="ml-2 px-3 py-2 rounded-full border border-white/10 hover:bg-white/5 text-slate-300 transition-colors flex items-center gap-2"
-            aria-label="Mudar idioma"
+            type="button"
+            class="px-3 py-2 rounded-full border border-white/15 hover:bg-white/10 text-slate-200 transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            aria-label="Alternar idioma entre Português e Inglês"
           >
-            <i class="fas fa-globe"></i>
-            <span id="current-lang" class="font-mono text-xs font-bold"
-              >PT</span
-            >
+            <i class="fas fa-globe" aria-hidden="true"></i>
+            <span id="current-lang" class="font-mono text-xs font-bold">PT</span>
           </button>
         </div>
 
-        <button
-          id="mobile-menu-btn"
-          class="md:hidden text-white focus:outline-none"
-          aria-label="Toggle Menu"
-        >
-          <i class="fas fa-bars text-xl"></i>
-        </button>
+        <div class="flex items-center gap-3 md:hidden">
+          <button
+            id="lang-switch-mobile"
+            type="button"
+            class="px-3 py-1.5 rounded-full border border-white/15 hover:bg-white/10 text-slate-200 transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            aria-label="Alternar idioma entre Português e Inglês"
+          >
+            <i class="fas fa-globe text-xs" aria-hidden="true"></i>
+            <span id="current-lang-mobile" class="font-mono text-xs font-bold"
+              >PT</span
+            >
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="text-white p-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            aria-label="Abrir ou fechar menu de navegação"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <i class="fas fa-bars text-xl" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
 
       <div
@@ -189,9 +192,17 @@
           >Arsenal</a
         >
         <a
+          href="https://github.com/Wally179"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 text-lg font-medium text-slate-300 hover:text-emerald-400"
+        >
+          <i class="fab fa-github" aria-hidden="true"></i> GitHub
+        </a>
+        <a
           href="#contact"
-          class="block w-full text-center bg-emerald-500 text-white py-3 rounded-xl font-bold mt-2"
-          data-i18n="nav_contact"
+          class="block w-full text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 py-3 rounded-xl font-bold mt-2"
+          data-i18n="nav_contact_mobile"
         >
           Contratar Agora
         </a>
@@ -203,9 +214,11 @@
     >
       <div
         class="absolute top-20 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl -z-10"
+        aria-hidden="true"
       ></div>
       <div
         class="absolute bottom-20 left-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl -z-10"
+        aria-hidden="true"
       ></div>
 
       <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
@@ -222,32 +235,44 @@
             Wallace <br />
             <span class="text-gradient">Santos</span>
           </h1>
-          <h2
-            class="text-xl md:text-2xl text-slate-400 font-light"
+          <p
+            class="text-xl md:text-2xl text-slate-300 font-light"
             data-i18n="hero_role"
           >
-            Desenvolvedor &amp; UX Architect
-          </h2>
+            Frontend Engineer &amp; UX Architect
+          </p>
           <p
             class="text-lg text-slate-400 leading-relaxed max-w-lg"
             data-i18n="hero_desc"
           >
-            Engenheiro Frontend que transforma interfaces complexas em experiências fluidas — com React, TypeScript e visão de produto. De monorepos full-stack a sistemas ESG de alta performance.
+            Engenheiro Frontend que transforma interfaces complexas em
+            experiências fluidas — com React, TypeScript e visão de produto. De
+            monorepos full-stack a sistemas ESG de alta performance.
           </p>
 
           <!-- Metric badges -->
           <div class="flex flex-wrap gap-3 pt-2">
-            <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs">
+            <div
+              class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs"
+            >
               <span class="text-emerald-400 font-bold">3+</span>
-              <span class="text-slate-400" data-i18n="badge_years">anos Frontend</span>
+              <span class="text-slate-300" data-i18n="badge_years"
+                >anos Frontend</span
+              >
             </div>
-            <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs">
-              <span class="text-emerald-400 font-bold">5</span>
-              <span class="text-slate-400" data-i18n="badge_projects">projetos lançados</span>
+            <div
+              class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs"
+            >
+              <span class="text-emerald-400 font-bold">4</span>
+              <span class="text-slate-300" data-i18n="badge_projects"
+                >projetos lançados</span
+              >
             </div>
-            <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs">
+            <div
+              class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs"
+            >
               <span class="text-blue-400 font-bold font-mono">React</span>
-              <span class="text-slate-600">&amp;</span>
+              <span class="text-slate-400">&amp;</span>
               <span class="text-blue-300 font-bold font-mono">TypeScript</span>
             </div>
           </div>
@@ -255,13 +280,14 @@
           <div class="flex flex-wrap gap-4 pt-4">
             <a
               href="#projects"
-              class="group relative px-8 py-3 bg-white text-slate-900 font-bold rounded-lg overflow-hidden transition-all hover:scale-105"
+              class="group relative px-8 py-3 bg-white text-slate-950 font-bold rounded-lg overflow-hidden transition-transform hover:scale-105"
             >
               <div
                 class="absolute inset-0 w-full h-full bg-gradient-to-r from-emerald-400 to-emerald-500 translate-y-full group-hover:translate-y-0 transition-transform duration-300"
+                aria-hidden="true"
               ></div>
               <span
-                class="relative group-hover:text-white transition-colors"
+                class="relative group-hover:text-slate-950 transition-colors"
                 data-i18n="hero_btn_projects"
                 >Ver Projetos</span
               >
@@ -269,17 +295,19 @@
             <a
               href="https://www.linkedin.com/in/wallace-santos-925a75106/"
               target="_blank"
-              class="px-8 py-3 border border-white/10 rounded-lg hover:bg-white/5 transition-all flex items-center gap-2"
+              rel="noopener noreferrer"
+              class="px-8 py-3 border border-white/15 rounded-lg hover:bg-white/5 text-slate-200 transition-colors flex items-center gap-2"
             >
-              <i class="fab fa-linkedin"></i> LinkedIn
+              <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
             </a>
             <a
               href="https://github.com/Wally179"
               target="_blank"
-              class="px-4 py-3 border border-white/10 rounded-lg hover:bg-white/5 transition-all flex items-center gap-2 text-slate-300 hover:text-white"
-              aria-label="GitHub"
+              rel="noopener noreferrer"
+              class="px-4 py-3 border border-white/15 rounded-lg hover:bg-white/5 transition-colors flex items-center gap-2 text-slate-200 hover:text-white"
+              aria-label="Perfil no GitHub"
             >
-              <i class="fab fa-github text-lg"></i>
+              <i class="fab fa-github text-lg" aria-hidden="true"></i>
             </a>
           </div>
         </div>
@@ -290,694 +318,862 @@
         >
           <div
             class="w-full max-w-lg bg-slate-900 rounded-xl overflow-hidden shadow-2xl border border-slate-700 font-mono text-sm relative"
+            aria-label="Simulação de terminal de desenvolvimento"
           >
             <div
               class="bg-slate-800 px-4 py-2 flex gap-2 items-center border-b border-slate-700"
             >
-              <div class="w-3 h-3 rounded-full bg-red-500"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500"></div>
-              <div class="text-xs text-slate-400 ml-2">
-                wallace@devmagic:~/bloom-project
+              <div class="w-3 h-3 rounded-full bg-red-500" aria-hidden="true"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-500" aria-hidden="true"></div>
+              <div class="w-3 h-3 rounded-full bg-green-500" aria-hidden="true"></div>
+              <div class="text-xs text-slate-300 ml-2">
+                wallace@portfolio:~/workspace
               </div>
             </div>
             <div
               id="terminal-body"
               class="p-6 h-72 overflow-hidden flex flex-col justify-end bg-slate-900/95"
+              aria-live="off"
             ></div>
           </div>
         </div>
       </div>
     </header>
 
-    <section id="about" class="py-24 px-6 relative">
-      <div
-        class="max-w-4xl mx-auto glass-panel rounded-3xl p-8 md:p-12 border-l-4 border-l-emerald-500"
-      >
-        <h2
-          class="font-display text-3xl font-bold text-white mb-6"
-          data-i18n="about_title"
+    <main id="main-content">
+      <section id="about" class="py-24 px-6 relative scroll-mt-28">
+        <div
+          class="max-w-4xl mx-auto glass-panel rounded-3xl p-8 md:p-12 border-l-4 border-l-emerald-500"
         >
-          O Elo Perdido entre Design e Código
-        </h2>
-        <div class="prose prose-lg prose-invert text-slate-300">
-          <p class="mb-4" data-i18n="about_p1">
-            Minha jornada não começou no frontend, mas nas "entranhas" da
-            tecnologia. Como técnico de redes, aprendi a importância da
-            infraestrutura sólida e da resolução rápida de problemas. Isso me
-            deu uma vantagem analítica rara no mundo do desenvolvimento.
-          </p>
-          <p class="mb-4" data-i18n="about_p2">
-            Porém, percebi que sistemas robustos falham se não forem
-            utilizáveis. Mergulhei no UX Design para entender o fator humano.
-            Hoje, como <strong>Engenheiro de Software</strong>, eu não apenas
-            "traduzo" layouts do Figma para React.
-          </p>
-          <p data-i18n="about_p3">
-            Eu arquiteturo interfaces que respeitam a intenção do design
-            (pixel-perfect) enquanto mantenho o código limpo, testável e
-            acessível. Do <em>Bloom by IMPACT</em> a projetos pessoais, meu foco
-            é criar produtos que escalam tecnicamente e encantam visualmente.
-          </p>
+          <h2
+            class="font-display text-3xl font-bold text-white mb-6"
+            data-i18n="about_title"
+          >
+            O Elo Perdido entre Design e Código
+          </h2>
+          <div class="space-y-4 text-base md:text-lg leading-relaxed text-slate-300">
+            <p data-i18n="about_p1">
+              Minha jornada não começou no frontend, mas nas "entranhas" da
+              tecnologia. Como técnico de redes, aprendi a importância da
+              infraestrutura sólida e da resolução rápida de problemas. Isso me
+              deu uma vantagem analítica rara no mundo do desenvolvimento.
+            </p>
+            <p data-i18n="about_p2">
+              Porém, percebi que sistemas robustos falham se não forem
+              utilizáveis. Mergulhei no UX Design para entender o fator humano.
+              Hoje, como <strong>Frontend Engineer &amp; UX Architect</strong>,
+              eu não apenas "traduzo" layouts do Figma para React.
+            </p>
+            <p data-i18n="about_p3">
+              Eu arquiteturo interfaces que respeitam a intenção do design
+              (pixel-perfect) enquanto mantenho o código limpo, testável e
+              acessível. Do <em>Bloom by IMPACT</em> a projetos pessoais, meu
+              foco é criar produtos que escalam tecnicamente e encantam
+              visualmente.
+            </p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- <section id="projects" class="py-24 px-6 relative">
-      <div class="max-w-6xl mx-auto">
+      <section
+        id="projects"
+        class="relative z-10 bg-slate-950 py-20 md:py-0 scroll-mt-28"
+      >
+        <div class="md:h-[360vh] relative" id="projects-scroll-track">
+          <div
+            class="md:sticky md:top-24 md:h-[calc(100vh-6rem)] flex flex-col items-center justify-start md:overflow-hidden px-6 md:pt-4"
+          >
+            <div class="max-w-6xl w-full mx-auto relative flex flex-col md:h-full">
+              <h2
+                class="font-display text-3xl md:text-4xl font-bold text-white mb-8 md:mb-6 text-center shrink-0"
+                data-i18n="projects_title"
+              >
+                Projetos em Destaque <span class="text-emerald-400">.</span>
+              </h2>
+
+              <div
+                class="md:glass-panel md:rounded-xl md:overflow-hidden md:border md:border-slate-700 md:bg-slate-900 md:shadow-2xl relative z-10 w-full md:h-[520px] md:max-h-[76vh] flex flex-col shrink-0"
+              >
+                <!-- Tab Bar (Desktop VS Code style) -->
+                <div
+                  class="hidden md:flex flex-col bg-slate-950 border-b border-slate-800 shrink-0"
+                >
+                  <div
+                    id="projects-tablist"
+                    role="tablist"
+                    aria-label="Projetos em destaque"
+                    class="flex items-center px-2 overflow-x-auto"
+                  >
+                    <div
+                      class="flex gap-2 px-4 py-3 mr-4 sticky left-0 bg-slate-950 z-10"
+                      aria-hidden="true"
+                    >
+                      <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                      <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                      <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      aria-controls="content-bloom"
+                      tabindex="0"
+                      onclick="scrollToProject(0)"
+                      id="tab-bloom"
+                      class="tab-btn active px-4 md:px-6 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-emerald-400 flex items-center gap-2 hover:bg-slate-900 relative whitespace-nowrap"
+                    >
+                      <i class="fab fa-react text-blue-400" aria-hidden="true"></i>
+                      Bloom.tsx
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="content-naquadra"
+                      tabindex="-1"
+                      onclick="scrollToProject(1)"
+                      id="tab-naquadra"
+                      class="tab-btn px-4 md:px-6 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
+                    >
+                      <i class="fab fa-react text-orange-400" aria-hidden="true"></i>
+                      NaQuadra.tsx
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="content-nuuvallace"
+                      tabindex="-1"
+                      onclick="scrollToProject(2)"
+                      id="tab-nuuvallace"
+                      class="tab-btn px-4 md:px-6 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
+                    >
+                      <i class="fab fa-react text-indigo-400" aria-hidden="true"></i>
+                      Nuuvallace.tsx
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="content-ondafinance"
+                      tabindex="-1"
+                      onclick="scrollToProject(3)"
+                      id="tab-ondafinance"
+                      class="tab-btn px-4 md:px-6 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
+                    >
+                      <i class="fas fa-landmark text-emerald-400" aria-hidden="true"></i>
+                      OndaFinance.tsx
+                    </button>
+                  </div>
+
+                  <!-- Progress bar -->
+                  <div class="w-full h-1 bg-slate-800" aria-hidden="true">
+                    <div
+                      id="scroll-progress"
+                      class="h-full bg-emerald-500 w-0 transition-[width] duration-100 ease-out shadow-[0_0_10px_#10b981]"
+                    ></div>
+                  </div>
+                </div>
+
+                <!-- Project Content Area (Stacked cards on mobile, layered slides on desktop) -->
+                <div
+                  class="flex-1 flex flex-col gap-8 md:block md:p-6 md:bg-slate-900/50 relative md:overflow-hidden"
+                >
+                  <!-- ===== BLOOM ===== -->
+                  <article
+                    id="content-bloom"
+                    role="tabpanel"
+                    aria-labelledby="tab-bloom"
+                    class="project-content glass-panel md:bg-transparent md:border-0 md:shadow-none rounded-2xl md:rounded-none md:absolute md:inset-0 p-6 md:p-8 md:pb-12 grid md:grid-cols-2 gap-6 items-center transition-all duration-500 md:opacity-100 md:translate-y-0"
+                  >
+                    <div class="space-y-4 md:space-y-5 overflow-y-auto max-h-full order-2 md:order-1">
+                      <div class="font-mono text-xs text-slate-400 mb-1">
+                        <span class="text-purple-400">const</span> project =
+                        <span class="text-yellow-300">{</span>
+                      </div>
+                      <h3 class="text-2xl md:text-4xl font-bold text-white">
+                        Bloom by IMPACT
+                      </h3>
+                      <p
+                        class="text-slate-300 text-sm md:text-base leading-relaxed"
+                        data-i18n="bloom_desc"
+                      >
+                        Plataforma SaaS para conformidade ESG com os ODS da ONU.
+                        Arquiteturei interfaces e dashboards de alta performance
+                        com virtualização customizada para listas extensas no
+                        DOM.
+                      </p>
+                      <div class="space-y-1 font-mono text-xs md:text-sm">
+                        <div>
+                          <span class="text-purple-400">type:</span>
+                          <span class="text-green-400">'SaaS Dashboard'</span>,
+                        </div>
+                        <div>
+                          <span class="text-purple-400">stack:</span>
+                          <span class="text-yellow-300"
+                            >['React', 'TypeScript', 'MUI', 'Styled
+                            Components']</span
+                          >,
+                        </div>
+                        <div class="text-yellow-300">}</div>
+                      </div>
+                      <div class="flex flex-wrap gap-3 pt-1">
+                        <a
+                          href="projects/bloom.html"
+                          class="inline-flex items-center px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm md:text-base font-bold rounded-lg transition-colors group"
+                        >
+                          <span data-i18n="btn_view_case">Ver Case</span>
+                          <i
+                            class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform text-xs"
+                            aria-hidden="true"
+                          ></i>
+                        </a>
+                        <a
+                          href="https://www.bloombyimpact.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center px-5 py-2.5 border border-slate-600 hover:border-emerald-400 text-slate-200 hover:text-white text-sm md:text-base font-medium rounded-lg transition-colors gap-2"
+                        >
+                          <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i>
+                          <span data-i18n="btn_view_site">Ver Site</span>
+                        </a>
+                      </div>
+                    </div>
+                    <div
+                      class="relative aspect-[16/10] md:aspect-auto md:h-full rounded-lg overflow-hidden border border-slate-700 shadow-xl group order-1 md:order-2"
+                    >
+                      <div
+                        class="absolute inset-0 z-10 pointer-events-none flex items-center justify-center"
+                        aria-hidden="true"
+                      >
+                        <div
+                          class="border-4 border-slate-500/40 text-slate-300/60 -rotate-12 p-3 md:p-4 rounded-lg font-black text-xl md:text-3xl uppercase select-none backdrop-blur-[2px] bg-slate-950/30"
+                        >
+                          CONFIDENTIAL
+                          <div class="text-xs md:text-sm text-center font-mono mt-1 opacity-80">
+                            NDA Protected
+                          </div>
+                        </div>
+                      </div>
+                      <img
+                        src="assets/images/bloom-print.webp"
+                        alt="Bloom by IMPACT — Construtor de filtros avançados"
+                        width="1440"
+                        height="907"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </article>
+
+                  <!-- ===== NAQUADRA ===== -->
+                  <article
+                    id="content-naquadra"
+                    role="tabpanel"
+                    aria-labelledby="tab-naquadra"
+                    class="project-content glass-panel md:bg-transparent md:border-0 md:shadow-none rounded-2xl md:rounded-none md:absolute md:inset-0 p-6 md:p-8 md:pb-12 grid md:grid-cols-2 gap-6 items-center transition-all duration-500 md:opacity-0 md:translate-y-10 md:pointer-events-none"
+                  >
+                    <div class="space-y-4 md:space-y-5 overflow-y-auto max-h-full order-2 md:order-1">
+                      <div class="font-mono text-xs text-slate-400 mb-1">
+                        <span class="text-purple-400">const</span> project =
+                        <span class="text-yellow-300">{</span>
+                      </div>
+                      <h3 class="text-2xl md:text-4xl font-bold text-white">
+                        NaQuadra
+                      </h3>
+                      <p
+                        class="text-slate-300 text-sm md:text-base leading-relaxed"
+                        data-i18n="naquadra_desc"
+                      >
+                        Plataforma brasileira de acompanhamento da NBA em
+                        monorepo (Next.js 16 + NestJS 11). Placares ao vivo,
+                        play-by-play, classificação e foco em UX educativa com
+                        tipos compartilhados.
+                      </p>
+                      <div class="space-y-1 font-mono text-xs md:text-sm">
+                        <div>
+                          <span class="text-purple-400">type:</span>
+                          <span class="text-green-400"
+                            >'Full-Stack Monorepo'</span
+                          >,
+                        </div>
+                        <div>
+                          <span class="text-purple-400">stack:</span>
+                          <span class="text-yellow-300"
+                            >['Next.js 16', 'NestJS 11', 'TypeScript',
+                            'Turborepo']</span
+                          >,
+                        </div>
+                        <div class="text-yellow-300">}</div>
+                      </div>
+                      <div class="flex flex-wrap gap-3 pt-1">
+                        <a
+                          href="projects/naquadra.html"
+                          class="inline-flex items-center px-5 py-2.5 bg-orange-700 hover:bg-orange-600 text-white text-sm md:text-base font-bold rounded-lg transition-colors group"
+                        >
+                          <span data-i18n="btn_view_case">Ver Case</span>
+                          <i
+                            class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform text-xs"
+                            aria-hidden="true"
+                          ></i>
+                        </a>
+                        <a
+                          href="https://na-quadra-web.vercel.app"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center px-5 py-2.5 border border-slate-600 hover:border-orange-400 text-slate-200 hover:text-white text-sm md:text-base font-medium rounded-lg transition-colors gap-2"
+                        >
+                          <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i>
+                          <span data-i18n="btn_view_live">Ver Demo</span>
+                        </a>
+                        <a
+                          href="https://github.com/Wally179/NaQuadra"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Código do NaQuadra no GitHub"
+                          class="inline-flex items-center px-4 py-2.5 border border-slate-600 hover:border-orange-400 text-slate-300 hover:text-white text-sm md:text-base font-medium rounded-lg transition-colors"
+                        >
+                          <i class="fab fa-github" aria-hidden="true"></i>
+                        </a>
+                      </div>
+                    </div>
+                    <div
+                      class="relative aspect-[16/10] md:aspect-auto md:h-full rounded-lg overflow-hidden border border-slate-700 shadow-xl group order-1 md:order-2"
+                    >
+                      <img
+                        src="assets/images/naquadra-print.webp"
+                        alt="NaQuadra — Plataforma NBA com placares e notícias"
+                        width="1440"
+                        height="2183"
+                        class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </article>
+
+                  <!-- ===== NUUVALLACE ===== -->
+                  <article
+                    id="content-nuuvallace"
+                    role="tabpanel"
+                    aria-labelledby="tab-nuuvallace"
+                    class="project-content glass-panel md:bg-transparent md:border-0 md:shadow-none rounded-2xl md:rounded-none md:absolute md:inset-0 p-6 md:p-8 md:pb-12 grid md:grid-cols-2 gap-6 items-center transition-all duration-500 md:opacity-0 md:translate-y-10 md:pointer-events-none"
+                  >
+                    <div class="space-y-4 md:space-y-5 overflow-y-auto max-h-full order-2 md:order-1">
+                      <div class="font-mono text-xs text-slate-400 mb-1">
+                        <span class="text-purple-400">const</span> project =
+                        <span class="text-yellow-300">{</span>
+                      </div>
+                      <h3 class="text-2xl md:text-4xl font-bold text-white">
+                        Nuuvallace
+                      </h3>
+                      <p
+                        class="text-slate-300 text-sm md:text-base leading-relaxed"
+                        data-i18n="nuuvallace_desc"
+                      >
+                        Marketplace de jogos digitais inspirado na Nuuvem,
+                        construído com React 19, Vite, Tailwind v4 e Zustand.
+                        Catálogo com busca com debounce, filtros multi-critério,
+                        wishlist, carrinho persistido e testes com Vitest.
+                      </p>
+                      <div class="space-y-1 font-mono text-xs md:text-sm">
+                        <div>
+                          <span class="text-purple-400">type:</span>
+                          <span class="text-green-400"
+                            >'Digital Game Store'</span
+                          >,
+                        </div>
+                        <div>
+                          <span class="text-purple-400">stack:</span>
+                          <span class="text-yellow-300"
+                            >['React 19', 'Vite', 'Tailwind v4', 'Zustand',
+                            'Vitest']</span
+                          >,
+                        </div>
+                        <div class="text-yellow-300">}</div>
+                      </div>
+                      <div class="flex flex-wrap gap-3 pt-1">
+                        <a
+                          href="projects/nuuvallace.html"
+                          class="inline-flex items-center px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm md:text-base font-bold rounded-lg transition-colors group"
+                        >
+                          <span data-i18n="btn_view_case">Ver Case</span>
+                          <i
+                            class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform text-xs"
+                            aria-hidden="true"
+                          ></i>
+                        </a>
+                        <a
+                          href="https://nuuvallace.vercel.app"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center px-5 py-2.5 border border-slate-600 hover:border-indigo-400 text-slate-200 hover:text-white text-sm md:text-base font-medium rounded-lg transition-colors gap-2"
+                        >
+                          <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i>
+                          <span data-i18n="btn_view_live">Ver Demo</span>
+                        </a>
+                        <a
+                          href="https://github.com/Wally179/Nuuvallace"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Código do Nuuvallace no GitHub"
+                          class="inline-flex items-center px-4 py-2.5 border border-slate-600 hover:border-indigo-400 text-slate-300 hover:text-white text-sm md:text-base font-medium rounded-lg transition-colors"
+                        >
+                          <i class="fab fa-github" aria-hidden="true"></i>
+                        </a>
+                      </div>
+                    </div>
+                    <div
+                      class="relative aspect-[16/10] md:aspect-auto md:h-full rounded-lg overflow-hidden border border-slate-700 shadow-xl group order-1 md:order-2"
+                    >
+                      <img
+                        src="assets/images/nuuvallace-print.webp"
+                        alt="Nuuvallace — Catálogo de jogos digitais"
+                        width="1440"
+                        height="900"
+                        class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </article>
+
+                  <!-- ===== ONDA FINANCE ===== -->
+                  <article
+                    id="content-ondafinance"
+                    role="tabpanel"
+                    aria-labelledby="tab-ondafinance"
+                    class="project-content glass-panel md:bg-transparent md:border-0 md:shadow-none rounded-2xl md:rounded-none md:absolute md:inset-0 p-6 md:p-8 md:pb-12 grid md:grid-cols-2 gap-6 items-center transition-all duration-500 md:opacity-0 md:translate-y-10 md:pointer-events-none"
+                  >
+                    <div class="space-y-4 md:space-y-5 overflow-y-auto max-h-full order-2 md:order-1">
+                      <div class="font-mono text-xs text-slate-400 mb-1">
+                        <span class="text-purple-400">const</span> project =
+                        <span class="text-yellow-300">{</span>
+                      </div>
+                      <h3 class="text-2xl md:text-4xl font-bold text-white">
+                        Onda Finance
+                      </h3>
+                      <p
+                        class="text-slate-300 text-sm md:text-base leading-relaxed"
+                        data-i18n="ondafinance_desc"
+                      >
+                        Aplicação bancária digital simulada desenvolvida como
+                        desafio técnico: dashboard de saldo e extrato,
+                        transferências com validação Zod, TanStack Query, MSW em
+                        nível de rede e testes automatizados.
+                      </p>
+                      <div class="space-y-1 font-mono text-xs md:text-sm">
+                        <div>
+                          <span class="text-purple-400">type:</span>
+                          <span class="text-green-400"
+                            >'Digital Banking App'</span
+                          >,
+                        </div>
+                        <div>
+                          <span class="text-purple-400">stack:</span>
+                          <span class="text-yellow-300"
+                            >['React 19', 'TanStack Query', 'Zod', 'MSW',
+                            'Vitest']</span
+                          >,
+                        </div>
+                        <div class="text-yellow-300">}</div>
+                      </div>
+                      <div class="flex flex-wrap gap-3 pt-1">
+                        <a
+                          href="projects/ondafinance.html"
+                          class="inline-flex items-center px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm md:text-base font-bold rounded-lg transition-colors group"
+                        >
+                          <span data-i18n="btn_view_case">Ver Case</span>
+                          <i
+                            class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform text-xs"
+                            aria-hidden="true"
+                          ></i>
+                        </a>
+                        <a
+                          href="https://onda-fin.vercel.app"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center px-5 py-2.5 border border-slate-600 hover:border-emerald-400 text-slate-200 hover:text-white text-sm md:text-base font-medium rounded-lg transition-colors gap-2"
+                        >
+                          <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i>
+                          <span data-i18n="btn_view_live">Ver Demo</span>
+                        </a>
+                        <a
+                          href="https://github.com/Wally179/Onda-Finance"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Código da Onda Finance no GitHub"
+                          class="inline-flex items-center px-4 py-2.5 border border-slate-600 hover:border-emerald-400 text-slate-300 hover:text-white text-sm md:text-base font-medium rounded-lg transition-colors"
+                        >
+                          <i class="fab fa-github" aria-hidden="true"></i>
+                        </a>
+                      </div>
+                    </div>
+                    <div
+                      class="relative aspect-[16/10] md:aspect-auto md:h-full rounded-lg overflow-hidden border border-slate-700 shadow-xl group order-1 md:order-2"
+                    >
+                      <img
+                        src="assets/images/ondafinance-print.webp"
+                        alt="Onda Finance — Dashboard bancário digital"
+                        width="1440"
+                        height="762"
+                        class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Dot indicators + scroll hint (Desktop only) -->
+                <div
+                  class="hidden md:flex absolute bottom-3 left-0 right-0 items-center justify-center gap-3 z-20"
+                >
+                  <button
+                    type="button"
+                    onclick="scrollToProject(0)"
+                    id="dot-0"
+                    class="project-dot w-2.5 h-2.5 rounded-full bg-emerald-400"
+                    aria-label="Ir para Bloom by IMPACT"
+                    aria-current="true"
+                  ></button>
+                  <button
+                    type="button"
+                    onclick="scrollToProject(1)"
+                    id="dot-1"
+                    class="project-dot w-2.5 h-2.5 rounded-full bg-slate-600"
+                    aria-label="Ir para NaQuadra"
+                  ></button>
+                  <button
+                    type="button"
+                    onclick="scrollToProject(2)"
+                    id="dot-2"
+                    class="project-dot w-2.5 h-2.5 rounded-full bg-slate-600"
+                    aria-label="Ir para Nuuvallace"
+                  ></button>
+                  <button
+                    type="button"
+                    onclick="scrollToProject(3)"
+                    id="dot-3"
+                    class="project-dot w-2.5 h-2.5 rounded-full bg-slate-600"
+                    aria-label="Ir para Onda Finance"
+                  ></button>
+                </div>
+                <div
+                  class="hidden md:block absolute bottom-3 right-6 text-xs text-slate-400 font-mono animate-bounce z-20"
+                  data-i18n="scroll_hint"
+                  aria-hidden="true"
+                >
+                  Role ↓
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="journey" class="py-24 px-6 max-w-5xl mx-auto scroll-mt-28">
         <h2
           class="font-display text-4xl font-bold text-white mb-16 text-center"
+          data-i18n="journey_title"
         >
-          Projetos em Destaque
-          <span class="text-emerald-400">.</span>
+          Trajetória de Impacto
         </h2>
 
-        <div class="grid md:grid-cols-3 gap-8">
-          <article
-            class="glass-panel rounded-2xl overflow-hidden group hover:-translate-y-2 transition-transform duration-300"
-          >
-            <div class="h-48 bg-slate-800 relative overflow-hidden">
-              <img
-                src="https://placehold.co/600x400/10b981/ffffff?text=Bloom+Project"
-                alt="Bloom Project"
-                class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"
-              />
+        <div class="relative space-y-12">
+          <div
+            class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-emerald-500/0 via-emerald-500/50 to-emerald-500/0"
+            aria-hidden="true"
+          ></div>
+
+          <div class="relative flex flex-col md:flex-row gap-8 items-start group">
+            <div class="hidden md:block w-1/2 text-right pr-12 pt-4">
+              <h3
+                class="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors"
+              >
+                DevMagic
+              </h3>
+              <time
+                class="text-emerald-400 font-mono text-sm mb-2 block"
+                data-i18n="devmagic_period"
+                >Jan 2023 - Dez 2025</time
+              >
               <div
-                class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"
-              ></div>
+                class="inline-block px-3 py-1 rounded bg-emerald-500/10 text-emerald-300 text-xs font-bold border border-emerald-500/20"
+              >
+                Frontend &amp; UX
+              </div>
             </div>
-            <div class="p-6">
-              <h3 class="text-2xl font-bold text-white mb-2">Bloom</h3>
-              <p class="text-slate-400 text-sm mb-4 line-clamp-3">
-                Plataforma SaaS focada em ESG e governança corporativa.
-                Dashboards interativos e gestão de dados complexos.
-              </p>
-              <div class="flex gap-2 mb-6">
-                <span
-                  class="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded"
-                  >React</span
-                >
-                <span
-                  class="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded"
-                  >Redux</span
+
+            <div
+              class="absolute left-4 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-slate-900 border-2 border-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)] z-10 mt-6"
+              aria-hidden="true"
+            ></div>
+
+            <div class="w-full md:w-1/2 pl-12 md:pl-12">
+              <div class="md:hidden mb-4">
+                <h3 class="text-2xl font-bold text-white">DevMagic</h3>
+                <time
+                  class="text-emerald-400 font-mono text-sm"
+                  data-i18n="devmagic_period"
+                  >Jan 2023 - Dez 2025</time
                 >
               </div>
-              <a
-                href="projects/bloom.html"
-                class="inline-flex items-center text-white font-bold hover:text-emerald-400 transition-colors gap-2"
-              >
-                Ver Detalhes <i class="fas fa-arrow-right text-xs"></i>
-              </a>
+              <div class="glass-panel p-6 rounded-xl">
+                <h4 class="text-lg font-bold text-white mb-3">
+                  <span data-i18n="devmagic_role">Engenheiro Frontend</span>
+                  <span
+                    class="block text-sm font-normal text-slate-300 mt-1"
+                    data-i18n="devmagic_sub"
+                    >Projeto: Bloom by IMPACT (SaaS ESG)</span
+                  >
+                </h4>
+                <ul class="space-y-3 text-slate-300">
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fas fa-code text-emerald-400 mt-1"
+                      aria-hidden="true"
+                    ></i>
+                    <span data-i18n="devmagic_li1"
+                      ><strong>Codifiquei</strong> dashboards complexos de alta
+                      performance utilizando React, TypeScript, MUI e Styled
+                      Components.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fas fa-layer-group text-emerald-400 mt-1"
+                      aria-hidden="true"
+                    ></i>
+                    <span data-i18n="devmagic_li2"
+                      >Arquiteturei e implementei o
+                      <strong>Design System</strong> no código, criando uma
+                      biblioteca de componentes reutilizáveis.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fas fa-vial text-emerald-400 mt-1"
+                      aria-hidden="true"
+                    ></i>
+                    <span data-i18n="devmagic_li3"
+                      >Garanti a estabilidade do software escrevendo
+                      <strong>testes automatizados</strong> (Jest/Cypress) e
+                      realizando Code Reviews.</span
+                    >
+                  </li>
+                </ul>
+              </div>
             </div>
-          </article>
+          </div>
 
-          <article
-            class="glass-panel rounded-2xl overflow-hidden group hover:-translate-y-2 transition-transform duration-300"
-          >
-            <div class="h-48 bg-slate-800 relative overflow-hidden">
-              <img
-                src="https://placehold.co/600x400/6366f1/ffffff?text=Fest+Fast"
-                alt="Fest Fast"
-                class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"
-              ></div>
+          <div class="relative flex flex-col md:flex-row gap-8 items-start group">
+            <div
+              class="w-full md:w-1/2 md:text-right pl-12 md:pl-0 md:pr-12 md:order-1 order-2"
+            >
+              <div class="md:hidden mb-4 pl-0">
+                <h3 class="text-2xl font-bold text-white">Settaport</h3>
+                <time
+                  class="text-indigo-400 font-mono text-sm"
+                  data-i18n="settaport_period"
+                  >Jan 2021 - Dez 2022</time
+                >
+              </div>
+              <div class="glass-panel p-6 rounded-xl text-left md:text-right">
+                <h4
+                  class="text-lg font-bold text-white mb-3"
+                  data-i18n="settaport_role"
+                >
+                  Suporte &amp; Infraestrutura
+                </h4>
+                <ul
+                  class="space-y-3 text-slate-300 inline-block text-left md:text-right"
+                >
+                  <li class="flex items-start gap-3 md:flex-row-reverse">
+                    <i
+                      class="fas fa-check-circle text-indigo-400 mt-1"
+                      aria-hidden="true"
+                    ></i>
+                    <span data-i18n="settaport_li1"
+                      >Manutenção crítica de hardware e redes, garantindo alta
+                      disponibilidade (SLA) para operações da empresa.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-3 md:flex-row-reverse">
+                    <i
+                      class="fas fa-check-circle text-indigo-400 mt-1"
+                      aria-hidden="true"
+                    ></i>
+                    <span data-i18n="settaport_li2"
+                      >Resolução analítica de incidentes, base para minha atual
+                      facilidade com debugging de código.</span
+                    >
+                  </li>
+                </ul>
+              </div>
             </div>
-            <div class="p-6">
-              <h3 class="text-2xl font-bold text-white mb-2">Fest Fast</h3>
-              <p class="text-slate-400 text-sm mb-4 line-clamp-3">
-                Solução para gestão de eventos e venda de ingressos em tempo
-                real com alta concorrência.
-              </p>
-              <div class="flex gap-2 mb-6">
+
+            <div
+              class="absolute left-4 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-slate-900 border-2 border-indigo-500 z-10 mt-6"
+              aria-hidden="true"
+            ></div>
+
+            <div class="hidden md:block w-1/2 pl-12 pt-4 md:order-2 order-1">
+              <h3
+                class="text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors"
+              >
+                Settaport
+              </h3>
+              <time
+                class="text-indigo-400 font-mono text-sm mb-2 block"
+                data-i18n="settaport_period"
+                >Jan 2021 - Dez 2022</time
+              >
+              <div
+                class="inline-block px-3 py-1 rounded bg-indigo-500/10 text-indigo-300 text-xs font-bold border border-indigo-500/20"
+                data-i18n="settaport_badge"
+              >
+                Infraestrutura
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="arsenal" class="py-24 px-6 bg-slate-900/50 scroll-mt-28">
+        <div class="max-w-6xl mx-auto">
+          <h2
+            class="font-display text-4xl font-bold text-white mb-12 text-center"
+            data-i18n="arsenal_title"
+          >
+            Arsenal Técnico
+          </h2>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div
+              class="glass-panel glass-panel-lift p-6 rounded-2xl hover:bg-slate-800/50"
+            >
+              <div
+                class="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 mb-4 text-2xl"
+                aria-hidden="true"
+              >
+                <i class="fab fa-react"></i>
+              </div>
+              <h3
+                class="text-xl font-bold text-white mb-4"
+                data-i18n="arsenal_front"
+              >
+                Frontend Moderno
+              </h3>
+              <div class="flex flex-wrap gap-2">
                 <span
-                  class="text-xs font-mono text-indigo-400 bg-indigo-400/10 px-2 py-1 rounded"
+                  class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-200 border border-slate-700"
+                  >React 19</span
+                >
+                <span
+                  class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-200 border border-slate-700"
                   >Next.js</span
                 >
                 <span
-                  class="text-xs font-mono text-indigo-400 bg-indigo-400/10 px-2 py-1 rounded"
-                  >Stripe</span
-                >
-              </div>
-              <a
-                href="projects/festfast.html"
-                class="inline-flex items-center text-white font-bold hover:text-indigo-400 transition-colors gap-2"
-              >
-                Ver Detalhes <i class="fas fa-arrow-right text-xs"></i>
-              </a>
-            </div>
-          </article>
-
-          <article
-            class="glass-panel rounded-2xl overflow-hidden group hover:-translate-y-2 transition-transform duration-300"
-          >
-            <div class="h-48 bg-slate-800 relative overflow-hidden">
-              <img
-                src="https://placehold.co/600x400/ec4899/ffffff?text=Blueprint"
-                alt="Blueprint"
-                class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"
-              ></div>
-            </div>
-            <div class="p-6">
-              <h3 class="text-2xl font-bold text-white mb-2">Blueprint</h3>
-              <p class="text-slate-400 text-sm mb-4 line-clamp-3">
-                Sistema de documentação e Design System automatizado para times
-                de desenvolvimento escaláveis.
-              </p>
-              <div class="flex gap-2 mb-6">
-                <span
-                  class="text-xs font-mono text-pink-400 bg-pink-400/10 px-2 py-1 rounded"
+                  class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-200 border border-slate-700"
                   >TypeScript</span
                 >
                 <span
-                  class="text-xs font-mono text-pink-400 bg-pink-400/10 px-2 py-1 rounded"
-                  >Docs</span
+                  class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-200 border border-slate-700"
+                  >Zustand &amp; TanStack Query</span
                 >
-              </div>
-              <a
-                href="projects/blueprint.html"
-                class="inline-flex items-center text-white font-bold hover:text-pink-400 transition-colors gap-2"
-              >
-                Ver Detalhes <i class="fas fa-arrow-right text-xs"></i>
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section> -->
-    <section id="projects" class="relative z-10 bg-slate-950">
-      <div class="h-[400vh] relative" id="projects-scroll-track">
-        <div
-          class="sticky top-24 h-[calc(100vh-6rem)] flex flex-col items-center justify-start overflow-hidden px-6 pt-4"
-        >
-          <div class="max-w-6xl w-full mx-auto relative flex flex-col h-full">
-            <h2
-              class="font-display text-3xl md:text-4xl font-bold text-white mb-6 text-center shrink-0"
-              data-i18n="projects_title"
-            >
-              Projetos em Destaque
-              <span class="text-emerald-400">.</span>
-            </h2>
-
-            <div
-              class="glass-panel rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-2xl relative z-10 w-full h-[500px] max-h-[75vh] flex flex-col shrink-0"
-            >
-              <!-- Tab Bar -->
-              <div class="flex flex-col bg-slate-950 border-b border-slate-800 shrink-0">
-                <div class="flex items-center px-2 overflow-x-auto">
-                  <div class="flex gap-2 px-4 py-3 mr-4 sticky left-0 bg-slate-950 z-10">
-                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
-                  </div>
-
-                  <button onclick="scrollToProject(0)" id="tab-bloom"
-                    class="tab-btn active px-4 md:px-6 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-emerald-400 flex items-center gap-2 hover:bg-slate-900 transition-colors relative whitespace-nowrap">
-                    <i class="fab fa-react text-blue-400"></i> Bloom.tsx
-                  </button>
-                  <button onclick="scrollToProject(1)" id="tab-naquadra"
-                    class="tab-btn px-4 md:px-6 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-500 flex items-center gap-2 hover:bg-slate-900 transition-colors whitespace-nowrap">
-                    <i class="fab fa-react text-orange-400"></i> NaQuadra.tsx
-                  </button>
-                  <button onclick="scrollToProject(2)" id="tab-nuuvallace"
-                    class="tab-btn px-4 md:px-6 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-500 flex items-center gap-2 hover:bg-slate-900 transition-colors whitespace-nowrap">
-                    <i class="fab fa-react text-indigo-400"></i> Nuuvallace.tsx
-                  </button>
-                  <button onclick="scrollToProject(3)" id="tab-ondafinance"
-                    class="tab-btn px-4 md:px-6 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-500 flex items-center gap-2 hover:bg-slate-900 transition-colors whitespace-nowrap">
-                    <i class="fas fa-coins text-yellow-400"></i> OndaFinance.tsx
-                  </button>
-                </div>
-
-                <!-- Progress bar + dot indicators -->
-                <div class="w-full h-1 bg-slate-800">
-                  <div id="scroll-progress"
-                    class="h-full bg-emerald-500 w-0 transition-all duration-100 ease-out shadow-[0_0_10px_#10b981]"></div>
-                </div>
-              </div>
-
-              <!-- Project Content Area -->
-              <div class="flex-1 p-0 md:p-6 bg-slate-900/50 relative overflow-hidden">
-
-                <!-- ===== BLOOM ===== -->
-                <div id="content-bloom"
-                  class="project-content absolute inset-0 p-6 md:p-8 grid md:grid-cols-2 gap-6 items-center transition-all duration-500 opacity-100 translate-y-0">
-                  <div class="space-y-4 md:space-y-6 overflow-y-auto max-h-full">
-                    <div class="font-mono text-xs text-slate-500 mb-1">
-                      <span class="text-purple-400">const</span> project = <span class="text-yellow-300">{</span>
-                    </div>
-                    <h3 class="text-2xl md:text-4xl font-bold text-white">Bloom by IMPACT</h3>
-                    <p class="text-slate-400 text-sm md:text-base leading-relaxed" data-i18n="bloom_desc">
-                      Plataforma SaaS focada em ESG e conformidade com os ODS da ONU. Arquiteturei dashboards de alta performance que renderizam 25.000+ nós no DOM com virtualização customizada.
-                    </p>
-                    <div class="space-y-1 md:space-y-2 font-mono text-xs md:text-sm">
-                      <div class="flex gap-2"><span class="text-purple-400">type:</span><span class="text-green-400">'SaaS Dashboard'</span>,</div>
-                      <div class="flex gap-2"><span class="text-purple-400">stack:</span><span class="text-yellow-300">['React', 'Redux', 'TypeScript', 'MUI']</span>,</div>
-                      <div class="text-yellow-300">}</div>
-                    </div>
-                    <div class="flex flex-wrap gap-3 pt-1">
-                      <a href="projects/bloom.html"
-                        class="inline-flex items-center px-5 py-2 md:py-3 bg-emerald-600 hover:bg-emerald-500 text-white text-sm md:text-base font-bold rounded-lg transition-all group">
-                        <span data-i18n="btn_view_case">Ver Case</span>
-                        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
-                      </a>
-                      <a href="https://www.bloombyimpact.com" target="_blank"
-                        class="inline-flex items-center px-5 py-2 md:py-3 border border-slate-600 hover:border-emerald-500/50 text-slate-300 hover:text-white text-sm md:text-base font-medium rounded-lg transition-all gap-2">
-                        <i class="fas fa-external-link-alt text-xs"></i>
-                        <span data-i18n="btn_view_live">Ver Site</span>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="relative h-48 md:h-full rounded-lg overflow-hidden border border-slate-700 shadow-xl group hidden md:block">
-                    <div class="absolute inset-0 z-10 pointer-events-none flex items-center justify-center">
-                      <div class="border-4 border-slate-500/30 text-slate-400/40 -rotate-12 p-4 rounded-lg font-black text-2xl md:text-3xl uppercase select-none backdrop-blur-[2px]">
-                        CONFIDENTIAL
-                        <div class="text-xs md:text-sm text-center font-mono mt-1 opacity-70">Restricted Access</div>
-                      </div>
-                    </div>
-                    <img src="assets/images/bloom-print.jpg" alt="Bloom by IMPACT Dashboard"
-                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
-                  </div>
-                </div>
-
-                <!-- ===== NAQUADRA ===== -->
-                <div id="content-naquadra"
-                  class="project-content absolute inset-0 p-6 md:p-8 grid md:grid-cols-2 gap-6 items-center transition-all duration-500 opacity-0 translate-y-10 pointer-events-none">
-                  <div class="space-y-4 md:space-y-6 overflow-y-auto max-h-full">
-                    <div class="font-mono text-xs text-slate-500 mb-1">
-                      <span class="text-purple-400">const</span> project = <span class="text-yellow-300">{</span>
-                    </div>
-                    <h3 class="text-2xl md:text-4xl font-bold text-white">NaQuadra</h3>
-                    <p class="text-slate-400 text-sm md:text-base leading-relaxed" data-i18n="naquadra_desc">
-                      Plataforma brasileira de acompanhamento da NBA em monorepo. Placares ao vivo, standings e páginas de times/jogadores com arquitetura full-stack escalável.
-                    </p>
-                    <div class="space-y-1 md:space-y-2 font-mono text-xs md:text-sm">
-                      <div class="flex gap-2"><span class="text-purple-400">type:</span><span class="text-green-400">'Full-Stack Monorepo'</span>,</div>
-                      <div class="flex gap-2"><span class="text-purple-400">stack:</span><span class="text-yellow-300">['Next.js', 'NestJS', 'TypeScript']</span>,</div>
-                      <div class="text-yellow-300">}</div>
-                    </div>
-                    <div class="flex flex-wrap gap-3 pt-1">
-                      <a href="projects/naquadra.html"
-                        class="inline-flex items-center px-5 py-2 md:py-3 bg-orange-600 hover:bg-orange-500 text-white text-sm md:text-base font-bold rounded-lg transition-all group">
-                        <span data-i18n="btn_view_case">Ver Case</span>
-                        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform text-xs"></i>
-                      </a>
-                      <a href="https://na-quadra-web.vercel.app" target="_blank"
-                        class="inline-flex items-center px-5 py-2 md:py-3 border border-slate-600 hover:border-orange-500/50 text-slate-300 hover:text-white text-sm md:text-base font-medium rounded-lg transition-all gap-2">
-                        <i class="fas fa-external-link-alt text-xs"></i>
-                        <span data-i18n="btn_view_live">Demo</span>
-                      </a>
-                      <a href="https://github.com/Wally179/NaQuadra" target="_blank"
-                        class="inline-flex items-center px-5 py-2 md:py-3 border border-slate-600 hover:border-orange-500/30 text-slate-500 hover:text-white text-sm md:text-base font-medium rounded-lg transition-all gap-2">
-                        <i class="fab fa-github"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="relative h-48 md:h-full rounded-lg overflow-hidden border border-slate-700 shadow-xl group hidden md:block">
-                    <img src="assets/images/naquadra-print.jpg" alt="NaQuadra — Plataforma NBA"
-                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
-                  </div>
-                </div>
-
-                <!-- ===== NUUVALLACE ===== -->
-                <div id="content-nuuvallace"
-                  class="project-content absolute inset-0 p-6 md:p-8 grid md:grid-cols-2 gap-6 items-center transition-all duration-500 opacity-0 translate-y-10 pointer-events-none">
-                  <div class="space-y-4 md:space-y-6 overflow-y-auto max-h-full">
-                    <div class="font-mono text-xs text-slate-500 mb-1">
-                      <span class="text-purple-400">const</span> project = <span class="text-yellow-300">{</span>
-                    </div>
-                    <h3 class="text-2xl md:text-4xl font-bold text-white">Nuuvallace</h3>
-                    <p class="text-slate-400 text-sm md:text-base leading-relaxed" data-i18n="nuuvallace_desc">
-                      Marketplace de jogos digitais inspirado na Nuuvem. Catálogo completo, carrinho, filtros avançados e arquitetura frontend escalável.
-                    </p>
-                    <div class="space-y-1 md:space-y-2 font-mono text-xs md:text-sm">
-                      <div class="flex gap-2"><span class="text-purple-400">type:</span><span class="text-green-400">'Digital Game Store'</span>,</div>
-                      <div class="flex gap-2"><span class="text-purple-400">stack:</span><span class="text-yellow-300">['Next.js', 'TypeScript', 'CSS Modules']</span>,</div>
-                      <div class="text-yellow-300">}</div>
-                    </div>
-                    <div class="flex flex-wrap gap-3 pt-1">
-                      <a href="projects/nuuvallace.html"
-                        class="inline-flex items-center px-5 py-2 md:py-3 bg-indigo-600 hover:bg-indigo-500 text-white text-sm md:text-base font-bold rounded-lg transition-all group">
-                        <span data-i18n="btn_view_case">Ver Case</span>
-                        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform text-xs"></i>
-                      </a>
-                      <a href="https://nuuvallace.vercel.app" target="_blank"
-                        class="inline-flex items-center px-5 py-2 md:py-3 border border-slate-600 hover:border-indigo-500/50 text-slate-300 hover:text-white text-sm md:text-base font-medium rounded-lg transition-all gap-2">
-                        <i class="fas fa-external-link-alt text-xs"></i>
-                        <span data-i18n="btn_view_live">Demo</span>
-                      </a>
-                      <a href="https://github.com/Wally179/Nuuvallace" target="_blank"
-                        class="inline-flex items-center px-5 py-2 md:py-3 border border-slate-600 hover:border-indigo-500/30 text-slate-500 hover:text-white text-sm md:text-base font-medium rounded-lg transition-all gap-2">
-                        <i class="fab fa-github"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="relative h-48 md:h-full rounded-lg overflow-hidden border border-slate-700 shadow-xl group hidden md:block">
-                    <img src="assets/images/nuuvallace-print.jpg" alt="Nuuvallace — Game Store"
-                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
-                  </div>
-                </div>
-
-                <!-- ===== ONDA FINANCE ===== -->
-                <div id="content-ondafinance"
-                  class="project-content absolute inset-0 p-6 md:p-8 grid md:grid-cols-2 gap-6 items-center transition-all duration-500 opacity-0 translate-y-10 pointer-events-none">
-                  <div class="space-y-4 md:space-y-6 overflow-y-auto max-h-full">
-                    <div class="font-mono text-xs text-slate-500 mb-1">
-                      <span class="text-purple-400">const</span> project = <span class="text-yellow-300">{</span>
-                    </div>
-                    <h3 class="text-2xl md:text-4xl font-bold text-white">Onda Finance</h3>
-                    <p class="text-slate-400 text-sm md:text-base leading-relaxed" data-i18n="ondafinance_desc">
-                      Plataforma fintech com carteira cripto, pagamentos globais e integração entre DeFi e sistema financeiro tradicional.
-                    </p>
-                    <div class="space-y-1 md:space-y-2 font-mono text-xs md:text-sm">
-                      <div class="flex gap-2"><span class="text-purple-400">type:</span><span class="text-green-400">'Fintech / DeFi'</span>,</div>
-                      <div class="flex gap-2"><span class="text-purple-400">stack:</span><span class="text-yellow-300">['Next.js', 'TypeScript', 'JavaScript']</span>,</div>
-                      <div class="text-yellow-300">}</div>
-                    </div>
-                    <div class="flex flex-wrap gap-3 pt-1">
-                      <a href="projects/ondafinance.html"
-                        class="inline-flex items-center px-5 py-2 md:py-3 bg-emerald-600 hover:bg-emerald-500 text-white text-sm md:text-base font-bold rounded-lg transition-all group">
-                        <span data-i18n="btn_view_case">Ver Case</span>
-                        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform text-xs"></i>
-                      </a>
-                      <a href="https://onda-fawn.vercel.app" target="_blank"
-                        class="inline-flex items-center px-5 py-2 md:py-3 border border-slate-600 hover:border-emerald-500/50 text-slate-300 hover:text-white text-sm md:text-base font-medium rounded-lg transition-all gap-2">
-                        <i class="fas fa-external-link-alt text-xs"></i>
-                        <span data-i18n="btn_view_live">Demo</span>
-                      </a>
-                      <a href="https://github.com/Wally179/Onda-Finance" target="_blank"
-                        class="inline-flex items-center px-5 py-2 md:py-3 border border-slate-600 hover:border-emerald-500/30 text-slate-500 hover:text-white text-sm md:text-base font-medium rounded-lg transition-all gap-2">
-                        <i class="fab fa-github"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="relative h-48 md:h-full rounded-lg overflow-hidden border border-slate-700 shadow-xl group hidden md:block">
-                    <img src="assets/images/ondafinance-print.jpg" alt="Onda Finance — Fintech"
-                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
-                  </div>
-                </div>
-
-              </div>
-
-              <!-- Dot indicators + scroll hint -->
-              <div class="absolute bottom-3 left-0 right-0 flex items-center justify-center gap-3">
-                <button onclick="scrollToProject(0)" id="dot-0" class="project-dot w-2 h-2 rounded-full bg-emerald-500 transition-all" aria-label="Bloom"></button>
-                <button onclick="scrollToProject(1)" id="dot-1" class="project-dot w-2 h-2 rounded-full bg-slate-600 transition-all" aria-label="NaQuadra"></button>
-                <button onclick="scrollToProject(2)" id="dot-2" class="project-dot w-2 h-2 rounded-full bg-slate-600 transition-all" aria-label="Nuuvallace"></button>
-                <button onclick="scrollToProject(3)" id="dot-3" class="project-dot w-2 h-2 rounded-full bg-slate-600 transition-all" aria-label="Onda Finance"></button>
-              </div>
-              <div class="absolute bottom-3 right-6 text-xs text-slate-500 font-mono animate-bounce md:block hidden">
-                Scroll ↓
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="journey" class="py-24 px-6 max-w-5xl mx-auto">
-      <h2 class="font-display text-4xl font-bold text-white mb-16 text-center">
-        <span data-i18n="journey_title">Trajetória de Impacto</span>
-        <span class="text-emerald-400" data-i18n="journey_subtitle"></span>
-      </h2>
-
-      <div class="relative space-y-12">
-        <div
-          class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-emerald-500/0 via-emerald-500/50 to-emerald-500/0"
-        ></div>
-
-        <div class="relative flex flex-col md:flex-row gap-8 items-start group">
-          <div class="hidden md:block w-1/2 text-right pr-12 pt-4">
-            <h3
-              class="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors"
-            >
-              DevMagic
-            </h3>
-            <time class="text-emerald-500 font-mono text-sm mb-2 block"
-              >Jan 2023 - Dez 2025</time
-            >
-            <div
-              class="inline-block px-3 py-1 rounded bg-emerald-500/10 text-emerald-300 text-xs font-bold border border-emerald-500/20"
-            >
-              Frontend & UX
-            </div>
-          </div>
-
-          <div
-            class="absolute left-4 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-slate-900 border-2 border-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)] z-10 mt-6"
-          ></div>
-
-          <div class="w-full md:w-1/2 pl-12 md:pl-12">
-            <div class="md:hidden mb-4">
-              <h3 class="text-2xl font-bold text-white">DevMagic</h3>
-              <time class="text-emerald-500 font-mono text-sm"
-                >Jan 2023 - Dez 2025</time
-              >
-            </div>
-            <div class="glass-panel p-6 rounded-xl">
-              <h4 class="text-lg font-bold text-white mb-3">
-                <span data-i18n="devmagic_role">Desenvolvedor</span>
                 <span
-                  class="block text-sm font-normal text-slate-400 mt-1"
-                  data-i18n="devmagic_sub"
-                  >Projeto: Bloom by IMPACT (SaaS ESG)</span
+                  class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-200 border border-slate-700"
+                  >Tailwind CSS</span
                 >
-              </h4>
-              <ul class="space-y-3 text-slate-400">
-                <li class="flex items-start gap-3">
-                  <i
-                    class="fas fa-code text-emerald-500 mt-1"
-                    aria-hidden="true"
-                  ></i>
-                  <span data-i18n="devmagic_li1"
-                    ><strong>Codifiquei</strong> dashboards complexos de alta
-                    performance utilizando React, Redux e TypeScript.</span
-                  >
-                </li>
-                <li class="flex items-start gap-3">
-                  <i
-                    class="fas fa-layer-group text-emerald-500 mt-1"
-                    aria-hidden="true"
-                  ></i>
-                  <span data-i18n="devmagic_li2"
-                    >Arquiteturei e implementei o
-                    <strong>Design System</strong> no código, criando uma
-                    biblioteca de componentes reutilizáveis.</span
-                  >
-                </li>
-                <li class="flex items-start gap-3">
-                  <i
-                    class="fas fa-vial text-emerald-500 mt-1"
-                    aria-hidden="true"
-                  ></i>
-                  <span data-i18n="devmagic_li3"
-                    >Garanti a estabilidade do software escrevendo
-                    <strong>testes automatizados</strong> (Jest/Cypress) e
-                    realizando Code Reviews.</span
-                  >
-                </li>
-              </ul>
+              </div>
+            </div>
+
+            <div
+              class="glass-panel glass-panel-lift p-6 rounded-2xl hover:bg-slate-800/50"
+            >
+              <div
+                class="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400 mb-4 text-2xl"
+                aria-hidden="true"
+              >
+                <i class="fab fa-figma"></i>
+              </div>
+              <h3
+                class="text-xl font-bold text-white mb-4"
+                data-i18n="arsenal_design"
+              >
+                Design &amp; UX
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-200 border border-slate-700"
+                  >Figma</span
+                >
+                <span
+                  class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-200 border border-slate-700"
+                  data-i18n="arsenal_wcag"
+                  >WCAG (Acessibilidade)</span
+                >
+                <span
+                  class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-200 border border-slate-700"
+                  >Mobile First</span
+                >
+                <span
+                  class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-200 border border-slate-700"
+                  >Design Systems</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="glass-panel glass-panel-lift p-6 rounded-2xl hover:bg-slate-800/50 relative overflow-hidden"
+            >
+              <div
+                class="absolute top-0 right-0 bg-emerald-500 text-slate-950 text-[10px] font-bold px-2.5 py-1 rounded-bl-lg tracking-wide"
+              >
+                FULL STACK AWARENESS
+              </div>
+              <div
+                class="w-12 h-12 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400 mb-4 text-2xl"
+                aria-hidden="true"
+              >
+                <i class="fas fa-server"></i>
+              </div>
+              <h3
+                class="text-xl font-bold text-white mb-4"
+                data-i18n="arsenal_back"
+              >
+                Backend &amp; Qualidade
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-200 border border-slate-700"
+                  >Node.js / NestJS</span
+                >
+                <span
+                  class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-200 border border-slate-700"
+                  >PostgreSQL / MongoDB</span
+                >
+                <span
+                  class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-200 border border-slate-700"
+                  >Vitest / Jest / Cypress</span
+                >
+                <span
+                  class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-200 border border-slate-700"
+                  >MSW / Git / CI/CD</span
+                >
+              </div>
             </div>
           </div>
         </div>
-
-        <div class="relative flex flex-col md:flex-row gap-8 items-start group">
-          <div
-            class="w-full md:w-1/2 md:text-right pl-12 md:pl-0 md:pr-12 md:order-1 order-2"
-          >
-            <div class="md:hidden mb-4 pl-0">
-              <h3 class="text-2xl font-bold text-white">Settaport</h3>
-              <time class="text-indigo-400 font-mono text-sm"
-                >Jan 2021 - Dez 2022</time
-              >
-            </div>
-            <div class="glass-panel p-6 rounded-xl text-left md:text-right">
-              <h4
-                class="text-lg font-bold text-white mb-3"
-                data-i18n="settaport_role"
-              >
-                Suporte & Infraestrutura
-              </h4>
-              <ul
-                class="space-y-3 text-slate-400 inline-block text-left md:text-right"
-              >
-                <li class="flex items-start gap-3 md:flex-row-reverse">
-                  <i
-                    class="fas fa-check-circle text-indigo-500 mt-1"
-                    aria-hidden="true"
-                  ></i>
-                  <span data-i18n="settaport_li1"
-                    >Manutenção crítica de hardware e redes, garantindo alta
-                    disponibilidade (SLA) para operações da empresa.</span
-                  >
-                </li>
-                <li class="flex items-start gap-3 md:flex-row-reverse">
-                  <i
-                    class="fas fa-check-circle text-indigo-500 mt-1"
-                    aria-hidden="true"
-                  ></i>
-                  <span data-i18n="settaport_li2"
-                    >Resolução analítica de incidentes, base para minha atual
-                    facilidade com debugging de código.</span
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div
-            class="absolute left-4 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-slate-900 border-2 border-indigo-500 z-10 mt-6"
-          ></div>
-
-          <div class="hidden md:block w-1/2 pl-12 pt-4 md:order-2 order-1">
-            <h3
-              class="text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors"
-            >
-              Settaport
-            </h3>
-            <time class="text-indigo-400 font-mono text-sm mb-2 block"
-              >Jan 2021 - Dez 2022</time
-            >
-            <div
-              class="inline-block px-3 py-1 rounded bg-indigo-500/10 text-indigo-300 text-xs font-bold border border-indigo-500/20"
-            >
-              Infraestrutura
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="arsenal" class="py-24 px-6 bg-slate-900/50">
-      <div class="max-w-6xl mx-auto">
-        <h2
-          class="font-display text-4xl font-bold text-white mb-12 text-center"
-          data-i18n="arsenal_title"
-        >
-          Arsenal Técnico
-        </h2>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <div
-            class="glass-panel p-6 rounded-2xl hover:bg-slate-800/50 transition-colors"
-          >
-            <div
-              class="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 mb-4 text-2xl"
-            >
-              <i class="fab fa-react"></i>
-            </div>
-            <h3
-              class="text-xl font-bold text-white mb-4"
-              data-i18n="arsenal_front"
-            >
-              Frontend Moderno
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span
-                class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-300 border border-slate-700"
-                >React.js</span
-              >
-              <span
-                class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-300 border border-slate-700"
-                >Next.js</span
-              >
-              <span
-                class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-300 border border-slate-700"
-                >TypeScript</span
-              >
-              <span
-                class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-300 border border-slate-700"
-                >Redux</span
-              >
-              <span
-                class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-300 border border-slate-700"
-                >Tailwind CSS</span
-              >
-            </div>
-          </div>
-
-          <div
-            class="glass-panel p-6 rounded-2xl hover:bg-slate-800/50 transition-colors"
-          >
-            <div
-              class="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400 mb-4 text-2xl"
-            >
-              <i class="fab fa-figma"></i>
-            </div>
-            <h3
-              class="text-xl font-bold text-white mb-4"
-              data-i18n="arsenal_design"
-            >
-              Design & UX
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span
-                class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-300 border border-slate-700"
-                >Figma</span
-              >
-              <span
-                class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-300 border border-slate-700"
-                >WCAG (Acessibilidade)</span
-              >
-              <span
-                class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-300 border border-slate-700"
-                >Mobile First</span
-              >
-              <span
-                class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-300 border border-slate-700"
-                >Design Systems</span
-              >
-            </div>
-          </div>
-
-          <div
-            class="glass-panel p-6 rounded-2xl hover:bg-slate-800/50 transition-colors relative overflow-hidden"
-          >
-            <div
-              class="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] font-bold px-2 py-1 rounded-bl-lg"
-            >
-              FULL STACK AWARENESS
-            </div>
-            <div
-              class="w-12 h-12 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400 mb-4 text-2xl"
-            >
-              <i class="fas fa-server"></i>
-            </div>
-            <h3
-              class="text-xl font-bold text-white mb-4"
-              data-i18n="arsenal_back"
-            >
-              Backend & Qualidade
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span
-                class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-300 border border-slate-700"
-                >Node.js</span
-              >
-              <span
-                class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-300 border border-slate-700"
-                >PostgreSQL</span
-              >
-              <span
-                class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-300 border border-slate-700"
-                >Jest / Cypress</span
-              >
-              <span
-                class="px-3 py-1 bg-slate-800 rounded text-sm text-slate-300 border border-slate-700"
-                >Git / CI/CD</span
-              >
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <footer
       id="contact"
-      class="py-20 px-6 border-t border-white/5 bg-slate-900 relative"
+      class="py-20 px-6 border-t border-white/10 bg-slate-900 relative scroll-mt-28"
     >
       <div class="max-w-4xl mx-auto text-center">
         <h2
@@ -987,7 +1183,7 @@
           Vamos construir o futuro?
         </h2>
         <p
-          class="text-slate-400 mb-10 max-w-xl mx-auto"
+          class="text-slate-300 mb-10 max-w-xl mx-auto"
           data-i18n="footer_desc"
         >
           Estou pronto para elevar o nível do seu produto com código limpo e
@@ -997,23 +1193,25 @@
         <div class="flex flex-col md:flex-row justify-center gap-6 mb-12">
           <a
             href="mailto:wallace-179@hotmail.com"
-            class="px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2"
+            class="px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl font-bold transition-colors shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2"
           >
-            <i class="far fa-envelope"></i>
+            <i class="far fa-envelope" aria-hidden="true"></i>
             wallace-179@hotmail.com
           </a>
           <a
             href="https://www.linkedin.com/in/wallace-santos-925a75106/"
             target="_blank"
-            class="px-8 py-4 glass-panel hover:bg-white/10 text-white rounded-xl font-bold transition-all flex items-center justify-center gap-2"
+            rel="noopener noreferrer"
+            class="px-8 py-4 glass-panel hover:bg-white/10 text-white rounded-xl font-bold transition-colors flex items-center justify-center gap-2"
           >
-            <i class="fab fa-linkedin"></i>
+            <i class="fab fa-linkedin" aria-hidden="true"></i>
             <span data-i18n="footer_linkedin">Conectar no LinkedIn</span>
           </a>
         </div>
 
-        <p class="text-slate-600 text-sm">
-          &copy; <span id="copyright-year">2025</span> Wallace Santos. Todos os direitos reservados.
+        <p class="text-slate-400 text-sm">
+          &copy; <span id="copyright-year">2026</span> Wallace Santos.
+          <span data-i18n="footer_rights">Todos os direitos reservados.</span>
         </p>
       </div>
     </footer>
@@ -1021,14 +1219,14 @@
     <a
       href="https://wa.me/5513974209777"
       target="_blank"
-      aria-label="Contato via WhatsApp"
-      class="fixed bottom-8 right-8 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg hover:scale-110 transition-transform z-50 animate-pulse-slow"
+      rel="noopener noreferrer"
+      aria-label="Entrar em contato via WhatsApp"
+      class="fixed bottom-6 right-6 w-14 h-14 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition-transform z-50 animate-pulse-slow"
     >
-      <i class="fab fa-whatsapp"></i>
+      <i class="fab fa-whatsapp" aria-hidden="true"></i>
     </a>
 
-    <script src="js/main.js"></script>
-
-    <script src="js/home.js"></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/home.js" defer></script>
   </body>
 </html>

@@ -10,7 +10,30 @@
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
-  overflow-x: hidden; /* Evita rolagem horizontal indesejada */
+  overflow-x: hidden;
+}
+
+/* =========================================
+   ACESSIBILIDADE (SKIP LINK & FOCO)
+   ========================================= */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: #10b981;
+  color: #020617;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }
 
 /* =========================================
@@ -20,18 +43,22 @@ body {
   background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .glass-panel:hover {
   background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(16, 185, 129, 0.3); /* Verde Emerald */
-  /* Removido: transform global causava micro-salto na navbar */
+  border-color: rgba(16, 185, 129, 0.3);
 }
 
-/* Hover com lift apenas em cards interativos explícitos */
+.glass-panel-lift {
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
 .glass-panel-lift:hover {
   background: rgba(255, 255, 255, 0.05);
   border-color: rgba(16, 185, 129, 0.3);
@@ -39,29 +66,38 @@ body {
 }
 
 /* =========================================
-   EFEITOS ESPECIAIS
+   EFEITOS ESPECIAIS (GPU ACCELERATED)
    ========================================= */
-/* Brilho do Mouse (Mouse Shine) */
 #mouse-shine {
   position: fixed;
   top: 0;
   left: 0;
   width: 500px;
   height: 500px;
+  margin-left: -250px;
+  margin-top: -250px;
   background: radial-gradient(
     circle,
-    rgba(16, 185, 129, 0.05) 0%,
+    rgba(16, 185, 129, 0.06) 0%,
     rgba(0, 0, 0, 0) 60%
   );
-  transform: translate(-50%, -50%);
+  transform: translate3d(-9999px, -9999px, 0);
+  will-change: transform;
   pointer-events: none;
   z-index: 9999;
   mix-blend-mode: screen;
 }
 
-/* Texto com Gradiente (Usado no Nome Principal) */
+@media (hover: none), (pointer: coarse) {
+  #mouse-shine {
+    display: none;
+  }
+}
+
+/* Texto com Gradiente */
 .text-gradient {
   background: linear-gradient(to right, #34d399, #6366f1);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -92,15 +128,16 @@ body {
 .terminal-line {
   min-height: 1.5rem;
   display: flex;
+  flex-wrap: wrap;
 }
 
 .command-prompt {
-  color: #34d399; /* Emerald 400 */
+  color: #34d399;
   margin-right: 0.5rem;
 }
 
 .terminal-output {
-  color: #cbd5e1; /* Slate 300 */
+  color: #cbd5e1;
 }
 
 .success-text {
@@ -108,33 +145,27 @@ body {
 }
 
 .info-text {
-  color: #60a5fa; /* Blue 400 */
+  color: #60a5fa;
 }
 
 /* =========================================
    ESTILOS DAS ABAS (VS CODE STYLE)
    ========================================= */
-
-/* Aba Ativa */
-.tab-btn.active {
-  background-color: #1e293b; /* Slate 800 */
-  color: #fff;
-  border-top: 2px solid #10b981; /* Linha Verde no topo */
-}
-
-/* Aba Inativa */
 .tab-btn {
-  border-top: 2px solid transparent; /* Evita pulo de layout */
-  opacity: 0.7;
+  border-top: 2px solid transparent;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .tab-btn:hover {
   opacity: 1;
 }
 
-/* Esconde conteúdo inativo */
-.hidden {
-  display: none;
+.tab-btn.active {
+  background-color: #1e293b;
+  color: #ffffff;
+  border-top: 2px solid #10b981;
+  opacity: 1;
 }
 
 /* =========================================
@@ -142,11 +173,39 @@ body {
    ========================================= */
 .project-dot {
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: transform 0.25s ease, background-color 0.25s ease;
   border: none;
   padding: 0;
 }
 
-.project-dot.bg-emerald-500 {
+.project-dot[aria-current="true"] {
   transform: scale(1.4);
+}
+
+/* =========================================
+   TRANSIÇÃO SUAVE APENAS NA TROCA DE IDIOMA
+   ========================================= */
+.i18n-transition {
+  transition: opacity 0.15s ease;
+}
+
+/* =========================================
+   RESPEITO A PREFERS-REDUCED-MOTION
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  #mouse-shine {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

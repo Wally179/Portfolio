@@ -2,163 +2,278 @@
    TERMINAL ANIMATION (Apenas na Home)
    ========================================= */
 const terminalContent = [
-  { text: "git checkout feature/bloom-architecture", type: "input" },
+  { text: "git checkout main", type: "input" },
   {
-    text: "Switched to branch 'feature/bloom-architecture'",
+    text: "Already on 'main' — workspace ready",
     type: "output",
     class: "info-text",
   },
-  { text: "npm run test:e2e", type: "input" },
-  { text: "Running Cypress tests...", type: "output" },
+  { text: "pnpm test --run", type: "input" },
+  { text: "Running Vitest & Cypress suites...", type: "output" },
   {
-    text: "✔ Authentication Flow (230ms)",
+    text: "✔ NaQuadra Monorepo (@naquadra/types)",
     type: "output",
     class: "success-text",
   },
   {
-    text: "✔ Dashboard Rendering (450ms)",
+    text: "✔ Nuuvallace Catalog & Cart Store",
     type: "output",
     class: "success-text",
   },
   {
-    text: "✔ Data Visualization (320ms)",
+    text: "✔ Onda Finance MSW & Zod Flows",
     type: "output",
     class: "success-text",
   },
-  { text: "docker build -t bloom-app:latest .", type: "input" },
-  { text: "Building image...", type: "output" },
+  { text: "pnpm build", type: "input" },
   {
-    text: "Writing image sha256:8ca... done",
+    text: "Compiled cleanly with 0 warnings",
     type: "output",
     class: "info-text",
   },
   { text: "System Online 🚀", type: "output", class: "success-text font-bold" },
 ];
 
-async function typeWriter(text, element, speed = 30) {
+const reducedMotionQuery = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
+
+async function typeWriter(text, element, speed = 28) {
   for (let i = 0; i < text.length; i++) {
-    element.innerHTML += text.charAt(i);
+    element.textContent += text.charAt(i);
     await new Promise((r) => setTimeout(r, speed));
   }
+}
+
+function appendTerminalLine(container, line, instant = false) {
+  const lineDiv = document.createElement("div");
+  lineDiv.className = "terminal-line mb-1";
+
+  if (line.type === "input") {
+    const prompt = document.createElement("span");
+    prompt.className = "command-prompt";
+    prompt.textContent = "➜ ~";
+    lineDiv.appendChild(prompt);
+
+    const textSpan = document.createElement("span");
+    textSpan.className = "terminal-output";
+    if (instant) textSpan.textContent = line.text;
+    lineDiv.appendChild(textSpan);
+    container.appendChild(lineDiv);
+    return textSpan;
+  }
+
+  lineDiv.className += " " + (line.class || "terminal-output");
+  lineDiv.textContent = line.text;
+  container.appendChild(lineDiv);
+  return null;
+}
+
+function appendCursorLine(container) {
+  const cursorLine = document.createElement("div");
+  cursorLine.className = "terminal-line";
+
+  const prompt = document.createElement("span");
+  prompt.className = "command-prompt";
+  prompt.textContent = "➜ ~";
+
+  const cursor = document.createElement("span");
+  cursor.className =
+    "w-2 h-4 bg-emerald-500 animate-cursor inline-block ml-1";
+  cursor.setAttribute("aria-hidden", "true");
+
+  cursorLine.appendChild(prompt);
+  cursorLine.appendChild(cursor);
+  container.appendChild(cursorLine);
 }
 
 async function runTerminal() {
   const container = document.getElementById("terminal-body");
   if (!container) return;
 
-  for (const line of terminalContent) {
-    const lineDiv = document.createElement("div");
-    lineDiv.className = "terminal-line mb-1";
-
-    if (line.type === "input") {
-      const prompt = document.createElement("span");
-      prompt.className = "command-prompt";
-      prompt.innerHTML = "➜ ~";
-      lineDiv.appendChild(prompt);
-      const textSpan = document.createElement("span");
-      textSpan.className = "terminal-output";
-      lineDiv.appendChild(textSpan);
-      container.appendChild(lineDiv);
-      await typeWriter(line.text, textSpan);
-    } else {
-      lineDiv.className += " " + (line.class || "terminal-output");
-      lineDiv.innerHTML = line.text;
-      container.appendChild(lineDiv);
+  if (reducedMotionQuery.matches) {
+    for (const line of terminalContent) {
+      appendTerminalLine(container, line, true);
     }
-    await new Promise((r) => setTimeout(r, 400));
+    appendCursorLine(container);
+    container.scrollTop = container.scrollHeight;
+    return;
+  }
+
+  for (const line of terminalContent) {
+    const textSpan = appendTerminalLine(container, line, false);
+    if (textSpan) {
+      await typeWriter(line.text, textSpan);
+    }
+    await new Promise((r) => setTimeout(r, 320));
     container.scrollTop = container.scrollHeight;
   }
-  const cursorLine = document.createElement("div");
-  cursorLine.className = "terminal-line";
-  cursorLine.innerHTML =
-    '<span class="command-prompt">➜ ~</span><span class="w-2 h-4 bg-emerald-500 animate-cursor inline-block ml-1"></span>';
-  container.appendChild(cursorLine);
+
+  appendCursorLine(container);
 }
-setTimeout(runTerminal, 1000);
+
+setTimeout(runTerminal, 600);
 
 /* =========================================
-   STICKY SCROLL PROJECTS (4 projetos reais)
+   STICKY SCROLL PROJECTS (Desktop) & STACKED CARDS (Mobile)
    ========================================= */
-
 const projectIds = ["bloom", "naquadra", "nuuvallace", "ondafinance"];
+const desktopMediaQuery = window.matchMedia("(min-width: 768px)");
+let lastActiveIndex = -1;
 
-function updateProjectUI(activeIndex) {
+function updateProjectUI(activeIndex, force = false) {
+  const isDesktop = desktopMediaQuery.matches;
+
+  // No mobile, todos os cards ficam empilhados e acessíveis (sem inert)
+  if (!isDesktop) {
+    projectIds.forEach((id) => {
+      const content = document.getElementById(`content-${id}`);
+      if (!content) return;
+      content.removeAttribute("inert");
+      content.setAttribute("aria-hidden", "false");
+    });
+    lastActiveIndex = -1;
+    return;
+  }
+
+  if (!force && activeIndex === lastActiveIndex) return;
+  lastActiveIndex = activeIndex;
+
   projectIds.forEach((id, index) => {
     const content = document.getElementById(`content-${id}`);
     const tab = document.getElementById(`tab-${id}`);
     const dot = document.getElementById(`dot-${index}`);
-
     if (!content || !tab) return;
 
-    if (index === activeIndex) {
-      // Ativar
-      content.classList.remove("opacity-0", "translate-y-10", "pointer-events-none");
-      content.classList.add("opacity-100", "translate-y-0", "pointer-events-auto", "z-10");
+    const isActive = index === activeIndex;
+
+    if (isActive) {
+      content.classList.remove(
+        "md:opacity-0",
+        "md:translate-y-10",
+        "md:pointer-events-none"
+      );
+      content.classList.add(
+        "md:opacity-100",
+        "md:translate-y-0",
+        "md:pointer-events-auto",
+        "md:z-10"
+      );
+      content.removeAttribute("inert");
+      content.setAttribute("aria-hidden", "false");
+
       tab.classList.add("active", "text-emerald-400");
-      tab.classList.remove("text-slate-500");
-      // Dot ativo
+      tab.classList.remove("text-slate-400");
+      tab.setAttribute("aria-selected", "true");
+      tab.setAttribute("tabindex", "0");
+
       if (dot) {
-        dot.classList.add("bg-emerald-500", "scale-125");
+        dot.classList.add("bg-emerald-400");
         dot.classList.remove("bg-slate-600");
+        dot.setAttribute("aria-current", "true");
       }
     } else {
-      // Desativar
-      content.classList.add("opacity-0", "translate-y-10", "pointer-events-none");
-      content.classList.remove("opacity-100", "translate-y-0", "pointer-events-auto", "z-10");
+      content.classList.add(
+        "md:opacity-0",
+        "md:translate-y-10",
+        "md:pointer-events-none"
+      );
+      content.classList.remove(
+        "md:opacity-100",
+        "md:translate-y-0",
+        "md:pointer-events-auto",
+        "md:z-10"
+      );
+      content.setAttribute("inert", "");
+      content.setAttribute("aria-hidden", "true");
+
       tab.classList.remove("active", "text-emerald-400");
-      tab.classList.add("text-slate-500");
-      // Dot inativo
+      tab.classList.add("text-slate-400");
+      tab.setAttribute("aria-selected", "false");
+      tab.setAttribute("tabindex", "-1");
+
       if (dot) {
-        dot.classList.remove("bg-emerald-500", "scale-125");
+        dot.classList.remove("bg-emerald-400");
         dot.classList.add("bg-slate-600");
+        dot.removeAttribute("aria-current");
       }
     }
   });
 }
 
-// 1. LISTENER DE SCROLL (Troca automática)
-window.addEventListener("scroll", () => {
+function handleProjectScroll() {
+  if (!desktopMediaQuery.matches) return;
+
   const track = document.getElementById("projects-scroll-track");
   const progressBar = document.getElementById("scroll-progress");
-
   if (!track) return;
 
   const rect = track.getBoundingClientRect();
   const trackHeight = track.offsetHeight - window.innerHeight;
+  if (trackHeight <= 0) return;
+
   const progress = Math.max(0, Math.min(1, -rect.top / trackHeight));
 
   if (progressBar) {
     progressBar.style.width = `${progress * 100}%`;
   }
 
-  // 4 projetos: bloom (0-0.25), naquadra (0.25-0.5), nuuvallace (0.5-0.75), ondafinance (0.75+)
   let activeIndex = 0;
   if (progress > 0.75) activeIndex = 3;
   else if (progress > 0.5) activeIndex = 2;
   else if (progress > 0.25) activeIndex = 1;
-  else activeIndex = 0;
 
   updateProjectUI(activeIndex);
+}
+
+window.addEventListener("scroll", handleProjectScroll, { passive: true });
+
+desktopMediaQuery.addEventListener("change", () => {
+  if (desktopMediaQuery.matches) {
+    handleProjectScroll();
+    updateProjectUI(lastActiveIndex < 0 ? 0 : lastActiveIndex, true);
+  } else {
+    updateProjectUI(0, true);
+  }
 });
 
-// 2. FUNÇÃO DE CLIQUE (Scroll para projeto específico)
 function scrollToProject(index) {
+  if (!desktopMediaQuery.matches) return;
+
   const track = document.getElementById("projects-scroll-track");
   if (!track) return;
 
   const trackTopAbsolute = track.getBoundingClientRect().top + window.scrollY;
   const scrollableHeight = track.offsetHeight - window.innerHeight;
-
-  // Pontos seguros para 4 projetos: 10%, 35%, 60%, 85%
   const safePoints = [0.1, 0.35, 0.6, 0.85];
-
   const targetScroll = trackTopAbsolute + scrollableHeight * safePoints[index];
 
-  window.scrollTo({ top: targetScroll, behavior: "smooth" });
+  window.scrollTo({
+    top: targetScroll,
+    behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+  });
+  updateProjectUI(index, true);
 }
 
-// 3. COPYRIGHT DINÂMICO
+window.scrollToProject = scrollToProject;
+
 document.addEventListener("DOMContentLoaded", () => {
-  const yearEl = document.getElementById("copyright-year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  updateProjectUI(0, true);
+
+  // Navegação por setas nas abas (padrão WAI-ARIA Tabs)
+  const tablist = document.getElementById("projects-tablist");
+  if (tablist) {
+    tablist.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const current = lastActiveIndex < 0 ? 0 : lastActiveIndex;
+      const next =
+        e.key === "ArrowRight"
+          ? (current + 1) % projectIds.length
+          : (current - 1 + projectIds.length) % projectIds.length;
+      scrollToProject(next);
+      const nextTab = document.getElementById(`tab-${projectIds[next]}`);
+      if (nextTab) nextTab.focus();
+    });
+  }
 });
