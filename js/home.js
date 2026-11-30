@@ -254,6 +254,12 @@ function selectProject(index) {
     const pct = ((safeIndex + 1) / projectIds.length) * 100;
     progressBar.style.width = `${pct}%`;
   }
+
+  try {
+    sessionStorage.setItem("activeProject", projectIds[safeIndex]);
+  } catch {
+    // sessionStorage indisponível
+  }
 }
 
 window.selectProject = selectProject;
@@ -340,12 +346,31 @@ function initCopyEmail() {
   });
 }
 
+function getInitialProjectIndex() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const fromQuery = params.get("project");
+    if (fromQuery) {
+      const qIdx = projectIds.indexOf(fromQuery.toLowerCase());
+      if (qIdx !== -1) return qIdx;
+    }
+    const saved = sessionStorage.getItem("activeProject");
+    if (saved) {
+      const sIdx = projectIds.indexOf(saved);
+      if (sIdx !== -1) return sIdx;
+    }
+  } catch {
+    // sessionStorage indisponível em contextos restritos
+  }
+  return 0;
+}
+
 desktopMediaQuery.addEventListener("change", () => {
   selectProject(activeProjectIndex);
 });
 
 document.addEventListener("DOMContentLoaded", () => {
-  selectProject(0);
+  selectProject(getInitialProjectIndex());
   initScrollSpy();
   initCopyEmail();
 

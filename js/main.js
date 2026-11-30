@@ -50,6 +50,9 @@ const translations = {
     project_back: "Voltar",
     project_back_projects: "Voltar para Projetos",
     project_next_label: "Próximo Case",
+    case_cta_title: "Gostou deste projeto?",
+    case_cta_desc: "Baixe meu currículo ou fale comigo diretamente sobre sua próxima vaga ou produto.",
+    case_cta_contact: "Entrar em contato",
     footer_rights: "Todos os direitos reservados.",
 
     // --- NAV ---
@@ -392,6 +395,9 @@ const translations = {
     project_back: "Back",
     project_back_projects: "Back to Projects",
     project_next_label: "Next Case Study",
+    case_cta_title: "Interested in working together?",
+    case_cta_desc: "Download my resume or reach out directly about your next role or product.",
+    case_cta_contact: "Get in touch",
     footer_rights: "All rights reserved.",
 
     // --- NAV ---

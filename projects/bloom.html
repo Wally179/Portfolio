@@ -40,8 +40,8 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-    <link rel="stylesheet" href="../css/tailwind.min.css?v=20261130" />
-    <link rel="stylesheet" href="../css/style.css?v=20261130" />
+    <link rel="stylesheet" href="../css/tailwind.min.css?v=20261130-4" />
+    <link rel="stylesheet" href="../css/style.css?v=20261130-4" />
   </head>
 
   <body
@@ -76,7 +76,7 @@
             <span id="current-lang" class="font-mono text-xs font-bold">PT</span>
           </button>
           <a
-            href="../index.html#projects"
+            href="../index.html?project=bloom#projects"
             class="text-sm font-medium text-slate-200 hover:text-emerald-400 transition-colors flex items-center gap-2 group border-l border-white/15 pl-4 sm:pl-5"
           >
             <i
@@ -388,6 +388,41 @@
 }</code></pre>
         </div>
       </section>
+      <!-- CTA DE CONVERSÃO -->
+      <section
+        class="glass-panel rounded-2xl p-6 sm:p-8 border border-white/10 bg-slate-900/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+      >
+        <div class="space-y-1">
+          <h2
+            class="font-display text-xl sm:text-2xl font-bold text-white"
+            data-i18n="case_cta_title"
+          >
+            Gostou deste projeto?
+          </h2>
+          <p class="text-sm text-slate-300" data-i18n="case_cta_desc">
+            Baixe meu currículo ou fale comigo diretamente sobre sua próxima vaga
+            ou produto.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a
+            href="../assets/cv/Wallace-Santos-CV-PT.pdf"
+            download="Wallace-Santos-CV-PT.pdf"
+            data-cv-link
+            data-cv-base="../assets/cv/"
+            class="inline-flex items-center gap-2 px-5 py-2.5 border border-white/15 hover:border-emerald-400/60 hover:bg-white/5 text-slate-200 hover:text-white text-sm font-semibold rounded-lg transition-colors"
+          >
+            <i class="fas fa-file-arrow-down text-emerald-400" aria-hidden="true"></i>
+            <span data-i18n="hero_btn_cv">Baixar CV</span>
+          </a>
+          <a
+            href="../index.html#contact"
+            class="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold rounded-lg transition-colors"
+          >
+            <span data-i18n="case_cta_contact">Entrar em contato</span>
+          </a>
+        </div>
+      </section>
     </main>
 
     <footer class="py-12 px-6 border-t border-white/10">
@@ -395,7 +430,7 @@
         class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6"
       >
         <a
-          href="../index.html#projects"
+          href="../index.html?project=bloom#projects"
           class="inline-flex items-center gap-2 text-slate-300 hover:text-emerald-400 transition-colors group"
         >
           <i
@@ -431,6 +466,6 @@
       </p>
     </footer>
 
-    <script src="../js/main.js?v=20261130" defer></script>
+    <script src="../js/main.js?v=20261130-4" defer></script>
   </body>
 </html>
