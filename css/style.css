@@ -181,7 +181,7 @@ nav .glass-panel:hover {
     scroll-behavior: auto !important;
   }
 
-  *,
+  *:not(.animate-cursor),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;

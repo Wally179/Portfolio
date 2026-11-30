@@ -9,43 +9,99 @@ const terminalContent = [
     class: "info-text",
   },
   { text: "pnpm test --run", type: "input" },
-  { text: "Running Vitest & Cypress suites...", type: "output" },
+  {
+    text: "Running Vitest & Cypress suites...",
+    type: "spinner",
+    doneText: "Suites ready (3/3 workspaces)",
+    duration: 750,
+  },
   {
     text: "✔ MAYA LMS Multi-Tenant & RBAC",
     type: "output",
     class: "success-text",
+    delay: 260,
   },
   {
     text: "✔ NaQuadra Monorepo (@naquadra/types)",
     type: "output",
     class: "success-text",
+    delay: 260,
   },
   {
     text: "✔ Nuuvallace Catalog & Cart (17 tests)",
     type: "output",
     class: "success-text",
+    delay: 260,
   },
   { text: "pnpm build", type: "input" },
+  {
+    text: "Building bundle",
+    type: "progress",
+    duration: 850,
+  },
   {
     text: "Compiled cleanly with 0 warnings",
     type: "output",
     class: "info-text",
   },
-  { text: "System Online", type: "output", class: "success-text font-bold" },
+  {
+    text: "System Online 🚀",
+    type: "output",
+    class: "success-text font-bold",
+  },
 ];
 
-const reducedMotionQuery = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-);
+let terminalRunId = 0;
 
-async function typeWriter(text, element, speed = 26) {
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+async function typeWriter(text, element, runId, speed = 32) {
   for (let i = 0; i < text.length; i++) {
+    if (runId !== terminalRunId) return;
     element.textContent += text.charAt(i);
-    await new Promise((r) => setTimeout(r, speed));
+    await sleep(speed);
   }
 }
 
-function appendTerminalLine(container, line, instant = false) {
+async function runSpinnerLine(container, line, runId) {
+  const frames = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
+  const lineDiv = document.createElement("div");
+  lineDiv.className = "terminal-line mb-1 terminal-output";
+  container.appendChild(lineDiv);
+
+  const steps = Math.max(6, Math.round((line.duration || 700) / 80));
+  for (let i = 0; i < steps; i++) {
+    if (runId !== terminalRunId) return;
+    lineDiv.textContent = `${frames[i % frames.length]} ${line.text}`;
+    container.scrollTop = container.scrollHeight;
+    await sleep(80);
+  }
+
+  if (runId !== terminalRunId) return;
+  lineDiv.textContent = line.doneText || line.text;
+}
+
+async function runProgressLine(container, line, runId) {
+  const lineDiv = document.createElement("div");
+  lineDiv.className = "terminal-line mb-1 info-text";
+  container.appendChild(lineDiv);
+
+  const totalBlocks = 12;
+  const stepMs = Math.max(45, Math.round((line.duration || 800) / totalBlocks));
+  for (let i = 1; i <= totalBlocks; i++) {
+    if (runId !== terminalRunId) return;
+    const filled = "█".repeat(i);
+    const empty = "░".repeat(totalBlocks - i);
+    const pct = Math.round((i / totalBlocks) * 100);
+    lineDiv.textContent = `${line.text} [${filled}${empty}] ${pct}%`;
+    container.scrollTop = container.scrollHeight;
+    await sleep(stepMs);
+  }
+}
+
+function appendTerminalLine(container, line) {
   const lineDiv = document.createElement("div");
   lineDiv.className = "terminal-line mb-1";
 
@@ -57,7 +113,6 @@ function appendTerminalLine(container, line, instant = false) {
 
     const textSpan = document.createElement("span");
     textSpan.className = "terminal-output";
-    if (instant) textSpan.textContent = line.text;
     lineDiv.appendChild(textSpan);
     container.appendChild(lineDiv);
     return textSpan;
@@ -91,28 +146,47 @@ async function runTerminal() {
   const container = document.getElementById("terminal-body");
   if (!container) return;
 
-  if (reducedMotionQuery.matches) {
-    for (const line of terminalContent) {
-      appendTerminalLine(container, line, true);
-    }
-    appendCursorLine(container);
-    container.scrollTop = container.scrollHeight;
-    return;
-  }
+  const runId = ++terminalRunId;
+  container.innerHTML = "";
 
   for (const line of terminalContent) {
-    const textSpan = appendTerminalLine(container, line, false);
-    if (textSpan) {
-      await typeWriter(line.text, textSpan);
+    if (runId !== terminalRunId) return;
+
+    if (line.type === "input") {
+      const textSpan = appendTerminalLine(container, line);
+      if (textSpan) {
+        await typeWriter(line.text, textSpan, runId);
+      }
+      await sleep(280);
+    } else if (line.type === "spinner") {
+      await runSpinnerLine(container, line, runId);
+      await sleep(180);
+    } else if (line.type === "progress") {
+      await runProgressLine(container, line, runId);
+      await sleep(220);
+    } else {
+      appendTerminalLine(container, line);
+      await sleep(line.delay ?? 320);
     }
-    await new Promise((r) => setTimeout(r, 300));
+
     container.scrollTop = container.scrollHeight;
   }
 
+  if (runId !== terminalRunId) return;
   appendCursorLine(container);
+  container.scrollTop = container.scrollHeight;
 }
 
-setTimeout(runTerminal, 500);
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(runTerminal, 450);
+
+  const replayBtn = document.getElementById("terminal-replay");
+  if (replayBtn) {
+    replayBtn.addEventListener("click", () => {
+      runTerminal();
+    });
+  }
+});
 
 /* =========================================
    USER-CONTROLLED PROJECT TABS (Desktop) & STACKED CARDS (Mobile)

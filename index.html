@@ -53,8 +53,8 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
 
-    <link rel="stylesheet" href="css/tailwind.min.css?v=20261130-2" />
-    <link rel="stylesheet" href="css/style.css?v=20261130-2" />
+    <link rel="stylesheet" href="css/tailwind.min.css?v=20261130-3" />
+    <link rel="stylesheet" href="css/style.css?v=20261130-3" />
   </head>
 
   <body
@@ -344,14 +344,25 @@
             aria-label="Simulação de terminal de desenvolvimento"
           >
             <div
-              class="bg-slate-800 px-4 py-2 flex gap-2 items-center border-b border-slate-700"
+              class="bg-slate-800 px-4 py-2 flex items-center justify-between border-b border-slate-700"
             >
-              <div class="w-3 h-3 rounded-full bg-red-500" aria-hidden="true"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500" aria-hidden="true"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500" aria-hidden="true"></div>
-              <div class="text-xs text-slate-300 ml-2">
-                wallace@portfolio:~/workspace
+              <div class="flex gap-2 items-center">
+                <div class="w-3 h-3 rounded-full bg-red-500" aria-hidden="true"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500" aria-hidden="true"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500" aria-hidden="true"></div>
+                <div class="text-xs text-slate-300 ml-2">
+                  wallace@portfolio:~/workspace
+                </div>
               </div>
+              <button
+                id="terminal-replay"
+                type="button"
+                aria-label="Reexecutar simulação do terminal"
+                title="Reexecutar"
+                class="text-slate-400 hover:text-emerald-400 transition-colors p-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              >
+                <i class="fas fa-rotate-right text-xs" aria-hidden="true"></i>
+              </button>
             </div>
             <div
               id="terminal-body"
@@ -1599,6 +1610,6 @@
     </footer>
 
     <script src="js/main.js?v=20261130" defer></script>
-    <script src="js/home.js?v=20261130-2" defer></script>
+    <script src="js/home.js?v=20261130-3" defer></script>
   </body>
 </html>
