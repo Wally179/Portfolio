@@ -192,6 +192,16 @@
           >Arsenal</a
         >
         <a
+          href="assets/cv/Wallace-Santos-CV-PT.pdf"
+          download="Wallace-Santos-CV-PT.pdf"
+          data-cv-link
+          data-cv-base="assets/cv/"
+          class="flex items-center gap-2 text-lg font-medium text-emerald-400 hover:text-emerald-300"
+        >
+          <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
+          <span data-i18n="hero_btn_cv">Baixar CV</span>
+        </a>
+        <a
           href="https://github.com/Wally179"
           target="_blank"
           rel="noopener noreferrer"
@@ -239,15 +249,16 @@
             class="text-xl md:text-2xl text-slate-300 font-light"
             data-i18n="hero_role"
           >
-            Frontend Engineer &amp; UX Architect
+            Frontend &amp; Full-Stack Engineer · UX Architect
           </p>
           <p
             class="text-lg text-slate-400 leading-relaxed max-w-lg"
             data-i18n="hero_desc"
           >
-            Engenheiro Frontend que transforma interfaces complexas em
-            experiências fluidas — com React, TypeScript e visão de produto. De
-            monorepos full-stack a sistemas ESG de alta performance.
+            Engenheiro de Software que transforma interfaces complexas em
+            experiências fluidas — com React, TypeScript e Node.js. De
+            plataformas educacionais multi-tenant com IA a sistemas ESG de alta
+            performance.
           </p>
 
           <!-- Metric badges -->
@@ -257,13 +268,13 @@
             >
               <span class="text-emerald-400 font-bold">3+</span>
               <span class="text-slate-300" data-i18n="badge_years"
-                >anos Frontend</span
+                >anos em Engenharia</span
               >
             </div>
             <div
               class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs"
             >
-              <span class="text-emerald-400 font-bold">4</span>
+              <span class="text-emerald-400 font-bold">5</span>
               <span class="text-slate-300" data-i18n="badge_projects"
                 >projetos lançados</span
               >
@@ -277,10 +288,10 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-4 pt-4">
+          <div class="flex flex-wrap gap-3 pt-4">
             <a
               href="#projects"
-              class="group relative px-8 py-3 bg-white text-slate-950 font-bold rounded-lg overflow-hidden transition-transform hover:scale-105"
+              class="group relative px-7 py-3 bg-white text-slate-950 font-bold rounded-lg overflow-hidden transition-transform hover:scale-105"
             >
               <div
                 class="absolute inset-0 w-full h-full bg-gradient-to-r from-emerald-400 to-emerald-500 translate-y-full group-hover:translate-y-0 transition-transform duration-300"
@@ -293,10 +304,20 @@
               >
             </a>
             <a
+              href="assets/cv/Wallace-Santos-CV-PT.pdf"
+              download="Wallace-Santos-CV-PT.pdf"
+              data-cv-link
+              data-cv-base="assets/cv/"
+              class="px-6 py-3 bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500 hover:text-slate-950 text-emerald-300 font-bold rounded-lg transition-colors flex items-center gap-2"
+            >
+              <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
+              <span data-i18n="hero_btn_cv">Baixar CV</span>
+            </a>
+            <a
               href="https://www.linkedin.com/in/wallace-santos-925a75106/"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-8 py-3 border border-white/15 rounded-lg hover:bg-white/5 text-slate-200 transition-colors flex items-center gap-2"
+              class="px-6 py-3 border border-white/15 rounded-lg hover:bg-white/5 text-slate-200 transition-colors flex items-center gap-2"
             >
               <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
             </a>
@@ -379,7 +400,7 @@
         id="projects"
         class="relative z-10 bg-slate-950 py-20 md:py-0 scroll-mt-28"
       >
-        <div class="md:h-[360vh] relative" id="projects-scroll-track">
+        <div class="md:h-[420vh] relative" id="projects-scroll-track">
           <div
             class="md:sticky md:top-24 md:h-[calc(100vh-6rem)] flex flex-col items-center justify-start md:overflow-hidden px-6 md:pt-4"
           >
@@ -417,11 +438,24 @@
                       type="button"
                       role="tab"
                       aria-selected="true"
-                      aria-controls="content-bloom"
+                      aria-controls="content-maya"
                       tabindex="0"
                       onclick="scrollToProject(0)"
+                      id="tab-maya"
+                      class="tab-btn active px-4 md:px-5 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-emerald-400 flex items-center gap-2 hover:bg-slate-900 relative whitespace-nowrap"
+                    >
+                      <i class="fas fa-brain text-teal-400" aria-hidden="true"></i>
+                      MayaLMS.tsx
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="content-bloom"
+                      tabindex="-1"
+                      onclick="scrollToProject(1)"
                       id="tab-bloom"
-                      class="tab-btn active px-4 md:px-6 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-emerald-400 flex items-center gap-2 hover:bg-slate-900 relative whitespace-nowrap"
+                      class="tab-btn px-4 md:px-5 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 relative whitespace-nowrap"
                     >
                       <i class="fab fa-react text-blue-400" aria-hidden="true"></i>
                       Bloom.tsx
@@ -432,9 +466,9 @@
                       aria-selected="false"
                       aria-controls="content-naquadra"
                       tabindex="-1"
-                      onclick="scrollToProject(1)"
+                      onclick="scrollToProject(2)"
                       id="tab-naquadra"
-                      class="tab-btn px-4 md:px-6 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
+                      class="tab-btn px-4 md:px-5 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
                     >
                       <i class="fab fa-react text-orange-400" aria-hidden="true"></i>
                       NaQuadra.tsx
@@ -445,9 +479,9 @@
                       aria-selected="false"
                       aria-controls="content-nuuvallace"
                       tabindex="-1"
-                      onclick="scrollToProject(2)"
+                      onclick="scrollToProject(3)"
                       id="tab-nuuvallace"
-                      class="tab-btn px-4 md:px-6 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
+                      class="tab-btn px-4 md:px-5 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
                     >
                       <i class="fab fa-react text-indigo-400" aria-hidden="true"></i>
                       Nuuvallace.tsx
@@ -458,9 +492,9 @@
                       aria-selected="false"
                       aria-controls="content-ondafinance"
                       tabindex="-1"
-                      onclick="scrollToProject(3)"
+                      onclick="scrollToProject(4)"
                       id="tab-ondafinance"
-                      class="tab-btn px-4 md:px-6 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
+                      class="tab-btn px-4 md:px-5 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
                     >
                       <i class="fas fa-landmark text-emerald-400" aria-hidden="true"></i>
                       OndaFinance.tsx
@@ -480,12 +514,90 @@
                 <div
                   class="flex-1 flex flex-col gap-8 md:block md:p-6 md:bg-slate-900/50 relative md:overflow-hidden"
                 >
+                  <!-- ===== MAYA LMS ===== -->
+                  <article
+                    id="content-maya"
+                    role="tabpanel"
+                    aria-labelledby="tab-maya"
+                    class="project-content glass-panel md:bg-transparent md:border-0 md:shadow-none rounded-2xl md:rounded-none md:absolute md:inset-0 p-6 md:p-8 md:pb-12 grid md:grid-cols-2 gap-6 items-center transition-all duration-500 md:opacity-100 md:translate-y-0"
+                  >
+                    <div class="space-y-4 md:space-y-5 overflow-y-auto max-h-full order-2 md:order-1">
+                      <div class="font-mono text-xs text-slate-400 mb-1">
+                        <span class="text-purple-400">const</span> project =
+                        <span class="text-yellow-300">{</span>
+                      </div>
+                      <h3 class="text-2xl md:text-4xl font-bold text-white">
+                        MAYA LMS
+                      </h3>
+                      <p
+                        class="text-slate-300 text-sm md:text-base leading-relaxed"
+                        data-i18n="maya_desc"
+                      >
+                        Plataforma educacional multi-tenant orientada por IA e
+                        governança de dados da Fundação Vanzolini, apresentada
+                        na sede da Google em São Paulo. Engenharia full-stack em
+                        TypeScript, React e Node.js com integrações Moodle e QR
+                        Code.
+                      </p>
+                      <div class="space-y-1 font-mono text-xs md:text-sm">
+                        <div>
+                          <span class="text-purple-400">type:</span>
+                          <span class="text-green-400"
+                            >'Multi-Tenant AI EdTech'</span
+                          >,
+                        </div>
+                        <div>
+                          <span class="text-purple-400">stack:</span>
+                          <span class="text-yellow-300"
+                            >['TypeScript', 'React', 'Node.js', 'Moodle',
+                            'RBAC']</span
+                          >,
+                        </div>
+                        <div class="text-yellow-300">}</div>
+                      </div>
+                      <div class="flex flex-wrap gap-3 pt-1">
+                        <a
+                          href="projects/maya.html"
+                          class="inline-flex items-center px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm md:text-base font-bold rounded-lg transition-colors group"
+                        >
+                          <span data-i18n="btn_view_case">Ver Case</span>
+                          <i
+                            class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform text-xs"
+                            aria-hidden="true"
+                          ></i>
+                        </a>
+                        <a
+                          href="https://vanzolini.org.br/noticias/educacao-municipal-nova-fase-inteligencia-artificial/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center px-5 py-2.5 border border-slate-600 hover:border-teal-400 text-slate-200 hover:text-white text-sm md:text-base font-medium rounded-lg transition-colors gap-2"
+                        >
+                          <i class="fas fa-newspaper text-xs" aria-hidden="true"></i>
+                          <span data-i18n="btn_view_press">Matéria Oficial</span>
+                        </a>
+                      </div>
+                    </div>
+                    <div
+                      class="relative aspect-[16/10] md:aspect-auto md:h-full rounded-lg overflow-hidden border border-slate-700 shadow-xl group order-1 md:order-2 bg-slate-950"
+                    >
+                      <img
+                        src="assets/images/maya-arch.svg"
+                        alt="MAYA LMS — Diagrama conceitual da arquitetura multi-tenant"
+                        width="1200"
+                        height="750"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </article>
+
                   <!-- ===== BLOOM ===== -->
                   <article
                     id="content-bloom"
                     role="tabpanel"
                     aria-labelledby="tab-bloom"
-                    class="project-content glass-panel md:bg-transparent md:border-0 md:shadow-none rounded-2xl md:rounded-none md:absolute md:inset-0 p-6 md:p-8 md:pb-12 grid md:grid-cols-2 gap-6 items-center transition-all duration-500 md:opacity-100 md:translate-y-0"
+                    class="project-content glass-panel md:bg-transparent md:border-0 md:shadow-none rounded-2xl md:rounded-none md:absolute md:inset-0 p-6 md:p-8 md:pb-12 grid md:grid-cols-2 gap-6 items-center transition-all duration-500 md:opacity-0 md:translate-y-10 md:pointer-events-none"
                   >
                     <div class="space-y-4 md:space-y-5 overflow-y-auto max-h-full order-2 md:order-1">
                       <div class="font-mono text-xs text-slate-400 mb-1">
@@ -836,7 +948,7 @@
                     onclick="scrollToProject(0)"
                     id="dot-0"
                     class="project-dot w-2.5 h-2.5 rounded-full bg-emerald-400"
-                    aria-label="Ir para Bloom by IMPACT"
+                    aria-label="Ir para MAYA LMS"
                     aria-current="true"
                   ></button>
                   <button
@@ -844,19 +956,26 @@
                     onclick="scrollToProject(1)"
                     id="dot-1"
                     class="project-dot w-2.5 h-2.5 rounded-full bg-slate-600"
-                    aria-label="Ir para NaQuadra"
+                    aria-label="Ir para Bloom by IMPACT"
                   ></button>
                   <button
                     type="button"
                     onclick="scrollToProject(2)"
                     id="dot-2"
                     class="project-dot w-2.5 h-2.5 rounded-full bg-slate-600"
-                    aria-label="Ir para Nuuvallace"
+                    aria-label="Ir para NaQuadra"
                   ></button>
                   <button
                     type="button"
                     onclick="scrollToProject(3)"
                     id="dot-3"
+                    class="project-dot w-2.5 h-2.5 rounded-full bg-slate-600"
+                    aria-label="Ir para Nuuvallace"
+                  ></button>
+                  <button
+                    type="button"
+                    onclick="scrollToProject(4)"
+                    id="dot-4"
                     class="project-dot w-2.5 h-2.5 rounded-full bg-slate-600"
                     aria-label="Ir para Onda Finance"
                   ></button>
@@ -936,7 +1055,7 @@
                   <span
                     class="block text-sm font-normal text-slate-300 mt-1"
                     data-i18n="vanzolini_sub"
-                    >Projeto: Maya LMS (Plataforma Educacional Multi-Tenant)</span
+                    >Projeto: MAYA LMS — Plataforma Educacional Multi-Tenant (IA &amp; Dados)</span
                   >
                 </h4>
                 <ul class="space-y-3 text-slate-300">
@@ -946,10 +1065,10 @@
                       aria-hidden="true"
                     ></i>
                     <span data-i18n="vanzolini_li1"
-                      ><strong>Desenvolvimento Full-Stack</strong> de ponta a
+                      ><strong>Desenvolvimento Full-Stack</strong> ponta a
                       ponta com TypeScript, React e Node.js — módulos de cursos,
-                      ofertas, matrículas, catálogo público e personalização por
-                      organização.</span
+                      ofertas, matrículas, catálogo público e personalização
+                      visual por organização.</span
                     >
                   </li>
                   <li class="flex items-start gap-3">
@@ -969,9 +1088,10 @@
                       aria-hidden="true"
                     ></i>
                     <span data-i18n="vanzolini_li3"
-                      ><strong>Ferramentas Operacionais:</strong> controle de
-                      presença com QR Code, gestão de espaços, fluxo de tarefas
-                      e geração de relatórios e indicadores.</span
+                      ><strong>Ferramentas Operacionais &amp; IA:</strong>
+                      controle de presença com QR Code, gestão de espaços, fluxo
+                      de tarefas e indicadores orientados por dados e IA para
+                      redes públicas de ensino.</span
                     >
                   </li>
                   <li class="flex items-start gap-3">
@@ -981,11 +1101,26 @@
                     ></i>
                     <span data-i18n="vanzolini_li4"
                       ><strong>Arquitetura Multi-Tenant &amp; Qualidade:</strong>
-                      evolução de autenticação, controle de acesso, testes
-                      automatizados e documentação técnica.</span
+                      evolução de autenticação, controle de acesso (RBAC),
+                      testes automatizados e documentação técnica.</span
                     >
                   </li>
                 </ul>
+                <div class="mt-4 pt-4 border-t border-white/10">
+                  <a
+                    href="https://vanzolini.org.br/noticias/educacao-municipal-nova-fase-inteligencia-artificial/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors"
+                  >
+                    <i class="fas fa-newspaper" aria-hidden="true"></i>
+                    <span data-i18n="vanzolini_press"
+                      >Ler matéria oficial sobre o lançamento da MAYA na sede da
+                      Google SP</span
+                    >
+                    <i class="fas fa-external-link-alt text-[10px]" aria-hidden="true"></i>
+                  </a>
+                </div>
               </div>
             </div>
           </div>

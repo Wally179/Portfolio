@@ -117,34 +117,38 @@ const translations = {
 
     // --- HERO (HOME) ---
     hero_availability: "Disponível para novos projetos",
-    hero_role: "Frontend Engineer &amp; UX Architect",
+    hero_role: "Frontend &amp; Full-Stack Engineer · UX Architect",
     hero_desc:
-      "Engenheiro Frontend que transforma interfaces complexas em experiências fluidas — com React, TypeScript e visão de produto. De monorepos full-stack a sistemas ESG de alta performance.",
-    badge_years: "anos Frontend",
+      "Engenheiro de Software que transforma interfaces complexas em experiências fluidas — com React, TypeScript e Node.js. De plataformas educacionais multi-tenant com IA a sistemas ESG de alta performance.",
+    badge_years: "anos em Engenharia",
     badge_projects: "projetos lançados",
     hero_btn_projects: "Ver Projetos",
+    hero_btn_cv: "Baixar CV",
 
     // --- ABOUT (HOME) ---
     about_title: "O Elo Perdido entre Design e Código",
     about_p1:
       'Minha jornada não começou no frontend, mas nas "entranhas" da tecnologia. Como técnico de redes, aprendi a importância da infraestrutura sólida e da resolução rápida de problemas. Isso me deu uma vantagem analítica rara no mundo do desenvolvimento.',
     about_p2:
-      'Porém, percebi que sistemas robustos falham se não forem utilizáveis. Mergulhei no UX Design para entender o fator humano. Hoje, como <strong>Frontend Engineer &amp; UX Architect</strong>, eu não apenas "traduzo" layouts do Figma para React.',
+      'Porém, percebi que sistemas robustos falham se não forem utilizáveis. Mergulhei no UX Design para entender o fator humano. Hoje, como <strong>Frontend &amp; Full-Stack Engineer</strong>, eu não apenas "traduzo" layouts do Figma para React.',
     about_p3:
-      "Eu arquiteturo interfaces que respeitam a intenção do design (pixel-perfect) enquanto mantenho o código limpo, testável e acessível. Do <em>Bloom by IMPACT</em> a projetos pessoais, meu foco é criar produtos que escalam tecnicamente e encantam visualmente.",
+      "Eu arquiteturo interfaces e sistemas que respeitam a intenção do design enquanto escalam tecnicamente com código limpo, testável e acessível — do <em>MAYA LMS</em> e <em>Bloom by IMPACT</em> a projetos open-source.",
 
     // --- PROJECTS CARDS (HOME) ---
     projects_title: 'Projetos em Destaque <span class="text-emerald-400">.</span>',
+    maya_desc:
+      "Plataforma educacional multi-tenant orientada por IA e governança de dados da Fundação Vanzolini, apresentada na sede da Google em São Paulo. Engenharia full-stack em TypeScript, React e Node.js com integrações Moodle e QR Code.",
     bloom_desc:
-      "Plataforma SaaS para conformidade ESG com os ODS da ONU. Arquiteturei interfaces e dashboards de alta performance com virtualização customizada para listas extensas no DOM.",
+      "Plataforma SaaS para conformidade ESG com os 17 ODS da ONU. Arquiteturei dashboards de alta performance com virtualização customizada para 25.000+ nós no DOM mantendo 60 FPS.",
     naquadra_desc:
-      "Plataforma brasileira de acompanhamento da NBA em monorepo (Next.js 16 + NestJS 11). Placares ao vivo, play-by-play, classificação e foco em UX educativa com tipos compartilhados.",
+      "Plataforma brasileira da NBA em monorepo (Next.js 16 + NestJS 11): 13 módulos de API, PostgreSQL + MongoDB, tipos compartilhados (@naquadra/types) e cache TTL adaptativo (15s ao vivo / 7d finalizado).",
     nuuvallace_desc:
-      "Marketplace de jogos digitais inspirado na Nuuvem, construído com React 19, Vite, Tailwind v4 e Zustand. Catálogo com busca com debounce, filtros multi-critério, wishlist, carrinho persistido e testes com Vitest.",
+      "Marketplace digital inspirado na Nuuvem (React 19, Vite 8, Tailwind v4, Zustand). Catálogo de 39 jogos, busca com debounce, filtros combinados, carrinho persistido e 17 testes automatizados com Vitest.",
     ondafinance_desc:
-      "Aplicação bancária digital simulada desenvolvida como desafio técnico: dashboard de saldo e extrato, transferências com validação Zod, TanStack Query, MSW em nível de rede e testes automatizados.",
+      "Aplicação bancária digital simulada: dashboard de saldo e extrato, transferências em 3 estados com React Hook Form + Zod, TanStack Query, mock HTTP via MSW em nível de rede e testes com Vitest.",
     btn_view_case: "Ver Case",
     btn_view_site: "Ver Site",
+    btn_view_press: "Matéria Oficial",
     btn_view_live: "Ver Demo",
     btn_view_code: "Ver Código",
 
@@ -153,24 +157,25 @@ const translations = {
     vanzolini_period: "Ago 2026 - Atual",
     vanzolini_badge: "Full-Stack &amp; AI · Pleno (PJ)",
     vanzolini_role: "Artificial Intelligence &amp; Full-Stack Engineer (Pleno)",
-    vanzolini_sub: "Projeto: Maya LMS (Plataforma Educacional Multi-Tenant)",
+    vanzolini_sub: "Projeto: MAYA LMS — Plataforma Educacional Multi-Tenant (IA &amp; Dados)",
     vanzolini_li1:
-      "<strong>Desenvolvimento Full-Stack</strong> de ponta a ponta com TypeScript, React e Node.js — módulos de cursos, ofertas, matrículas, catálogo público e personalização por organização.",
+      "<strong>Desenvolvimento Full-Stack</strong> ponta a ponta com TypeScript, React e Node.js — módulos de cursos, ofertas, matrículas, catálogo público e personalização visual por organização.",
     vanzolini_li2:
       "<strong>Integrações &amp; Dados:</strong> integração com Moodle e rotinas de importação e exportação em lote garantindo consistência entre sistemas.",
     vanzolini_li3:
-      "<strong>Ferramentas Operacionais:</strong> controle de presença com QR Code, gestão de espaços, fluxo de tarefas e geração de relatórios e indicadores.",
+      "<strong>Ferramentas Operacionais &amp; IA:</strong> controle de presença com QR Code, gestão de espaços, fluxo de tarefas e indicadores orientados por dados e IA para redes públicas de ensino.",
     vanzolini_li4:
-      "<strong>Arquitetura Multi-Tenant &amp; Qualidade:</strong> evolução de autenticação, controle de acesso, testes automatizados e documentação técnica.",
+      "<strong>Arquitetura Multi-Tenant &amp; Qualidade:</strong> evolução de autenticação, controle de acesso (RBAC), testes automatizados e documentação técnica.",
+    vanzolini_press: "Ler matéria oficial sobre o lançamento da MAYA na sede da Google SP",
     devmagic_period: "Jan 2023 - Ago 2026",
     devmagic_role: "Engenheiro Frontend",
-    devmagic_sub: "Projeto: Bloom by IMPACT (SaaS ESG)",
+    devmagic_sub: "Projeto: Bloom by IMPACT (SaaS ESG · 17 ODS da ONU)",
     devmagic_li1:
-      "<strong>Codifiquei</strong> dashboards complexos de alta performance utilizando React, TypeScript, MUI e Styled Components.",
+      "<strong>Virtualização &amp; Performance:</strong> dashboards analíticos em React, TypeScript, MUI e Styled Components lidando com <strong>25.000+ nós no DOM a 60 FPS</strong>.",
     devmagic_li2:
-      "Arquiteturei e implementei o <strong>Design System</strong> no código, criando uma biblioteca de componentes reutilizáveis.",
+      "Arquiteturei e evoluí o <strong>Design System</strong> interno no código, padronizando componentes reutilizáveis entre módulos.",
     devmagic_li3:
-      "Garanti a estabilidade do software escrevendo <strong>testes automatizados</strong> (Jest/Cypress) e realizando Code Reviews.",
+      "Garanti confiabilidade em produção com <strong>testes automatizados</strong> (Jest/Cypress), princípios SOLID e Code Reviews em ciclos ágeis.",
     settaport_period: "Jan 2021 - Dez 2022",
     settaport_badge: "Infraestrutura",
     settaport_role: "Suporte &amp; Infraestrutura",
@@ -189,6 +194,46 @@ const translations = {
     footer_desc:
       "Estou pronto para elevar o nível do seu produto com código limpo e design centrado no usuário.",
     footer_linkedin: "Conectar no LinkedIn",
+
+    // --- PAGE: MAYA LMS ---
+    maya_badge: "EDTECH MULTI-TENANT · IA &amp; DADOS",
+    maya_hero_desc:
+      "Plataforma educacional multi-tenant orientada por Inteligência Artificial e governança de dados da Fundação Vanzolini — projetada para escalar formação docente, gestão acadêmica e certificação em redes públicas de ensino e instituições.",
+    maya_btn_press: "Ver Matéria Oficial (Vanzolini)",
+    maya_nda:
+      "Nota: Detalhes privados e telas internas são confidenciais; este case utiliza apenas informações públicas divulgadas pela Fundação Vanzolini.",
+    maya_context_title: "O Ecossistema MAYA",
+    maya_context_p1:
+      'Apresentada oficialmente pela <strong class="text-white">Fundação Vanzolini</strong> na sede da <strong class="text-white">Google em São Paulo</strong> (março de 2026), a plataforma <strong class="text-white">MAYA</strong> foi concebida para integrar formação continuada, gestão acadêmica e inteligência de dados em um único ambiente para redes públicas de ensino e instituições.',
+    maya_context_p2:
+      "Projetada para a realidade do setor público brasileiro, a plataforma unifica produção de conteúdo, oferta de cursos, matrículas, agenda consolidada, certificação automática e análise de dados orientada por IA — com arquitetura multi-tenant preparada para alta escalabilidade e acessos simultâneos.",
+    maya_pillars_title: 'Pilares de <span class="text-teal-400">Engenharia</span>',
+    maya_p1_title: "Full-Stack",
+    maya_p1_1: "• TypeScript, React &amp; Node.js",
+    maya_p1_2: "• Cursos, ofertas &amp; matrículas",
+    maya_p1_3: "• Catálogo público",
+    maya_p1_4: "• Personalização por tenant",
+    maya_p2_title: "Integrações",
+    maya_p2_1: "• Sincronização com Moodle",
+    maya_p2_2: "• Importação/exportação em lote",
+    maya_p2_3: "• Consistência entre sistemas",
+    maya_p2_4: "• Rastreabilidade ponta a ponta",
+    maya_p3_title: "Operação &amp; Dados",
+    maya_p3_1: "• Controle de presença (QR Code)",
+    maya_p3_2: "• Gestão de espaços &amp; tarefas",
+    maya_p3_3: "• Relatórios &amp; indicadores",
+    maya_p3_4: "• Certificação automatizada",
+    maya_p4_title: "Qualidade",
+    maya_p4_1: "• Arquitetura multi-tenant",
+    maya_p4_2: "• Autenticação &amp; RBAC",
+    maya_p4_3: "• Testes automatizados",
+    maya_p4_4: "• Documentação técnica",
+    maya_c1_title: "Escala Multi-Tenant no Setor Público",
+    maya_c1_desc:
+      "Atender múltiplas secretarias, equipes e instituições na mesma base exige isolamento rigoroso de dados, controle fino de permissões e personalização visual por organização — sem sacrificar a manutenibilidade do código compartilhado.",
+    maya_c2_title: "Dados que Orientam Decisão",
+    maya_c2_desc:
+      "Como destacado no lançamento oficial, o princípio da MAYA é transformar cada ação operacional em evidência: integrações com Moodle, presença por QR Code e rotinas em lote alimentam relatórios e análises assistidas por IA para apoiar gestores educacionais.",
 
     // --- PAGE: BLOOM ---
     bloom_badge: "FRONTEND DE ALTA PERFORMANCE",
@@ -395,34 +440,38 @@ const translations = {
 
     // --- HERO (HOME) ---
     hero_availability: "Available for new projects",
-    hero_role: "Frontend Engineer &amp; UX Architect",
+    hero_role: "Frontend &amp; Full-Stack Engineer · UX Architect",
     hero_desc:
-      "Frontend Engineer who transforms complex interfaces into fluid experiences — with React, TypeScript, and a product mindset. From full-stack monorepos to high-performance ESG systems.",
-    badge_years: "years Frontend",
+      "Software Engineer who transforms complex interfaces into fluid experiences — with React, TypeScript, and Node.js. From AI-driven multi-tenant educational platforms to high-performance ESG systems.",
+    badge_years: "years in Engineering",
     badge_projects: "shipped projects",
     hero_btn_projects: "View Projects",
+    hero_btn_cv: "Download CV",
 
     // --- ABOUT (HOME) ---
     about_title: "The Missing Link Between Design and Code",
     about_p1:
       'My journey did not start in frontend, but in the "guts" of technology. As a Network Technician, I learned the importance of solid infrastructure and fast troubleshooting — giving me a rare analytical edge in software engineering.',
     about_p2:
-      'However, I realized robust systems fail if they are not usable. I dove into UX Design to understand the human factor. Today, as a <strong>Frontend Engineer &amp; UX Architect</strong>, I do not merely "translate" Figma files into React.',
+      'However, I realized robust systems fail if they are not usable. I dove into UX Design to understand the human factor. Today, as a <strong>Frontend &amp; Full-Stack Engineer</strong>, I do not merely "translate" Figma files into React.',
     about_p3:
-      "I architect interfaces that honor design intent (pixel-perfect) while keeping code clean, testable, and accessible. From <em>Bloom by IMPACT</em> to personal products, my focus is building software that scales technically and delights visually.",
+      "I architect interfaces and systems that honor design intent while scaling cleanly with testable, accessible code — from <em>MAYA LMS</em> and <em>Bloom by IMPACT</em> to open-source products.",
 
     // --- PROJECTS CARDS (HOME) ---
     projects_title: 'Featured Projects <span class="text-emerald-400">.</span>',
+    maya_desc:
+      "AI- and data-driven multi-tenant educational platform by Fundação Vanzolini, launched at Google São Paulo. Full-stack engineering with TypeScript, React, and Node.js including Moodle integrations and QR attendance.",
     bloom_desc:
-      "SaaS platform for ESG compliance aligned with UN SDGs. Architected high-performance interfaces and dashboards with custom virtualization for large DOM trees.",
+      "SaaS platform for ESG compliance aligned with the UN 17 SDGs. Architected high-performance dashboards with custom virtualization for 25,000+ DOM nodes running smoothly at 60 FPS.",
     naquadra_desc:
-      "Brazilian NBA tracking platform built as a monorepo (Next.js 16 + NestJS 11). Live scores, play-by-play, standings, and educational UX powered by shared workspace types.",
+      "Brazilian NBA monorepo platform (Next.js 16 + NestJS 11): 13 API modules, PostgreSQL + MongoDB, shared @naquadra/types contracts, and adaptive TTL caching (15s live / 7d final).",
     nuuvallace_desc:
-      "Digital game marketplace inspired by Nuuvem, built with React 19, Vite, Tailwind v4, and Zustand. Features debounced search, multi-criteria filters, wishlist, persisted cart, and Vitest tests.",
+      "Digital game store inspired by Nuuvem (React 19, Vite 8, Tailwind v4, Zustand). 39-game catalog, debounced search, combinable filters, persisted cart, and 17 automated Vitest tests.",
     ondafinance_desc:
-      "Simulated digital banking app built as a technical challenge: balance &amp; statement dashboard, Zod-validated transfers, TanStack Query, network-level MSW mocking, and automated tests.",
+      "Simulated digital banking app: balance &amp; statement dashboard, 3-state transfers with React Hook Form + Zod, TanStack Query, network-level MSW mocking, and Vitest integration tests.",
     btn_view_case: "View Case",
     btn_view_site: "Visit Site",
+    btn_view_press: "Press Release",
     btn_view_live: "Live Demo",
     btn_view_code: "View Code",
 
@@ -431,24 +480,25 @@ const translations = {
     vanzolini_period: "Aug 2026 - Present",
     vanzolini_badge: "Full-Stack &amp; AI · Mid-Level (Contract)",
     vanzolini_role: "Artificial Intelligence &amp; Full-Stack Engineer (Mid-Level)",
-    vanzolini_sub: "Project: Maya LMS (Multi-Tenant Educational Platform)",
+    vanzolini_sub: "Project: MAYA LMS — Multi-Tenant Educational Platform (AI &amp; Data)",
     vanzolini_li1:
       "<strong>End-to-End Full-Stack Development</strong> with TypeScript, React, and Node.js — courses, offerings, enrollments, public catalog, and per-organization visual theming.",
     vanzolini_li2:
       "<strong>Integrations &amp; Data:</strong> Moodle integrations and batch import/export routines ensuring cross-system data consistency.",
     vanzolini_li3:
-      "<strong>Operational Tooling:</strong> QR Code attendance tracking, space management, task workflows, and reporting/KPI dashboards.",
+      "<strong>Operational Tooling &amp; AI:</strong> QR Code attendance tracking, space management, task workflows, and AI- and data-driven KPI reporting for public education networks.",
     vanzolini_li4:
-      "<strong>Multi-Tenant Architecture &amp; Quality:</strong> evolving authentication, access control, multi-tenant architecture, automated tests, and technical documentation.",
+      "<strong>Multi-Tenant Architecture &amp; Quality:</strong> evolving authentication, RBAC access control, automated tests, and technical documentation.",
+    vanzolini_press: "Read official Fundação Vanzolini article on MAYA's launch at Google SP",
     devmagic_period: "Jan 2023 - Aug 2026",
     devmagic_role: "Frontend Engineer",
-    devmagic_sub: "Project: Bloom by IMPACT (ESG SaaS)",
+    devmagic_sub: "Project: Bloom by IMPACT (ESG SaaS · UN 17 SDGs)",
     devmagic_li1:
-      "<strong>Engineered</strong> complex high-performance dashboards using React, TypeScript, MUI, and Styled Components.",
+      "<strong>Virtualization &amp; Performance:</strong> analytical dashboards in React, TypeScript, MUI, and Styled Components handling <strong>25,000+ DOM nodes at 60 FPS</strong>.",
     devmagic_li2:
-      "Architected and implemented the <strong>Design System</strong> in code, delivering a reusable component library.",
+      "Architected and scaled the internal <strong>Design System</strong> in code, standardizing reusable components across modules.",
     devmagic_li3:
-      "Ensured software reliability through <strong>automated tests</strong> (Jest/Cypress) and thorough Code Reviews.",
+      "Ensured production reliability through <strong>automated tests</strong> (Jest/Cypress), SOLID principles, and Code Reviews in Agile cycles.",
     settaport_period: "Jan 2021 - Dec 2022",
     settaport_badge: "Infrastructure",
     settaport_role: "Support &amp; Infrastructure",
@@ -467,6 +517,46 @@ const translations = {
     footer_desc:
       "I'm ready to elevate your product with clean code and user-centered design.",
     footer_linkedin: "Connect on LinkedIn",
+
+    // --- PAGE: MAYA LMS ---
+    maya_badge: "MULTI-TENANT EDTECH · AI &amp; DATA",
+    maya_hero_desc:
+      "AI- and data-driven multi-tenant educational platform by Fundação Vanzolini — engineered to scale teacher training, academic management, and automated certification across public education networks.",
+    maya_btn_press: "Read Official Press Release (Vanzolini)",
+    maya_nda:
+      "Note: Private details and internal screens are confidential; this case study uses solely public information published by Fundação Vanzolini.",
+    maya_context_title: "The MAYA Ecosystem",
+    maya_context_p1:
+      'Officially unveiled by <strong class="text-white">Fundação Vanzolini</strong> at <strong class="text-white">Google São Paulo HQ</strong> (March 2026), <strong class="text-white">MAYA</strong> integrates continuous teacher training, academic management, and data intelligence into a single platform for public school networks and institutions.',
+    maya_context_p2:
+      "Engineered for Brazil's public education scale, the platform unifies content production, course offerings, enrollments, consolidated schedules, automatic certification, and AI-assisted data analytics — backed by an auto-scalable multi-tenant architecture for concurrent traffic.",
+    maya_pillars_title: 'Engineering <span class="text-teal-400">Pillars</span>',
+    maya_p1_title: "Full-Stack",
+    maya_p1_1: "• TypeScript, React &amp; Node.js",
+    maya_p1_2: "• Courses, offerings &amp; enrollments",
+    maya_p1_3: "• Public catalog",
+    maya_p1_4: "• Per-tenant visual theming",
+    maya_p2_title: "Integrations",
+    maya_p2_1: "• Moodle synchronization",
+    maya_p2_2: "• Batch import/export pipelines",
+    maya_p2_3: "• Cross-system data consistency",
+    maya_p2_4: "• End-to-end traceability",
+    maya_p3_title: "Operations &amp; Data",
+    maya_p3_1: "• QR Code attendance tracking",
+    maya_p3_2: "• Space &amp; task management",
+    maya_p3_3: "• Reports &amp; KPI indicators",
+    maya_p3_4: "• Automated certification",
+    maya_p4_title: "Quality",
+    maya_p4_1: "• Multi-tenant architecture",
+    maya_p4_2: "• Authentication &amp; RBAC",
+    maya_p4_3: "• Automated testing",
+    maya_p4_4: "• Technical documentation",
+    maya_c1_title: "Multi-Tenant Scale in Public Education",
+    maya_c1_desc:
+      "Serving multiple municipal education departments, teams, and institutions on a shared codebase requires strict tenant isolation, fine-grained RBAC permissions, and per-organization branding without compromising maintainability.",
+    maya_c2_title: "Data-Driven Decision Making",
+    maya_c2_desc:
+      "As highlighted at the official launch, MAYA turns every operational event into actionable evidence: Moodle integrations, QR attendance check-ins, and batch pipelines feed KPI reports and AI-assisted insights for educational leaders.",
 
     // --- PAGE: BLOOM ---
     bloom_badge: "HIGH PERFORMANCE FRONTEND",
@@ -667,6 +757,15 @@ function syncLangControls(lang) {
   const langLabelMobile = document.getElementById("current-lang-mobile");
   if (langLabel) langLabel.textContent = labelText;
   if (langLabelMobile) langLabelMobile.textContent = labelText;
+
+  // Sincroniza links de download do CV conforme o idioma ativo
+  const cvFile =
+    lang === "pt" ? "Wallace-Santos-CV-PT.pdf" : "Wallace-Santos-CV-EN.pdf";
+  document.querySelectorAll("[data-cv-link]").forEach((link) => {
+    const basePath = link.getAttribute("data-cv-base") || "assets/cv/";
+    link.setAttribute("href", `${basePath}${cvFile}`);
+    link.setAttribute("download", cvFile);
+  });
 
   document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
     const isActive = btn.getAttribute("data-lang-btn") === lang;

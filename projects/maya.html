@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MAYA LMS (Fundação Vanzolini) | Case Study — Wallace Santos</title>
+    <meta
+      name="description"
+      content="Case study público do MAYA LMS — plataforma educacional multi-tenant orientada por Inteligência Artificial e dados da Fundação Vanzolini."
+    />
+
+    <meta
+      property="og:title"
+      content="MAYA LMS (Fundação Vanzolini) | Case Study — Wallace Santos"
+    />
+    <meta
+      property="og:description"
+      content="Engenharia Full-Stack &amp; Multi-Tenant na plataforma educacional MAYA LMS da Fundação Vanzolini, apresentada na sede da Google em São Paulo."
+    />
+    <meta
+      property="og:image"
+      content="https://wally179.github.io/Portfolio/assets/images/cover.jpg"
+    />
+    <meta
+      property="og:url"
+      content="https://wally179.github.io/Portfolio/projects/maya.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="canonical"
+      href="https://wally179.github.io/Portfolio/projects/maya.html"
+    />
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/tailwind.min.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body
+    class="antialiased bg-slate-950 text-slate-300 selection:bg-teal-500 selection:text-slate-950"
+  >
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_content">
+      Pular para o conteúdo
+    </a>
+
+    <!-- NAV -->
+    <nav
+      class="fixed top-6 left-0 right-0 z-50 w-11/12 max-w-5xl mx-auto"
+      aria-label="Navegação do Case Study"
+    >
+      <div
+        class="glass-panel rounded-full px-6 py-3 flex justify-between items-center bg-slate-900/80 backdrop-blur-md border border-white/10 shadow-lg"
+      >
+        <a
+          href="../index.html"
+          class="font-display font-bold text-xl text-white hover:opacity-90 transition-opacity"
+          aria-label="Voltar para a página inicial"
+          >MAYA<span class="text-teal-400"> LMS</span><span class="text-teal-400">.</span></a
+        >
+        <div class="flex items-center gap-6">
+          <div class="flex gap-2" role="group" aria-label="Idioma">
+            <button
+              type="button"
+              data-lang-btn="pt"
+              aria-pressed="true"
+              onclick="changeLanguage('pt')"
+              class="p-0.5 rounded transition-all hover:scale-110"
+              title="Português"
+              aria-label="Português"
+            >
+              <img
+                src="https://flagcdn.com/w40/br.png"
+                alt="PT"
+                width="24"
+                height="17"
+                class="w-6 h-auto rounded shadow-sm"
+              />
+            </button>
+            <button
+              type="button"
+              data-lang-btn="en"
+              aria-pressed="false"
+              onclick="changeLanguage('en')"
+              class="p-0.5 rounded transition-all opacity-50 grayscale hover:opacity-100 hover:grayscale-0 hover:scale-110"
+              title="English"
+              aria-label="English"
+            >
+              <img
+                src="https://flagcdn.com/w40/us.png"
+                alt="EN"
+                width="24"
+                height="13"
+                class="w-6 h-auto rounded shadow-sm"
+              />
+            </button>
+          </div>
+          <a
+            href="../index.html#projects"
+            class="text-sm font-medium text-slate-200 hover:text-teal-400 transition-colors flex items-center gap-2 group border-l border-white/15 pl-6"
+          >
+            <i
+              class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"
+              aria-hidden="true"
+            ></i>
+            <span data-i18n="project_back">Voltar</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="pt-40 pb-20 px-6 relative overflow-hidden">
+      <div
+        class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-teal-500/10 rounded-full blur-[120px] -z-10"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-emerald-500/5 rounded-full blur-[100px] -z-10"
+        aria-hidden="true"
+      ></div>
+
+      <div class="max-w-4xl mx-auto text-center space-y-6">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-400 text-xs font-mono"
+        >
+          <span
+            class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"
+            aria-hidden="true"
+          ></span>
+          <span data-i18n="maya_badge">EDTECH MULTI-TENANT · IA &amp; DADOS</span>
+        </div>
+
+        <h1
+          class="font-display text-4xl md:text-6xl font-bold text-white tracking-tight mb-4"
+        >
+          MAYA <span class="text-teal-400">LMS</span>
+        </h1>
+
+        <p
+          class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed"
+          data-i18n="maya_hero_desc"
+        >
+          Plataforma educacional multi-tenant orientada por Inteligência
+          Artificial e governança de dados da Fundação Vanzolini — projetada
+          para escalar formação docente, gestão acadêmica e certificação em
+          redes públicas de ensino e instituições.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3 pt-4">
+          <span
+            class="px-3 py-1 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-blue-400"
+            ><i class="fab fa-react mr-1" aria-hidden="true"></i>React +
+            TypeScript</span
+          >
+          <span
+            class="px-3 py-1 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-green-400"
+            ><i class="fab fa-node-js mr-1" aria-hidden="true"></i>Node.js</span
+          >
+          <span
+            class="px-3 py-1 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-teal-400"
+            ><i class="fas fa-sitemap mr-1" aria-hidden="true"></i
+            >Multi-Tenant</span
+          >
+          <span
+            class="px-3 py-1 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-amber-400"
+            ><i class="fas fa-plug mr-1" aria-hidden="true"></i>Moodle
+            Integration</span
+          >
+          <span
+            class="px-3 py-1 bg-slate-900 border border-slate-700 rounded text-xs font-mono text-purple-400"
+            ><i class="fas fa-brain mr-1" aria-hidden="true"></i>AI &amp;
+            Analytics</span
+          >
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 pt-4">
+          <a
+            href="https://vanzolini.org.br/noticias/educacao-municipal-nova-fase-inteligencia-artificial/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-lg transition-colors shadow-lg shadow-emerald-500/20 gap-2"
+          >
+            <i class="fas fa-newspaper text-sm" aria-hidden="true"></i>
+            <span data-i18n="maya_btn_press">Ver Matéria Oficial (Vanzolini)</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="max-w-5xl mx-auto px-6 pb-24 space-y-24">
+      <!-- ARCHITECTURE DIAGRAM -->
+      <section>
+        <div class="relative group">
+          <div
+            class="absolute -inset-1 bg-gradient-to-r from-teal-500 to-emerald-500 rounded-2xl opacity-20 group-hover:opacity-35 transition duration-1000 blur"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="relative rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900"
+          >
+            <img
+              src="../assets/images/maya-arch.svg"
+              alt="Diagrama conceitual da arquitetura multi-tenant da plataforma MAYA LMS"
+              width="1200"
+              height="750"
+              class="w-full h-auto"
+              decoding="async"
+            />
+          </div>
+        </div>
+        <div
+          class="mt-4 flex items-center justify-center gap-2 text-xs text-slate-400 font-mono text-center"
+        >
+          <i class="fas fa-lock shrink-0" aria-hidden="true"></i>
+          <span data-i18n="maya_nda"
+            >Nota: Detalhes privados e telas internas são confidenciais; este
+            case utiliza apenas informações públicas divulgadas pela Fundação
+            Vanzolini.</span
+          >
+        </div>
+      </section>
+
+      <!-- CONTEXTO PÚBLICO -->
+      <section
+        class="grid md:grid-cols-12 gap-12 border-b border-white/10 pb-16"
+      >
+        <div class="md:col-span-4">
+          <h2
+            class="text-2xl font-bold text-white mb-4"
+            data-i18n="maya_context_title"
+          >
+            O Ecossistema MAYA
+          </h2>
+          <div class="w-12 h-1 bg-teal-400 rounded mb-6"></div>
+        </div>
+        <div class="md:col-span-8 space-y-6 text-slate-300 leading-relaxed">
+          <p data-i18n="maya_context_p1">
+            Apresentada oficialmente pela
+            <strong class="text-white">Fundação Vanzolini</strong> na sede da
+            <strong class="text-white">Google em São Paulo</strong> (março de
+            2026), a plataforma <strong class="text-white">MAYA</strong> foi
+            concebida para integrar formação continuada, gestão acadêmica e
+            inteligência de dados em um único ambiente para redes públicas de
+            ensino e instituições.
+          </p>
+          <p data-i18n="maya_context_p2">
+            Projetada para a realidade do setor público brasileiro, a plataforma
+            unifica produção de conteúdo, oferta de cursos, matrículas, agenda
+            consolidada, certificação automática e análise de dados orientada
+            por IA — com arquitetura multi-tenant preparada para alta
+            escalabilidade e acessos simultâneos.
+          </p>
+        </div>
+      </section>
+
+      <!-- PILARES DA ATUAÇÃO -->
+      <section>
+        <h2
+          class="text-3xl font-display font-bold text-white mb-10 text-center"
+          data-i18n="maya_pillars_title"
+        >
+          Pilares de <span class="text-teal-400">Engenharia</span>
+        </h2>
+
+        <div class="grid md:grid-cols-4 gap-6">
+          <div
+            class="glass-panel p-6 rounded-xl border-t-2 border-t-teal-400 bg-slate-900/50 border-white/10"
+          >
+            <h3 class="text-white font-bold mb-4 text-sm flex items-center gap-2">
+              <i class="fas fa-layer-group text-teal-400" aria-hidden="true"></i>
+              <span data-i18n="maya_p1_title">Full-Stack</span>
+            </h3>
+            <ul class="space-y-2 text-xs text-slate-300">
+              <li data-i18n="maya_p1_1">• TypeScript, React &amp; Node.js</li>
+              <li data-i18n="maya_p1_2">• Cursos, ofertas &amp; matrículas</li>
+              <li data-i18n="maya_p1_3">• Catálogo público</li>
+              <li data-i18n="maya_p1_4">• Personalização por tenant</li>
+            </ul>
+          </div>
+
+          <div
+            class="glass-panel p-6 rounded-xl border-t-2 border-t-amber-400 bg-slate-900/50 border-white/10"
+          >
+            <h3 class="text-white font-bold mb-4 text-sm flex items-center gap-2">
+              <i class="fas fa-plug text-amber-400" aria-hidden="true"></i>
+              <span data-i18n="maya_p2_title">Integrações</span>
+            </h3>
+            <ul class="space-y-2 text-xs text-slate-300">
+              <li data-i18n="maya_p2_1">• Sincronização com Moodle</li>
+              <li data-i18n="maya_p2_2">• Importação/exportação em lote</li>
+              <li data-i18n="maya_p2_3">• Consistência entre sistemas</li>
+              <li data-i18n="maya_p2_4">• Rastreabilidade ponta a ponta</li>
+            </ul>
+          </div>
+
+          <div
+            class="glass-panel p-6 rounded-xl border-t-2 border-t-blue-400 bg-slate-900/50 border-white/10"
+          >
+            <h3 class="text-white font-bold mb-4 text-sm flex items-center gap-2">
+              <i class="fas fa-qrcode text-blue-400" aria-hidden="true"></i>
+              <span data-i18n="maya_p3_title">Operação &amp; Dados</span>
+            </h3>
+            <ul class="space-y-2 text-xs text-slate-300">
+              <li data-i18n="maya_p3_1">• Controle de presença (QR Code)</li>
+              <li data-i18n="maya_p3_2">• Gestão de espaços &amp; tarefas</li>
+              <li data-i18n="maya_p3_3">• Relatórios &amp; indicadores</li>
+              <li data-i18n="maya_p3_4">• Certificação automatizada</li>
+            </ul>
+          </div>
+
+          <div
+            class="glass-panel p-6 rounded-xl border-t-2 border-t-emerald-400 bg-slate-900/50 border-white/10"
+          >
+            <h3 class="text-white font-bold mb-4 text-sm flex items-center gap-2">
+              <i class="fas fa-shield-alt text-emerald-400" aria-hidden="true"></i>
+              <span data-i18n="maya_p4_title">Qualidade</span>
+            </h3>
+            <ul class="space-y-2 text-xs text-slate-300">
+              <li data-i18n="maya_p4_1">• Arquitetura multi-tenant</li>
+              <li data-i18n="maya_p4_2">• Autenticação &amp; RBAC</li>
+              <li data-i18n="maya_p4_3">• Testes automatizados</li>
+              <li data-i18n="maya_p4_4">• Documentação técnica</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- DESAFIO & IMPACTO -->
+      <section class="grid md:grid-cols-2 gap-12">
+        <div class="space-y-6">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <span
+              class="w-8 h-8 rounded bg-teal-500/10 flex items-center justify-center text-teal-400 text-sm"
+              aria-hidden="true"
+              ><i class="fas fa-building"></i
+            ></span>
+            <span data-i18n="maya_c1_title">Escala Multi-Tenant no Setor Público</span>
+          </h2>
+          <p class="text-slate-300 leading-relaxed" data-i18n="maya_c1_desc">
+            Atender múltiplas secretarias, equipes e instituições na mesma base
+            exige isolamento rigoroso de dados, controle fino de permissões e
+            personalização visual por organização — sem sacrificar a
+            manutenibilidade do código compartilhado.
+          </p>
+        </div>
+        <div class="space-y-6">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <span
+              class="w-8 h-8 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-sm"
+              aria-hidden="true"
+              ><i class="fas fa-chart-line"></i
+            ></span>
+            <span data-i18n="maya_c2_title">Dados que Orientam Decisão</span>
+          </h2>
+          <p class="text-slate-300 leading-relaxed" data-i18n="maya_c2_desc">
+            Como destacado no lançamento oficial, o princípio da MAYA é
+            transformar cada ação operacional em evidência: integrações com
+            Moodle, presença por QR Code e rotinas em lote alimentam relatórios
+            e análises assistidas por IA para apoiar gestores educacionais.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="py-12 border-t border-white/10 text-center">
+      <a
+        href="../index.html#projects"
+        class="inline-flex items-center gap-2 text-slate-300 hover:text-teal-400 transition-colors group"
+      >
+        <i
+          class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"
+          aria-hidden="true"
+        ></i>
+        <span data-i18n="project_back_projects">Voltar para Projetos</span>
+      </a>
+      <p class="text-slate-400 text-sm mt-4">
+        &copy; <span id="year">2026</span> Wallace Santos.
+      </p>
+    </footer>
+
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

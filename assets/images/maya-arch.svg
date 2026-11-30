@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Diagrama de arquitetura pública da plataforma MAYA LMS">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#06281e"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="980" cy="140" r="220" fill="#10b981" opacity="0.09"/>
+  <circle cx="190" cy="620" r="240" fill="#38bdf8" opacity="0.07"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#334155" stroke-opacity="0.22" stroke-width="1">
+    <line x1="0" y1="150" x2="1200" y2="150"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="0" y1="450" x2="1200" y2="450"/>
+    <line x1="0" y1="600" x2="1200" y2="600"/>
+    <line x1="240" y1="0" x2="240" y2="750"/>
+    <line x1="480" y1="0" x2="480" y2="750"/>
+    <line x1="720" y1="0" x2="720" y2="750"/>
+    <line x1="960" y1="0" x2="960" y2="750"/>
+  </g>
+
+  <!-- Header bar -->
+  <rect x="48" y="40" width="1104" height="76" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <circle cx="84" cy="78" r="8" fill="#10b981"/>
+  <text x="108" y="74" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700">MAYA LMS — Multi-Tenant Architecture</text>
+  <text x="108" y="98" fill="#94a3b8" font-family="monospace" font-size="13">Fundação Vanzolini · Public Architecture Overview</text>
+  <rect x="928" y="58" width="200" height="38" rx="19" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.45"/>
+  <text x="1028" y="82" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="13" font-weight="700">AI &amp; DATA DRIVEN</text>
+
+  <!-- Layer 1: Multi-Tenant Organizations -->
+  <text x="56" y="156" fill="#64748b" font-family="monospace" font-size="13" font-weight="700">01 // MULTI-TENANT FRONTEND (REACT + TYPESCRIPT)</text>
+
+  <g>
+    <rect x="48" y="174" width="344" height="122" rx="14" fill="url(#cardBg)" stroke="#34d399" stroke-opacity="0.4" stroke-width="1.5"/>
+    <text x="72" y="208" fill="#34d399" font-family="monospace" font-size="13" font-weight="700">TENANT A · PUBLIC NETWORK</text>
+    <text x="72" y="236" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600">Catálogo &amp; Matrículas</text>
+    <text x="72" y="262" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="13">Personalização visual · Ofertas · Agenda</text>
+    <text x="72" y="282" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="13">Certificação automática &amp; rastreável</text>
+  </g>
+
+  <g>
+    <rect x="428" y="174" width="344" height="122" rx="14" fill="url(#cardBg)" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
+    <text x="452" y="208" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="700">TENANT B · INSTITUTIONS</text>
+    <text x="452" y="236" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600">Operações &amp; Presença</text>
+    <text x="452" y="262" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="13">Check-in via QR Code · Gestão de espaços</text>
+    <text x="452" y="282" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="13">Fluxo de tarefas &amp; governança RBAC</text>
+  </g>
+
+  <g>
+    <rect x="808" y="174" width="344" height="122" rx="14" fill="url(#cardBg)" stroke="#a78bfa" stroke-opacity="0.4" stroke-width="1.5"/>
+    <text x="832" y="208" fill="#a78bfa" font-family="monospace" font-size="13" font-weight="700">TENANT N · MANAGEMENT</text>
+    <text x="832" y="236" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600">Inteligência &amp; Indicadores</text>
+    <text x="832" y="262" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="13">Análise orientada por IA &amp; evidências</text>
+    <text x="832" y="282" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="13">Relatórios consolidados em escala</text>
+  </g>
+
+  <!-- Connector arrows down -->
+  <g stroke="#34d399" stroke-width="2" stroke-dasharray="5 5" opacity="0.7">
+    <line x1="220" y1="296" x2="220" y2="364"/>
+    <line x1="600" y1="296" x2="600" y2="364"/>
+    <line x1="980" y1="296" x2="980" y2="364"/>
+  </g>
+
+  <!-- Layer 2: Core Platform API -->
+  <rect x="48" y="364" width="1104" height="132" rx="16" fill="#0f172a" stroke="url(#emeraldGrad)" stroke-width="2"/>
+  <text x="76" y="400" fill="#34d399" font-family="monospace" font-size="13" font-weight="700">02 // CORE PLATFORM API (NODE.JS + TYPESCRIPT)</text>
+  <text x="76" y="432" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700">Auth &amp; RBAC · Tenant Isolation · Courses &amp; Enrollments · Batch ETL · Automated Tests</text>
+
+  <g font-family="monospace" font-size="12">
+    <rect x="76" y="450" width="180" height="28" rx="6" fill="#1e293b"/>
+    <text x="166" y="469" text-anchor="middle" fill="#cbd5e1">Multi-Tenant Auth</text>
+    <rect x="272" y="450" width="190" height="28" rx="6" fill="#1e293b"/>
+    <text x="367" y="469" text-anchor="middle" fill="#cbd5e1">Batch Import/Export</text>
+    <rect x="478" y="450" width="175" height="28" rx="6" fill="#1e293b"/>
+    <text x="565" y="469" text-anchor="middle" fill="#cbd5e1">QR Code Attendance</text>
+    <rect x="669" y="450" width="185" height="28" rx="6" fill="#1e293b"/>
+    <text x="761" y="469" text-anchor="middle" fill="#cbd5e1">Auto-Scalable Core</text>
+    <rect x="870" y="450" width="254" height="28" rx="6" fill="#10b981" fill-opacity="0.18"/>
+    <text x="997" y="469" text-anchor="middle" fill="#34d399">Competency &amp; KPI Engine</text>
+  </g>
+
+  <!-- Connector arrows down -->
+  <g stroke="#64748b" stroke-width="2" stroke-dasharray="5 5">
+    <line x1="280" y1="496" x2="280" y2="554"/>
+    <line x1="600" y1="496" x2="600" y2="554"/>
+    <line x1="920" y1="496" x2="920" y2="554"/>
+  </g>
+
+  <!-- Layer 3: Integrations & Data -->
+  <text x="56" y="544" fill="#64748b" font-family="monospace" font-size="13" font-weight="700">03 // INTEGRATIONS, PERSISTENCE &amp; ANALYTICS</text>
+
+  <rect x="48" y="558" width="344" height="118" rx="14" fill="url(#cardBg)" stroke="#f59e0b" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="72" y="592" fill="#fbbf24" font-family="monospace" font-size="13" font-weight="700">LMS INTEGRATION</text>
+  <text x="72" y="620" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600">Moodle Sync &amp; Batch Jobs</text>
+  <text x="72" y="646" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="13">Consistência bidirecional de turmas e dados</text>
+
+  <rect x="428" y="558" width="344" height="118" rx="14" fill="url(#cardBg)" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="452" y="592" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="700">DATA GOVERNANCE</text>
+  <text x="452" y="620" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600">Relational DB &amp; Audit</text>
+  <text x="452" y="646" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="13">Rastreabilidade de jornadas e certificações</text>
+
+  <rect x="808" y="558" width="344" height="118" rx="14" fill="url(#cardBg)" stroke="#34d399" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="832" y="592" fill="#34d399" font-family="monospace" font-size="13" font-weight="700">AI &amp; INSIGHTS</text>
+  <text x="832" y="620" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600">Pattern Analysis &amp; KPIs</text>
+  <text x="832" y="646" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="13">Recomendações personalizadas para redes</text>
+
+  <!-- Footer caption -->
+  <text x="600" y="718" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="12">Diagrama conceitual baseado exclusivamente em informações públicas da Fundação Vanzolini (Mar/2026)</text>
+</svg>

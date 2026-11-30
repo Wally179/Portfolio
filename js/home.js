@@ -117,7 +117,7 @@ setTimeout(runTerminal, 600);
 /* =========================================
    STICKY SCROLL PROJECTS (Desktop) & STACKED CARDS (Mobile)
    ========================================= */
-const projectIds = ["bloom", "naquadra", "nuuvallace", "ondafinance"];
+const projectIds = ["maya", "bloom", "naquadra", "nuuvallace", "ondafinance"];
 const desktopMediaQuery = window.matchMedia("(min-width: 768px)");
 let lastActiveIndex = -1;
 
@@ -218,10 +218,12 @@ function handleProjectScroll() {
     progressBar.style.width = `${progress * 100}%`;
   }
 
+  // 5 projetos: 0-0.2, 0.2-0.4, 0.4-0.6, 0.6-0.8, 0.8-1.0
   let activeIndex = 0;
-  if (progress > 0.75) activeIndex = 3;
-  else if (progress > 0.5) activeIndex = 2;
-  else if (progress > 0.25) activeIndex = 1;
+  if (progress > 0.8) activeIndex = 4;
+  else if (progress > 0.6) activeIndex = 3;
+  else if (progress > 0.4) activeIndex = 2;
+  else if (progress > 0.2) activeIndex = 1;
 
   updateProjectUI(activeIndex);
 }
@@ -245,7 +247,7 @@ function scrollToProject(index) {
 
   const trackTopAbsolute = track.getBoundingClientRect().top + window.scrollY;
   const scrollableHeight = track.offsetHeight - window.innerHeight;
-  const safePoints = [0.1, 0.35, 0.6, 0.85];
+  const safePoints = [0.08, 0.28, 0.48, 0.68, 0.88];
   const targetScroll = trackTopAbsolute + scrollableHeight * safePoints[index];
 
   window.scrollTo({
