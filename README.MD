@@ -50,10 +50,10 @@ Aqui demonstro domínio de **DOM**, acessibilidade **WCAG AA** (landmarks, naveg
 
 ## 🛠️ Funcionalidades Implementadas
 
-- **🌐 Internacionalização (i18n) Completa:** Sistema próprio de tradução (PT/EN) em todas as páginas e case studies, com persistência em `localStorage` e suporte mobile.
+- **🌐 Internacionalização (i18n) Unificada:** Sistema próprio de tradução (PT/EN) com seletor unificado em todas as páginas e case studies, download dinâmico do CV no idioma ativo e persistência em `localStorage`.
 - **💻 Terminal Interativo:** Animação que simula um ambiente de desenvolvimento rodando testes e builds, respeitando `prefers-reduced-motion`.
 - **🎨 Tailwind CSS Pré-compilado:** Bundle CSS estático minificado sem compilação em runtime no navegador.
-- **✨ Micro-interações & Acessibilidade:** Efeito de "Mouse Shine" via `translate3d` (GPU), vitrine interativa de projetos com suporte a teclado e cards responsivos no mobile.
+- **✨ UX & Acessibilidade:** Vitrine de projetos sob controle do usuário (abas, botões Anterior/Próximo, setas do teclado e cards no mobile), ScrollSpy na navbar via `IntersectionObserver`, navegação contínua entre case studies e botão de copiar e-mail com 1 clique.
 
 ## 🚀 Como Rodar Localmente
 
@@ -114,10 +114,10 @@ Here I demonstrate mastery of the **DOM**, **WCAG AA** accessibility (landmarks,
 
 ## 🛠️ Implemented Features
 
-- **🌐 Full Custom Internationalization (i18n):** Complete PT/EN translation across the home page and all case studies, persisted in `localStorage` with full mobile support.
+- **🌐 Unified Custom Internationalization (i18n):** Complete PT/EN translation with a unified toggle across the home page and all case studies, dynamic CV download in the active language, and `localStorage` persistence.
 - **💻 Interactive Terminal:** Simulated dev environment running tests and builds, respecting `prefers-reduced-motion`.
 - **🎨 Precompiled Tailwind CSS:** Minified static stylesheet with zero client-side CSS runtime compilation.
-- **✨ Micro-interactions & Accessibility:** GPU-composited `translate3d` Mouse Shine effect, keyboard-accessible project showcase, and responsive mobile cards.
+- **✨ UX & Accessibility:** User-controlled project showcase (tabs, Previous/Next buttons, keyboard arrows, and responsive mobile cards), `IntersectionObserver` navbar ScrollSpy, continuous next-case navigation, and one-click email copy.
 
 ## 🚀 How to Run Locally
 

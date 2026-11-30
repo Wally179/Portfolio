@@ -1,62 +1,12 @@
-/* =========================================
-   1. MOUSE SHINE EFFECT (GPU-accelerated, desktop fine pointer only)
-   ========================================= */
-const shine = document.getElementById("mouse-shine");
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
-const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
-
-if (shine && hasFinePointer && !prefersReducedMotion) {
-  let pointerX = -9999;
-  let pointerY = -9999;
-  let rafScheduled = false;
-
-  document.addEventListener(
-    "mousemove",
-    (e) => {
-      pointerX = e.clientX;
-      pointerY = e.clientY;
-      if (!rafScheduled) {
-        rafScheduled = true;
-        requestAnimationFrame(() => {
-          shine.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0)`;
-          rafScheduled = false;
-        });
-      }
-    },
-    { passive: true }
-  );
-}
 
 /* =========================================
-   2. NAVBAR & MOBILE MENU (Lógica de navegação)
+   1. MOBILE MENU (Lógica de navegação)
    ========================================= */
-const navbar = document.getElementById("navbar");
 const mobileMenuBtn = document.getElementById("mobile-menu-btn");
 const mobileMenu = document.getElementById("mobile-menu");
-
-if (navbar) {
-  let isCompact = false;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (mobileMenu && !mobileMenu.classList.contains("hidden")) return;
-      const shouldCompact = window.scrollY > 50;
-      if (shouldCompact === isCompact) return;
-      isCompact = shouldCompact;
-
-      if (shouldCompact) {
-        navbar.classList.remove("max-w-5xl");
-        navbar.classList.add("max-w-3xl");
-      } else {
-        navbar.classList.add("max-w-5xl");
-        navbar.classList.remove("max-w-3xl");
-      }
-    },
-    { passive: true }
-  );
-}
 
 function setMobileMenuOpen(isOpen) {
   if (!mobileMenu || !mobileMenuBtn) return;
@@ -69,11 +19,6 @@ function setMobileMenuOpen(isOpen) {
   if (icon) {
     icon.classList.toggle("fa-bars", !isOpen);
     icon.classList.toggle("fa-times", isOpen);
-  }
-
-  if (isOpen && navbar) {
-    navbar.classList.add("max-w-5xl");
-    navbar.classList.remove("max-w-3xl");
   }
 }
 
@@ -96,7 +41,7 @@ if (mobileMenuBtn && mobileMenu) {
 }
 
 /* =========================================
-   3. SISTEMA DE TRADUÇÃO (i18n COMPLETO PT/EN)
+   2. SISTEMA DE TRADUÇÃO (i18n COMPLETO PT/EN)
    ========================================= */
 const translations = {
   pt: {
@@ -104,19 +49,19 @@ const translations = {
     skip_to_content: "Pular para o conteúdo",
     project_back: "Voltar",
     project_back_projects: "Voltar para Projetos",
-    scroll_hint: "Role ↓",
+    project_next_label: "Próximo Case",
     footer_rights: "Todos os direitos reservados.",
 
     // --- NAV ---
     nav_about: "Sobre",
     nav_projects: "Projetos",
-    nav_journey: "Jornada",
-    nav_arsenal: "Arsenal",
-    nav_contact: "Contratar",
-    nav_contact_mobile: "Contratar Agora",
+    nav_journey: "Experiência",
+    nav_arsenal: "Stack",
+    nav_contact: "Contato",
+    nav_contact_mobile: "Falar comigo",
 
     // --- HERO (HOME) ---
-    hero_availability: "Disponível para novos projetos",
+    hero_availability: "Aberto a novas oportunidades · SP / Remoto",
     hero_role: "Frontend &amp; Full-Stack Engineer · UX Architect",
     hero_desc:
       "Engenheiro de Software que transforma interfaces complexas em experiências fluidas — com React, TypeScript e Node.js. De plataformas educacionais multi-tenant com IA a sistemas ESG de alta performance.",
@@ -126,13 +71,20 @@ const translations = {
     hero_btn_cv: "Baixar CV",
 
     // --- ABOUT (HOME) ---
-    about_title: "O Elo Perdido entre Design e Código",
+    about_title: "De infraestrutura de redes a interfaces escaláveis",
     about_p1:
-      'Minha jornada não começou no frontend, mas nas "entranhas" da tecnologia. Como técnico de redes, aprendi a importância da infraestrutura sólida e da resolução rápida de problemas. Isso me deu uma vantagem analítica rara no mundo do desenvolvimento.',
+      "Minha trajetória começou na base da tecnologia: como técnico de redes, aprendi a importância de infraestrutura sólida e diagnóstico analítico rápido. Porém, percebi cedo que sistemas robustos falham se não forem claros e utilizáveis.",
     about_p2:
-      'Porém, percebi que sistemas robustos falham se não forem utilizáveis. Mergulhei no UX Design para entender o fator humano. Hoje, como <strong>Frontend &amp; Full-Stack Engineer</strong>, eu não apenas "traduzo" layouts do Figma para React.',
-    about_p3:
-      "Eu arquiteturo interfaces e sistemas que respeitam a intenção do design enquanto escalam tecnicamente com código limpo, testável e acessível — do <em>MAYA LMS</em> e <em>Bloom by IMPACT</em> a projetos open-source.",
+      "Mergulhei em UX Design para unir rigor técnico e fator humano. Hoje, como <strong>Frontend &amp; Full-Stack Engineer</strong>, projeto interfaces e sistemas que respeitam a intenção do design enquanto escalam com código limpo, testável e acessível — do <em>MAYA LMS</em> e <em>Bloom by IMPACT</em> a projetos open-source.",
+    about_pillar_1_title: "UX orientado a clareza",
+    about_pillar_1_desc:
+      "Estados de carregamento, vazio, erro e acessibilidade WCAG AA pensados desde a concepção.",
+    about_pillar_2_title: "Arquitetura sustentável",
+    about_pillar_2_desc:
+      "Tipagem estrita, isolamento de estado e componentes reutilizáveis que facilitam a evolução do time.",
+    about_pillar_3_title: "Entrega ponta a ponta",
+    about_pillar_3_desc:
+      "Do Figma e Design System a APIs Node.js, bancos de dados, integrações e testes automatizados.",
 
     // --- PROJECTS CARDS (HOME) ---
     projects_title: 'Projetos em Destaque <span class="text-emerald-400">.</span>',
@@ -153,7 +105,7 @@ const translations = {
     btn_view_code: "Ver Código",
 
     // --- JOURNEY (HOME) ---
-    journey_title: "Trajetória de Impacto",
+    journey_title: "Experiência",
     vanzolini_period: "Ago 2026 - Atual",
     vanzolini_badge: "Full-Stack &amp; AI · Pleno (PJ)",
     vanzolini_role: "Artificial Intelligence &amp; Full-Stack Engineer (Pleno)",
@@ -185,15 +137,16 @@ const translations = {
       "Resolução analítica de incidentes, base para minha atual facilidade com debugging de código.",
 
     // --- ARSENAL & FOOTER (HOME) ---
-    arsenal_title: "Arsenal Técnico",
+    arsenal_title: "Stack &amp; Especialidades",
     arsenal_front: "Frontend Moderno",
     arsenal_design: "Design &amp; UX",
     arsenal_wcag: "WCAG (Acessibilidade)",
     arsenal_back: "Backend &amp; Qualidade",
-    footer_title: "Vamos construir o futuro?",
-    footer_desc:
-      "Estou pronto para elevar o nível do seu produto com código limpo e design centrado no usuário.",
-    footer_linkedin: "Conectar no LinkedIn",
+    footer_title: "Vamos conversar sobre seu próximo produto?",
+    footer_desc: "Respondo em até 24h por e-mail, LinkedIn ou WhatsApp.",
+    footer_copy_hint: "Clique para copiar o e-mail",
+    footer_linkedin: "LinkedIn",
+    footer_whatsapp: "WhatsApp",
 
     // --- RECOMMENDATIONS (HOME) ---
     rec_badge: '<i class="fab fa-linkedin" aria-hidden="true"></i> Recomendação no LinkedIn',
@@ -438,19 +391,19 @@ const translations = {
     skip_to_content: "Skip to content",
     project_back: "Back",
     project_back_projects: "Back to Projects",
-    scroll_hint: "Scroll ↓",
+    project_next_label: "Next Case Study",
     footer_rights: "All rights reserved.",
 
     // --- NAV ---
     nav_about: "About",
     nav_projects: "Projects",
-    nav_journey: "Journey",
-    nav_arsenal: "Arsenal",
-    nav_contact: "Hire Me",
-    nav_contact_mobile: "Hire Me Now",
+    nav_journey: "Experience",
+    nav_arsenal: "Stack",
+    nav_contact: "Contact",
+    nav_contact_mobile: "Get in touch",
 
     // --- HERO (HOME) ---
-    hero_availability: "Available for new projects",
+    hero_availability: "Open to new opportunities · São Paulo / Remote",
     hero_role: "Frontend &amp; Full-Stack Engineer · UX Architect",
     hero_desc:
       "Software Engineer who transforms complex interfaces into fluid experiences — with React, TypeScript, and Node.js. From AI-driven multi-tenant educational platforms to high-performance ESG systems.",
@@ -460,13 +413,20 @@ const translations = {
     hero_btn_cv: "Download CV",
 
     // --- ABOUT (HOME) ---
-    about_title: "The Missing Link Between Design and Code",
+    about_title: "From network infrastructure to scalable interfaces",
     about_p1:
-      'My journey did not start in frontend, but in the "guts" of technology. As a Network Technician, I learned the importance of solid infrastructure and fast troubleshooting — giving me a rare analytical edge in software engineering.',
+      "My path started at the foundations of tech: as a Network Technician, I learned the value of resilient infrastructure and fast analytical troubleshooting. Early on, though, I realized robust systems fail if people struggle to use them.",
     about_p2:
-      'However, I realized robust systems fail if they are not usable. I dove into UX Design to understand the human factor. Today, as a <strong>Frontend &amp; Full-Stack Engineer</strong>, I do not merely "translate" Figma files into React.',
-    about_p3:
-      "I architect interfaces and systems that honor design intent while scaling cleanly with testable, accessible code — from <em>MAYA LMS</em> and <em>Bloom by IMPACT</em> to open-source products.",
+      "I dove into UX Design to pair engineering rigor with human clarity. Today, as a <strong>Frontend &amp; Full-Stack Engineer</strong>, I craft interfaces and systems that honor design intent while scaling cleanly with testable, accessible code — from <em>MAYA LMS</em> and <em>Bloom by IMPACT</em> to open-source products.",
+    about_pillar_1_title: "Clarity-driven UX",
+    about_pillar_1_desc:
+      "Loading, empty, and error states plus WCAG AA accessibility built in from day one.",
+    about_pillar_2_title: "Maintainable architecture",
+    about_pillar_2_desc:
+      "Strict typing, clear state boundaries, and reusable components built to scale with teams.",
+    about_pillar_3_title: "End-to-end delivery",
+    about_pillar_3_desc:
+      "From Figma and Design Systems to Node.js APIs, databases, integrations, and automated tests.",
 
     // --- PROJECTS CARDS (HOME) ---
     projects_title: 'Featured Projects <span class="text-emerald-400">.</span>',
@@ -487,7 +447,7 @@ const translations = {
     btn_view_code: "View Code",
 
     // --- JOURNEY (HOME) ---
-    journey_title: "Impact Journey",
+    journey_title: "Experience",
     vanzolini_period: "Aug 2026 - Present",
     vanzolini_badge: "Full-Stack &amp; AI · Mid-Level (Contract)",
     vanzolini_role: "Artificial Intelligence &amp; Full-Stack Engineer (Mid-Level)",
@@ -519,15 +479,16 @@ const translations = {
       "Analytical incident troubleshooting that became the foundation for my code debugging workflow.",
 
     // --- ARSENAL & FOOTER (HOME) ---
-    arsenal_title: "Technical Arsenal",
+    arsenal_title: "Core Stack &amp; Craft",
     arsenal_front: "Modern Frontend",
     arsenal_design: "Design &amp; UX",
     arsenal_wcag: "WCAG (Accessibility)",
     arsenal_back: "Backend &amp; Quality",
-    footer_title: "Let's build the future?",
-    footer_desc:
-      "I'm ready to elevate your product with clean code and user-centered design.",
-    footer_linkedin: "Connect on LinkedIn",
+    footer_title: "Let's talk about your next product?",
+    footer_desc: "I usually reply within 24 hours via email, LinkedIn, or WhatsApp.",
+    footer_copy_hint: "Click to copy email",
+    footer_linkedin: "LinkedIn",
+    footer_whatsapp: "WhatsApp",
 
     // --- RECOMMENDATIONS (HOME) ---
     rec_badge: '<i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn Recommendation',
@@ -788,16 +749,6 @@ function syncLangControls(lang) {
     link.setAttribute("href", `${basePath}${cvFile}`);
     link.setAttribute("download", cvFile);
   });
-
-  document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
-    const isActive = btn.getAttribute("data-lang-btn") === lang;
-    btn.setAttribute("aria-pressed", String(isActive));
-    btn.classList.toggle("opacity-100", isActive);
-    btn.classList.toggle("ring-2", isActive);
-    btn.classList.toggle("ring-white/60", isActive);
-    btn.classList.toggle("opacity-50", !isActive);
-    btn.classList.toggle("grayscale", !isActive);
-  });
 }
 
 function updateContent(lang, animate = true) {
@@ -824,11 +775,6 @@ function updateContent(lang, animate = true) {
   currentLang = lang;
 }
 
-window.changeLanguage = function (lang) {
-  if (lang === currentLang) return;
-  updateContent(lang, true);
-};
-
 document.addEventListener("DOMContentLoaded", () => {
   // Atualiza ano do copyright em todas as páginas
   const year = String(new Date().getFullYear());
@@ -849,7 +795,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateContent(initialLang, false);
 
-  // Botões de troca de idioma (Desktop e Mobile na Home)
+  // Botões de troca de idioma unificados (Home e Case Studies)
   ["lang-switch", "lang-switch-mobile"].forEach((id) => {
     const langBtn = document.getElementById(id);
     if (langBtn) {

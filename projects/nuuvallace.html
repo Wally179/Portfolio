@@ -65,46 +65,19 @@
           aria-label="Voltar para a página inicial"
           >Nuuval<span class="text-indigo-400">lace</span><span class="text-indigo-400">.</span></a
         >
-        <div class="flex items-center gap-6">
-          <div class="flex gap-2" role="group" aria-label="Idioma">
-            <button
-              type="button"
-              data-lang-btn="pt"
-              aria-pressed="true"
-              onclick="changeLanguage('pt')"
-              class="p-0.5 rounded transition-all hover:scale-110"
-              title="Português"
-              aria-label="Português"
-            >
-              <img
-                src="https://flagcdn.com/w40/br.png"
-                alt="PT"
-                width="24"
-                height="17"
-                class="w-6 h-auto rounded shadow-sm"
-              />
-            </button>
-            <button
-              type="button"
-              data-lang-btn="en"
-              aria-pressed="false"
-              onclick="changeLanguage('en')"
-              class="p-0.5 rounded transition-all opacity-50 grayscale hover:opacity-100 hover:grayscale-0 hover:scale-110"
-              title="English"
-              aria-label="English"
-            >
-              <img
-                src="https://flagcdn.com/w40/us.png"
-                alt="EN"
-                width="24"
-                height="13"
-                class="w-6 h-auto rounded shadow-sm"
-              />
-            </button>
-          </div>
+        <div class="flex items-center gap-4 sm:gap-5">
+          <button
+            id="lang-switch"
+            type="button"
+            class="px-3 py-1.5 rounded-full border border-white/15 hover:bg-white/10 text-slate-200 transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+            aria-label="Alternar idioma entre Português e Inglês"
+          >
+            <i class="fas fa-globe text-xs" aria-hidden="true"></i>
+            <span id="current-lang" class="font-mono text-xs font-bold">PT</span>
+          </button>
           <a
             href="../index.html#projects"
-            class="text-sm font-medium text-slate-200 hover:text-indigo-400 transition-colors flex items-center gap-2 group border-l border-white/15 pl-6"
+            class="text-sm font-medium text-slate-200 hover:text-indigo-400 transition-colors flex items-center gap-2 group border-l border-white/15 pl-4 sm:pl-5"
           >
             <i
               class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"
@@ -523,18 +496,43 @@
       </section>
     </main>
 
-    <footer class="py-12 border-t border-white/10 text-center">
-      <a
-        href="../index.html#projects"
-        class="inline-flex items-center gap-2 text-slate-300 hover:text-indigo-400 transition-colors group"
+    <footer class="py-12 px-6 border-t border-white/10">
+      <div
+        class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6"
       >
-        <i
-          class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"
-          aria-hidden="true"
-        ></i>
-        <span data-i18n="project_back_projects">Voltar para Projetos</span>
-      </a>
-      <p class="text-slate-400 text-sm mt-4">
+        <a
+          href="../index.html#projects"
+          class="inline-flex items-center gap-2 text-slate-300 hover:text-indigo-400 transition-colors group"
+        >
+          <i
+            class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"
+            aria-hidden="true"
+          ></i>
+          <span data-i18n="project_back_projects">Voltar para Projetos</span>
+        </a>
+
+        <a
+          href="ondafinance.html"
+          class="inline-flex items-center gap-3 px-5 py-3 rounded-xl glass-panel hover:border-emerald-400/50 transition-colors group text-right"
+        >
+          <div>
+            <span
+              class="block text-[11px] font-mono uppercase tracking-wider text-slate-400"
+              data-i18n="project_next_label"
+              >Próximo Case</span
+            >
+            <span
+              class="font-display font-bold text-white group-hover:text-emerald-400 transition-colors"
+              >Onda Finance</span
+            >
+          </div>
+          <i
+            class="fas fa-arrow-right text-emerald-400 group-hover:translate-x-1 transition-transform"
+            aria-hidden="true"
+          ></i>
+        </a>
+      </div>
+      <p class="text-slate-400 text-sm mt-8 text-center">
         &copy; <span id="year">2026</span> Wallace Santos.
       </p>
     </footer>

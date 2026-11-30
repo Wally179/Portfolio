@@ -43,20 +43,27 @@ body {
   background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12);
-  transition: background-color 0.3s ease, border-color 0.3s ease,
-    box-shadow 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.14);
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .glass-panel:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(16, 185, 129, 0.3);
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+nav .glass-panel,
+nav .glass-panel:hover {
+  background: rgba(15, 23, 42, 0.86);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
 }
 
 .glass-panel-lift {
-  transition: background-color 0.3s ease, border-color 0.3s ease,
-    transform 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .glass-panel-lift:hover {
@@ -65,41 +72,17 @@ body {
   transform: translateY(-2px);
 }
 
-/* =========================================
-   EFEITOS ESPECIAIS (GPU ACCELERATED)
-   ========================================= */
-#mouse-shine {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 500px;
-  height: 500px;
-  margin-left: -250px;
-  margin-top: -250px;
-  background: radial-gradient(
-    circle,
-    rgba(16, 185, 129, 0.06) 0%,
-    rgba(0, 0, 0, 0) 60%
-  );
-  transform: translate3d(-9999px, -9999px, 0);
-  will-change: transform;
-  pointer-events: none;
-  z-index: 9999;
-  mix-blend-mode: screen;
-}
-
-@media (hover: none), (pointer: coarse) {
-  #mouse-shine {
-    display: none;
-  }
-}
-
 /* Texto com Gradiente */
 .text-gradient {
   background: linear-gradient(to right, #34d399, #6366f1);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* Link ativo no ScrollSpy da Navbar */
+.nav-link-active {
+  color: #34d399;
 }
 
 /* =========================================
@@ -149,12 +132,13 @@ body {
 }
 
 /* =========================================
-   ESTILOS DAS ABAS (VS CODE STYLE)
+   ESTILOS DAS ABAS DE PROJETOS
    ========================================= */
 .tab-btn {
-  border-top: 2px solid transparent;
+  border-bottom: 2px solid transparent;
   opacity: 0.85;
-  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .tab-btn:hover {
@@ -162,9 +146,9 @@ body {
 }
 
 .tab-btn.active {
-  background-color: #1e293b;
+  background-color: rgba(30, 41, 59, 0.75);
   color: #ffffff;
-  border-top: 2px solid #10b981;
+  border-bottom-color: #10b981;
   opacity: 1;
 }
 
@@ -179,7 +163,7 @@ body {
 }
 
 .project-dot[aria-current="true"] {
-  transform: scale(1.4);
+  transform: scale(1.35);
 }
 
 /* =========================================
@@ -195,10 +179,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
-  }
-
-  #mouse-shine {
-    display: none !important;
   }
 
   *,

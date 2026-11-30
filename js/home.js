@@ -11,17 +11,17 @@ const terminalContent = [
   { text: "pnpm test --run", type: "input" },
   { text: "Running Vitest & Cypress suites...", type: "output" },
   {
+    text: "✔ MAYA LMS Multi-Tenant & RBAC",
+    type: "output",
+    class: "success-text",
+  },
+  {
     text: "✔ NaQuadra Monorepo (@naquadra/types)",
     type: "output",
     class: "success-text",
   },
   {
-    text: "✔ Nuuvallace Catalog & Cart Store",
-    type: "output",
-    class: "success-text",
-  },
-  {
-    text: "✔ Onda Finance MSW & Zod Flows",
+    text: "✔ Nuuvallace Catalog & Cart (17 tests)",
     type: "output",
     class: "success-text",
   },
@@ -31,14 +31,14 @@ const terminalContent = [
     type: "output",
     class: "info-text",
   },
-  { text: "System Online 🚀", type: "output", class: "success-text font-bold" },
+  { text: "System Online", type: "output", class: "success-text font-bold" },
 ];
 
 const reducedMotionQuery = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 );
 
-async function typeWriter(text, element, speed = 28) {
+async function typeWriter(text, element, speed = 26) {
   for (let i = 0; i < text.length; i++) {
     element.textContent += text.charAt(i);
     await new Promise((r) => setTimeout(r, speed));
@@ -105,175 +105,186 @@ async function runTerminal() {
     if (textSpan) {
       await typeWriter(line.text, textSpan);
     }
-    await new Promise((r) => setTimeout(r, 320));
+    await new Promise((r) => setTimeout(r, 300));
     container.scrollTop = container.scrollHeight;
   }
 
   appendCursorLine(container);
 }
 
-setTimeout(runTerminal, 600);
+setTimeout(runTerminal, 500);
 
 /* =========================================
-   STICKY SCROLL PROJECTS (Desktop) & STACKED CARDS (Mobile)
+   USER-CONTROLLED PROJECT TABS (Desktop) & STACKED CARDS (Mobile)
+   Sem scroll hijack — controle por abas, setas, dots ou teclado.
    ========================================= */
 const projectIds = ["maya", "bloom", "naquadra", "nuuvallace", "ondafinance"];
 const desktopMediaQuery = window.matchMedia("(min-width: 768px)");
-let lastActiveIndex = -1;
+let activeProjectIndex = 0;
 
-function updateProjectUI(activeIndex, force = false) {
+function selectProject(index) {
+  const safeIndex =
+    ((index % projectIds.length) + projectIds.length) % projectIds.length;
+  activeProjectIndex = safeIndex;
   const isDesktop = desktopMediaQuery.matches;
 
-  // No mobile, todos os cards ficam empilhados e acessíveis (sem inert)
-  if (!isDesktop) {
-    projectIds.forEach((id) => {
-      const content = document.getElementById(`content-${id}`);
-      if (!content) return;
-      content.removeAttribute("inert");
-      content.setAttribute("aria-hidden", "false");
-    });
-    lastActiveIndex = -1;
-    return;
-  }
-
-  if (!force && activeIndex === lastActiveIndex) return;
-  lastActiveIndex = activeIndex;
-
-  projectIds.forEach((id, index) => {
+  projectIds.forEach((id, idx) => {
     const content = document.getElementById(`content-${id}`);
     const tab = document.getElementById(`tab-${id}`);
-    const dot = document.getElementById(`dot-${index}`);
-    if (!content || !tab) return;
+    const dot = document.getElementById(`dot-${idx}`);
+    if (!content) return;
 
-    const isActive = index === activeIndex;
-
-    if (isActive) {
-      content.classList.remove(
-        "md:opacity-0",
-        "md:translate-y-10",
-        "md:pointer-events-none"
-      );
-      content.classList.add(
-        "md:opacity-100",
-        "md:translate-y-0",
-        "md:pointer-events-auto",
-        "md:z-10"
-      );
+    if (!isDesktop) {
       content.removeAttribute("inert");
       content.setAttribute("aria-hidden", "false");
+      return;
+    }
 
-      tab.classList.add("active", "text-emerald-400");
-      tab.classList.remove("text-slate-400");
-      tab.setAttribute("aria-selected", "true");
-      tab.setAttribute("tabindex", "0");
+    const isActive = idx === safeIndex;
 
-      if (dot) {
-        dot.classList.add("bg-emerald-400");
-        dot.classList.remove("bg-slate-600");
-        dot.setAttribute("aria-current", "true");
-      }
+    if (isActive) {
+      content.classList.remove("md:hidden");
+      content.classList.add("md:grid");
+      content.removeAttribute("inert");
+      content.setAttribute("aria-hidden", "false");
     } else {
-      content.classList.add(
-        "md:opacity-0",
-        "md:translate-y-10",
-        "md:pointer-events-none"
-      );
-      content.classList.remove(
-        "md:opacity-100",
-        "md:translate-y-0",
-        "md:pointer-events-auto",
-        "md:z-10"
-      );
+      content.classList.add("md:hidden");
+      content.classList.remove("md:grid");
       content.setAttribute("inert", "");
       content.setAttribute("aria-hidden", "true");
+    }
 
-      tab.classList.remove("active", "text-emerald-400");
-      tab.classList.add("text-slate-400");
-      tab.setAttribute("aria-selected", "false");
-      tab.setAttribute("tabindex", "-1");
+    if (tab) {
+      tab.classList.toggle("active", isActive);
+      tab.classList.toggle("text-white", isActive);
+      tab.classList.toggle("text-slate-400", !isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+      tab.setAttribute("tabindex", isActive ? "0" : "-1");
+    }
 
-      if (dot) {
-        dot.classList.remove("bg-emerald-400");
-        dot.classList.add("bg-slate-600");
-        dot.removeAttribute("aria-current");
-      }
+    if (dot) {
+      dot.classList.toggle("bg-emerald-400", isActive);
+      dot.classList.toggle("bg-slate-600", !isActive);
+      if (isActive) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
     }
   });
-}
 
-function handleProjectScroll() {
-  if (!desktopMediaQuery.matches) return;
-
-  const track = document.getElementById("projects-scroll-track");
-  const progressBar = document.getElementById("scroll-progress");
-  if (!track) return;
-
-  const rect = track.getBoundingClientRect();
-  const trackHeight = track.offsetHeight - window.innerHeight;
-  if (trackHeight <= 0) return;
-
-  const progress = Math.max(0, Math.min(1, -rect.top / trackHeight));
-
-  if (progressBar) {
-    progressBar.style.width = `${progress * 100}%`;
+  const counterEl = document.getElementById("project-counter");
+  if (counterEl) {
+    counterEl.textContent = `0${safeIndex + 1} / 0${projectIds.length}`;
   }
-
-  // 5 projetos: 0-0.2, 0.2-0.4, 0.4-0.6, 0.6-0.8, 0.8-1.0
-  let activeIndex = 0;
-  if (progress > 0.8) activeIndex = 4;
-  else if (progress > 0.6) activeIndex = 3;
-  else if (progress > 0.4) activeIndex = 2;
-  else if (progress > 0.2) activeIndex = 1;
-
-  updateProjectUI(activeIndex);
 }
 
-window.addEventListener("scroll", handleProjectScroll, { passive: true });
+window.selectProject = selectProject;
+
+/* =========================================
+   SCROLLSPY (Indicador de seção ativa na Navbar)
+   ========================================= */
+function initScrollSpy() {
+  const sectionIds = ["about", "projects", "journey", "arsenal"];
+  const navLinks = new Map();
+
+  sectionIds.forEach((id) => {
+    const link = document.querySelector(`#navbar a[href="#${id}"]`);
+    if (link) navLinks.set(id, link);
+  });
+
+  if (!navLinks.size || !("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const activeId = entry.target.id;
+        navLinks.forEach((link, id) => {
+          const isMatch = id === activeId;
+          link.classList.toggle("nav-link-active", isMatch);
+          if (isMatch) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      });
+    },
+    { rootMargin: "-30% 0px -55% 0px", threshold: 0 }
+  );
+
+  sectionIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+}
+
+/* =========================================
+   COPY EMAIL MICRO-INTERACTION
+   ========================================= */
+function initCopyEmail() {
+  const copyBtn = document.getElementById("copy-email-btn");
+  if (!copyBtn) return;
+
+  const email = copyBtn.getAttribute("data-email") || "wallace-179@hotmail.com";
+  const label = document.getElementById("copy-email-label");
+  const icon = copyBtn.querySelector("i");
+  let resetTimer = null;
+
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      const tmp = document.createElement("textarea");
+      tmp.value = email;
+      tmp.style.position = "fixed";
+      tmp.style.opacity = "0";
+      document.body.appendChild(tmp);
+      tmp.select();
+      document.execCommand("copy");
+      document.body.removeChild(tmp);
+    }
+
+    const lang = document.documentElement.lang.startsWith("en") ? "en" : "pt";
+    const copiedText = lang === "en" ? "Email copied!" : "E-mail copiado!";
+
+    if (label) label.textContent = copiedText;
+    if (icon) {
+      icon.classList.remove("fa-copy");
+      icon.classList.add("fa-check");
+    }
+
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      if (label) label.textContent = email;
+      if (icon) {
+        icon.classList.remove("fa-check");
+        icon.classList.add("fa-copy");
+      }
+    }, 2200);
+  });
+}
 
 desktopMediaQuery.addEventListener("change", () => {
-  if (desktopMediaQuery.matches) {
-    handleProjectScroll();
-    updateProjectUI(lastActiveIndex < 0 ? 0 : lastActiveIndex, true);
-  } else {
-    updateProjectUI(0, true);
-  }
+  selectProject(activeProjectIndex);
 });
 
-function scrollToProject(index) {
-  if (!desktopMediaQuery.matches) return;
-
-  const track = document.getElementById("projects-scroll-track");
-  if (!track) return;
-
-  const trackTopAbsolute = track.getBoundingClientRect().top + window.scrollY;
-  const scrollableHeight = track.offsetHeight - window.innerHeight;
-  const safePoints = [0.08, 0.28, 0.48, 0.68, 0.88];
-  const targetScroll = trackTopAbsolute + scrollableHeight * safePoints[index];
-
-  window.scrollTo({
-    top: targetScroll,
-    behavior: reducedMotionQuery.matches ? "auto" : "smooth",
-  });
-  updateProjectUI(index, true);
-}
-
-window.scrollToProject = scrollToProject;
-
 document.addEventListener("DOMContentLoaded", () => {
-  updateProjectUI(0, true);
+  selectProject(0);
+  initScrollSpy();
+  initCopyEmail();
 
-  // Navegação por setas nas abas (padrão WAI-ARIA Tabs)
+  const prevBtn = document.getElementById("project-prev");
+  const nextBtn = document.getElementById("project-next");
+  if (prevBtn) prevBtn.addEventListener("click", () => selectProject(activeProjectIndex - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => selectProject(activeProjectIndex + 1));
+
+  // Navegação por setas nas abas (WAI-ARIA Tabs)
   const tablist = document.getElementById("projects-tablist");
   if (tablist) {
     tablist.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
       e.preventDefault();
-      const current = lastActiveIndex < 0 ? 0 : lastActiveIndex;
       const next =
         e.key === "ArrowRight"
-          ? (current + 1) % projectIds.length
-          : (current - 1 + projectIds.length) % projectIds.length;
-      scrollToProject(next);
+          ? (activeProjectIndex + 1) % projectIds.length
+          : (activeProjectIndex - 1 + projectIds.length) % projectIds.length;
+      selectProject(next);
       const nextTab = document.getElementById(`tab-${projectIds[next]}`);
       if (nextTab) nextTab.focus();
     });
