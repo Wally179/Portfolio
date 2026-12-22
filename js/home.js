@@ -192,7 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
    USER-CONTROLLED PROJECT TABS (Desktop) & STACKED CARDS (Mobile)
    Sem scroll hijack — controle por abas, setas, dots ou teclado.
    ========================================= */
-const projectIds = ["maya", "bloom", "naquadra", "nuuvallace", "ondafinance"];
+const projectIds = ["maya", "bloom", "naquadra", "nuuvallace", "ondenadanasce", "ondafinance"];
 const desktopMediaQuery = window.matchMedia("(min-width: 768px)");
 let activeProjectIndex = 0;
 

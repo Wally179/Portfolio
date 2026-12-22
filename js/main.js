@@ -99,6 +99,8 @@ const translations = {
       "Plataforma brasileira da NBA em monorepo (Next.js 16 + NestJS 11): 13 módulos de API, PostgreSQL + MongoDB, tipos compartilhados (@naquadra/types) e cache TTL adaptativo (15s ao vivo / 7d finalizado).",
     nuuvallace_desc:
       "Marketplace digital inspirado na Nuuvem (React 19, Vite 8, Tailwind v4, Zustand). Catálogo de 39 jogos, busca com debounce, filtros combinados, carrinho persistido e 17 testes automatizados com Vitest.",
+    ondenadanasce_desc:
+      "RPG de texto de horror cósmico ambientado no Brasil de 1994, com interface retrô de DOS/CRT e cenários em pixel art. As ações livres do jogador são interpretadas pelo Google Gemini como mestre de jogo.",
     ondafinance_desc:
       "Aplicação bancária digital simulada: dashboard de saldo e extrato, transferências em 3 estados com React Hook Form + Zod, TanStack Query, mock HTTP via MSW em nível de rede e testes com Vitest.",
     btn_view_case: "Ver Case",
@@ -444,6 +446,8 @@ const translations = {
       "Brazilian NBA monorepo platform (Next.js 16 + NestJS 11): 13 API modules, PostgreSQL + MongoDB, shared @naquadra/types contracts, and adaptive TTL caching (15s live / 7d final).",
     nuuvallace_desc:
       "Digital game store inspired by Nuuvem (React 19, Vite 8, Tailwind v4, Zustand). 39-game catalog, debounced search, combinable filters, persisted cart, and 17 automated Vitest tests.",
+    ondenadanasce_desc:
+      "Cosmic horror text RPG set in 1994 Brazil, with a retro DOS/CRT interface and pixel art scenes. The player's free actions are interpreted by Google Gemini as game master.",
     ondafinance_desc:
       "Simulated digital banking app: balance &amp; statement dashboard, 3-state transfers with React Hook Form + Zod, TanStack Query, network-level MSW mocking, and Vitest integration tests.",
     btn_view_case: "View Case",

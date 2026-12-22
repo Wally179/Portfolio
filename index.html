@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfólio de Wallace Santos — Frontend &amp; Full-Stack Engineer · UX Architect com 3+ anos de experiência em React, TypeScript e Node.js. Projetos: MAYA LMS (Fundação Vanzolini), Bloom by IMPACT, NaQuadra, Nuuvallace e Onda Finance."
+      content="Portfólio de Wallace Santos — Frontend &amp; Full-Stack Engineer · UX Architect com 5 anos de experiência em tecnologia, foco em React, TypeScript e Node.js. Projetos: MAYA LMS (Fundação Vanzolini), Bloom by IMPACT, NaQuadra, Nuuvallace, Onde Nada Nasce e Onda Finance."
     />
 
     <meta
@@ -492,7 +492,7 @@
               <span
                 id="project-counter"
                 class="font-mono text-xs text-slate-400 mr-1"
-                >01 / 05</span
+                >01 / 06</span
               >
               <button
                 type="button"
@@ -589,9 +589,22 @@
                   type="button"
                   role="tab"
                   aria-selected="false"
-                  aria-controls="content-ondafinance"
+                  aria-controls="content-ondenadanasce"
                   tabindex="-1"
                   onclick="selectProject(4)"
+                  id="tab-ondenadanasce"
+                  class="tab-btn px-4 md:px-5 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
+                >
+                  <i class="fas fa-ghost text-green-400" aria-hidden="true"></i>
+                  OndeNadaNasce.tsx
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="content-ondafinance"
+                  tabindex="-1"
+                  onclick="selectProject(5)"
                   id="tab-ondafinance"
                   class="tab-btn px-4 md:px-5 py-3 text-xs md:text-sm font-mono border-r border-slate-800 text-slate-400 flex items-center gap-2 hover:bg-slate-900 whitespace-nowrap"
                 >
@@ -605,7 +618,7 @@
                 <div
                   id="project-progress"
                   class="h-full bg-emerald-500 transition-[width] duration-300 ease-out shadow-[0_0_10px_#10b981]"
-                  style="width: 20%"
+                  style="width: 16.6667%"
                 ></div>
               </div>
             </div>
@@ -941,6 +954,70 @@
                 </div>
               </article>
 
+              <!-- ===== ONDE NADA NASCE ===== -->
+              <article
+                id="content-ondenadanasce"
+                role="tabpanel"
+                aria-labelledby="tab-ondenadanasce"
+                class="project-content glass-panel md:bg-transparent md:border-0 md:shadow-none rounded-2xl md:rounded-none p-6 md:p-10 grid md:hidden md:grid-cols-2 gap-8 items-center"
+              >
+                <div class="space-y-4 md:space-y-5 order-2 md:order-1">
+                  <div class="font-mono text-xs text-slate-400 mb-1">
+                    <span class="text-purple-400">const</span> project =
+                    <span class="text-yellow-300">{</span>
+                  </div>
+                  <h3 class="text-2xl md:text-4xl font-display font-bold text-white">
+                    Onde Nada Nasce
+                  </h3>
+                  <p
+                    class="text-slate-300 text-sm md:text-base leading-relaxed"
+                    data-i18n="ondenadanasce_desc"
+                  >
+                    RPG de texto de horror cósmico ambientado no Brasil de 1994,
+                    com interface retrô de DOS/CRT e cenários em pixel art. As
+                    ações livres do jogador são interpretadas pelo Google Gemini
+                    como mestre de jogo.
+                  </p>
+                  <div class="space-y-1 font-mono text-xs md:text-sm">
+                    <div>
+                      <span class="text-purple-400">type:</span>
+                      <span class="text-green-400">'AI Text RPG'</span>,
+                    </div>
+                    <div>
+                      <span class="text-purple-400">stack:</span>
+                      <span class="text-yellow-300"
+                        >['Next.js', 'Zustand', 'Express', 'PostgreSQL', 'Gemini']</span
+                      >,
+                    </div>
+                    <div class="text-yellow-300">}</div>
+                  </div>
+                  <div class="flex flex-wrap gap-3 pt-1">
+                    <a
+                      href="https://github.com/Wally179/onde-nada-nasce"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm md:text-base font-bold rounded-lg transition-colors gap-2"
+                    >
+                      <i class="fab fa-github" aria-hidden="true"></i>
+                      <span data-i18n="btn_view_code">Código</span>
+                    </a>
+                  </div>
+                </div>
+                <div
+                  class="relative aspect-[16/10] rounded-xl overflow-hidden border border-slate-700/80 shadow-xl group order-1 md:order-2"
+                >
+                  <div
+                    class="w-full h-full flex flex-col items-center justify-center text-center font-mono"
+                    style="background: repeating-linear-gradient(0deg, rgba(0,0,0,.45) 0 1px, transparent 1px 3px), radial-gradient(circle, #06301a, #000 75%); color: #4ade80"
+                    aria-hidden="true"
+                  >
+                    <p class="text-xl md:text-2xl font-bold" style="letter-spacing: .12em; text-shadow: 0 0 12px rgba(74,222,128,.7)">ONDE NADA NASCE</p>
+                    <p class="text-xs" style="margin-top: .75rem; opacity: .75">BRASIL, 1994</p>
+                    <p class="text-sm" style="margin-top: 1.5rem">&gt; _</p>
+                  </div>
+                </div>
+              </article>
+
               <!-- ===== ONDA FINANCE ===== -->
               <article
                 id="content-ondafinance"
@@ -1064,6 +1141,13 @@
                 type="button"
                 onclick="selectProject(4)"
                 id="dot-4"
+                class="project-dot w-2.5 h-2.5 rounded-full bg-slate-600"
+                aria-label="Ir para Onde Nada Nasce"
+              ></button>
+              <button
+                type="button"
+                onclick="selectProject(5)"
+                id="dot-5"
                 class="project-dot w-2.5 h-2.5 rounded-full bg-slate-600"
                 aria-label="Ir para Onda Finance"
               ></button>
@@ -1640,7 +1724,7 @@
       </div>
     </footer>
 
-    <script src="js/main.js?v=20261130-4" defer></script>
-    <script src="js/home.js?v=20261130-4" defer></script>
+    <script src="js/main.js?v=20261222-1" defer></script>
+    <script src="js/home.js?v=20261222-1" defer></script>
   </body>
 </html>
